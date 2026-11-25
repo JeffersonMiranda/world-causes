@@ -1,6 +1,6 @@
 {
   "causeId": "clean-energy",
-  "source": "World Bank / IEA / IRENA",
+  "source": "World Bank / IEA / WHO / EDGAR",
   "countries": {
     "100": {
       "level": 2,
@@ -9,7 +9,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "20,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "20,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "104": {
       "level": 0,
@@ -18,7 +35,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "80,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "46,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "108": {
       "level": 0,
@@ -27,7 +61,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "83% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "83,0% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "20,1%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "0,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "112": {
       "level": 3,
@@ -36,7 +87,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "8,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "8,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "116": {
       "level": 1,
@@ -45,7 +113,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "52,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "52,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "57,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "120": {
       "level": 0,
@@ -54,7 +139,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "79,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "79,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "72,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "32,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "124": {
       "level": 2,
@@ -63,7 +165,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "23,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "23,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "14,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "140": {
       "level": 0,
@@ -72,7 +191,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "18,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "1,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "144": {
       "level": 1,
@@ -81,7 +217,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "48,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "48,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "31,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "148": {
       "level": 0,
@@ -90,7 +243,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "70% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "70,0% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "13,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "11,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "152": {
       "level": 2,
@@ -99,7 +269,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "156": {
       "level": 3,
@@ -108,7 +295,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "90,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "9,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "170": {
       "level": 2,
@@ -117,7 +321,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "29,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "29,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "98,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "178": {
       "level": 0,
@@ -126,7 +347,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "53,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "40,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "180": {
       "level": 0,
@@ -135,7 +373,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "96,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "96,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "22,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "5,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "188": {
       "level": 2,
@@ -144,7 +399,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "34,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "34,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "97,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "191": {
       "level": 2,
@@ -153,7 +425,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "34,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "34,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "97,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "192": {
       "level": 2,
@@ -162,7 +451,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "20,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "20,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "196": {
       "level": 3,
@@ -171,7 +477,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "15,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "15,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "203": {
       "level": 3,
@@ -180,7 +503,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "17,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "17,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "204": {
       "level": 1,
@@ -189,7 +529,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "54,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "54,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "59,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "8,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "208": {
       "level": 1,
@@ -198,7 +555,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "39,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "39,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "214": {
       "level": 3,
@@ -207,7 +581,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "14,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "14,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "218": {
       "level": 2,
@@ -216,7 +607,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "18,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "18,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "98,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "95,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "222": {
       "level": 2,
@@ -225,7 +633,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "21,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "21,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "98,7%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "95,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "226": {
       "level": 4,
@@ -234,7 +659,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4,2% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "4,2% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "65,1%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "50,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "231": {
       "level": 0,
@@ -243,7 +685,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "90,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "90,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "56,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "7,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "232": {
       "level": 0,
@@ -252,7 +711,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "80,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "80,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "55,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "21,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "233": {
       "level": 1,
@@ -261,7 +737,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "38% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "38,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "242": {
       "level": 2,
@@ -270,7 +763,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "28,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "28,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "95,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "61,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "246": {
       "level": 1,
@@ -279,7 +789,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "50,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "50,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "250": {
       "level": 3,
@@ -288,7 +815,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "16,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "16,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "262": {
       "level": 2,
@@ -297,7 +841,24 @@
       "year": 2022,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "26,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "26,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "69,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "46,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "266": {
       "level": 0,
@@ -306,7 +867,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "91,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "91,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "95,1%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "268": {
       "level": 2,
@@ -315,7 +893,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "25,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "25,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "95,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "270": {
       "level": 1,
@@ -324,7 +919,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "47,7% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "47,7% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "69,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "3,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "275": {
       "level": 3,
@@ -333,7 +945,24 @@
       "year": 2022,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "15,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "15,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "—",
+          "source": "WHO (2022)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "—",
+          "source": "EDGAR (2022)"
+        }
+      ]
     },
     "276": {
       "level": 3,
@@ -342,7 +971,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "17,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "17,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "288": {
       "level": 1,
@@ -351,7 +997,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "39% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "39,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "91,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "35,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "300": {
       "level": 2,
@@ -360,7 +1023,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "21,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "21,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "304": {
       "level": 3,
@@ -369,7 +1049,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "—",
+          "source": "WHO (2022)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "10,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "320": {
       "level": 0,
@@ -378,7 +1075,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "62,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "62,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "90,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "51,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "324": {
       "level": 0,
@@ -387,7 +1101,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "66,6% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "66,6% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "53,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "328": {
       "level": 3,
@@ -396,7 +1127,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "12,1% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "12,1% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "93,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "73,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "332": {
       "level": 0,
@@ -405,7 +1153,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "76,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "76,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "53,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "6,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "340": {
       "level": 1,
@@ -414,7 +1179,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "45,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "45,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "95,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "57,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "348": {
       "level": 3,
@@ -423,7 +1205,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "15,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "15,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "352": {
       "level": 0,
@@ -432,7 +1231,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "8,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "356": {
       "level": 2,
@@ -441,7 +1257,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "81,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "360": {
       "level": 2,
@@ -450,7 +1283,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "20,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "20,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "90,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "364": {
       "level": 4,
@@ -459,7 +1309,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "9,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "368": {
       "level": 4,
@@ -468,7 +1335,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "372": {
       "level": 3,
@@ -477,7 +1361,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "376": {
       "level": 4,
@@ -486,7 +1387,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "6,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "6,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "380": {
       "level": 3,
@@ -495,7 +1413,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "17,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "17,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "384": {
       "level": 1,
@@ -504,7 +1439,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "58,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "58,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "72,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "48,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "388": {
       "level": 3,
@@ -513,7 +1465,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "10,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "10,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "97,7%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "392": {
       "level": 3,
@@ -522,7 +1491,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "8,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "8,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "398": {
       "level": 4,
@@ -531,7 +1517,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "2,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "12,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "400": {
       "level": 3,
@@ -540,7 +1543,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "11,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "11,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "404": {
       "level": 0,
@@ -549,7 +1569,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "67,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "67,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "77,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "32,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "408": {
       "level": 3,
@@ -558,7 +1595,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "14,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "14,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "61,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "22,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "410": {
       "level": 4,
@@ -567,7 +1621,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "3,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "11,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "414": {
       "level": 4,
@@ -576,7 +1647,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "23,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "417": {
       "level": 2,
@@ -585,7 +1673,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "27,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "27,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "82,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "418": {
       "level": 1,
@@ -594,7 +1699,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "49,2% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "49,2% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "96,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "10,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "422": {
       "level": 4,
@@ -603,7 +1725,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "6,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "6,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "90,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "426": {
       "level": 2,
@@ -612,7 +1751,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "60,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "58,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "428": {
       "level": 1,
@@ -621,7 +1777,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "44% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "44,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "92,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "430": {
       "level": 0,
@@ -630,7 +1803,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "92,8% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "92,8% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "34,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "1,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "434": {
       "level": 4,
@@ -639,7 +1829,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "3,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "77,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "95,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "8,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "440": {
       "level": 2,
@@ -648,7 +1855,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "33,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "33,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "442": {
       "level": 2,
@@ -657,7 +1881,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "20,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "20,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "10,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "450": {
       "level": 0,
@@ -666,7 +1907,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "83,1% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "83,1% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "42,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "454": {
       "level": 0,
@@ -675,7 +1933,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "15,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "458": {
       "level": 3,
@@ -684,7 +1959,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "7,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "7,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "8,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "466": {
       "level": 0,
@@ -693,7 +1985,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "71,1% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "71,1% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "49,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "478": {
       "level": 2,
@@ -702,7 +2011,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "19,6% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "19,6% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "52,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "56,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "484": {
       "level": 3,
@@ -711,7 +2037,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "13% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "13,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "88,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "496": {
       "level": 4,
@@ -720,7 +2063,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "3,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,1%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "59,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "498": {
       "level": 2,
@@ -729,7 +2089,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "21,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "21,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "499": {
       "level": 1,
@@ -738,7 +2115,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "39,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "39,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "73,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "—",
+          "source": "EDGAR (2021)"
+        }
+      ]
     },
     "504": {
       "level": 3,
@@ -747,7 +2141,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "97,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "508": {
       "level": 0,
@@ -756,7 +2167,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "76,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "76,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "36,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "8,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "512": {
       "level": 4,
@@ -765,7 +2193,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "18,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "516": {
       "level": 2,
@@ -774,7 +2219,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "30% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "30,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "59,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "46,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "524": {
       "level": 0,
@@ -783,7 +2245,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "73,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "73,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "97,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "45,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "528": {
       "level": 3,
@@ -792,7 +2271,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "540": {
       "level": 3,
@@ -801,7 +2297,24 @@
       "year": 2022,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "9,6% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "9,6% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "—",
+          "source": "WHO (2022)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "17,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "548": {
       "level": 2,
@@ -810,7 +2323,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "25% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "25,0% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "65,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "20,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "554": {
       "level": 2,
@@ -819,7 +2349,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "28,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "28,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "558": {
       "level": 1,
@@ -828,7 +2375,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "50,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "50,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "88,7%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "63,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "562": {
       "level": 0,
@@ -837,7 +2401,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "79,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "79,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "21,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "6,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "566": {
       "level": 0,
@@ -846,7 +2427,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "80,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "80,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "62,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "28,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "578": {
       "level": 0,
@@ -855,7 +2453,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "61,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "61,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "586": {
       "level": 1,
@@ -864,7 +2479,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "41,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "41,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "95,7%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "51,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "591": {
       "level": 2,
@@ -873,7 +2505,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "28% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "28,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "96,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "94,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "598": {
       "level": 1,
@@ -882,7 +2531,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "54,6% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "54,6% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "43,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "12,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "600": {
       "level": 1,
@@ -891,7 +2557,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "58,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "58,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "76,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "604": {
       "level": 2,
@@ -900,7 +2583,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "30,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "30,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "96,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "608": {
       "level": 2,
@@ -909,7 +2609,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "28% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "28,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "94,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "64,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "616": {
       "level": 3,
@@ -918,7 +2635,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "620": {
       "level": 2,
@@ -927,7 +2661,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "32,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "32,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "624": {
       "level": 0,
@@ -936,7 +2687,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "87,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "87,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "43,7%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "626": {
       "level": 3,
@@ -945,7 +2713,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "11,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "11,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "94,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "19,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "630": {
       "level": 4,
@@ -954,7 +2739,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "2,5% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "2,5% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "—",
+          "source": "WHO (2022)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "634": {
       "level": 4,
@@ -963,7 +2765,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "47,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "642": {
       "level": 2,
@@ -972,7 +2791,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "23,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "23,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "643": {
       "level": 4,
@@ -981,7 +2817,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "3,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "14,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "646": {
       "level": 0,
@@ -990,7 +2843,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "79,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "79,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "72,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "9,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "682": {
       "level": 4,
@@ -999,7 +2869,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "18,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "686": {
       "level": 1,
@@ -1008,7 +2895,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "35,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "35,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "82,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "39,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "688": {
       "level": 2,
@@ -1017,7 +2921,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "27,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "27,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "89,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "—",
+          "source": "EDGAR (2021)"
+        }
+      ]
     },
     "694": {
       "level": 0,
@@ -1026,7 +2947,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "71,6% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "71,6% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "39,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "702": {
       "level": 4,
@@ -1035,7 +2973,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "9,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "703": {
       "level": 3,
@@ -1044,7 +2999,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "17,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "17,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "704": {
       "level": 2,
@@ -1053,7 +3025,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "91,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "705": {
       "level": 2,
@@ -1062,7 +3051,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "23,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "23,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "706": {
       "level": 0,
@@ -1071,7 +3077,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "95,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "95,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "54,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "5,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "710": {
       "level": 3,
@@ -1080,7 +3103,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "9,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "9,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "90,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "90,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "716": {
       "level": 0,
@@ -1089,7 +3129,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "62,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "37,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "724": {
       "level": 2,
@@ -1098,7 +3155,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "19% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "19,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "97,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "728": {
       "level": 2,
@@ -1107,7 +3181,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "32,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "32,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "5,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "0,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "—",
+          "source": "EDGAR (2021)"
+        }
+      ]
     },
     "729": {
       "level": 0,
@@ -1116,7 +3207,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "61% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "61,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "66,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "47,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "740": {
       "level": 3,
@@ -1125,7 +3233,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "14,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "14,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "95,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "748": {
       "level": 0,
@@ -1134,7 +3259,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "64,7% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "64,7% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "89,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "56,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "752": {
       "level": 1,
@@ -1143,7 +3285,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "57,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "57,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "756": {
       "level": 2,
@@ -1152,7 +3311,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "27,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "27,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "760": {
       "level": 4,
@@ -1161,7 +3337,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "89,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "762": {
       "level": 2,
@@ -1170,7 +3363,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,9%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "88,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "764": {
       "level": 2,
@@ -1179,7 +3389,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "19% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "19,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "88,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "768": {
       "level": 0,
@@ -1188,7 +3415,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "75,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "75,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "61,1%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "15,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "780": {
       "level": 4,
@@ -1197,7 +3441,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "19,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "784": {
       "level": 4,
@@ -1206,7 +3467,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "18,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "788": {
       "level": 3,
@@ -1215,7 +3493,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "11,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "11,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "792": {
       "level": 3,
@@ -1224,7 +3519,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "12% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "5,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "795": {
       "level": 4,
@@ -1233,7 +3545,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "10,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "800": {
       "level": 0,
@@ -1242,7 +3571,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "55,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "2,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "804": {
       "level": 3,
@@ -1251,7 +3597,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "8,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "8,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "97,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "807": {
       "level": 2,
@@ -1260,7 +3623,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "19,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "19,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "87,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "818": {
       "level": 4,
@@ -1269,7 +3649,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "6,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "6,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "826": {
       "level": 3,
@@ -1278,7 +3675,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "834": {
       "level": 0,
@@ -1287,7 +3701,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "78,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "78,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "52,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "11,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "840": {
       "level": 3,
@@ -1296,7 +3727,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "13,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "854": {
       "level": 0,
@@ -1305,7 +3753,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "34,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "18,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "858": {
       "level": 1,
@@ -1314,7 +3779,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "57,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "57,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "860": {
       "level": 4,
@@ -1323,7 +3805,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "94,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "862": {
       "level": 2,
@@ -1332,7 +3831,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "33,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "33,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "92,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "887": {
       "level": 4,
@@ -1341,7 +3857,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "3,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "86,3%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "47,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "894": {
       "level": 0,
@@ -1350,7 +3883,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "83% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "83,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "53,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "10,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "004": {
       "level": 2,
@@ -1359,7 +3909,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "20% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "20,0% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "87,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "30,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "008": {
       "level": 1,
@@ -1368,7 +3935,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "41,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "41,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "89,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "1,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "012": {
       "level": 4,
@@ -1377,7 +3961,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "024": {
       "level": 1,
@@ -1386,7 +3987,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "52,9% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "52,9% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "55,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "56,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "032": {
       "level": 3,
@@ -1395,7 +4013,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "9,2% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "9,2% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "98,4%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "4,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "051": {
       "level": 3,
@@ -1404,7 +4039,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "9,1% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "9,1% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,5 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "036": {
       "level": 3,
@@ -1413,7 +4065,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "14,1 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "040": {
       "level": 1,
@@ -1422,7 +4091,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "36% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "36,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "96,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "031": {
       "level": 4,
@@ -1431,7 +4117,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1,3% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "1,3% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "99,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,8 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "044": {
       "level": 4,
@@ -1440,7 +4143,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "3,6 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "050": {
       "level": 2,
@@ -1449,7 +4169,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "25% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "25,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "29,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "056": {
       "level": 3,
@@ -1458,7 +4195,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "7,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "084": {
       "level": 2,
@@ -1467,7 +4221,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "30,8% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "30,8% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "89,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,9 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "064": {
       "level": 0,
@@ -1476,7 +4247,24 @@
       "year": 2022,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "82,5% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "82,5% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "93,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,0 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "068": {
       "level": 3,
@@ -1485,7 +4273,24 @@
       "year": 2021,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "12,8% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "12,8% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "96,6%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "91,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "070": {
       "level": 1,
@@ -1494,7 +4299,24 @@
       "year": 2021,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "36,6% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "36,6% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "65,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "6,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "072": {
       "level": 2,
@@ -1503,7 +4325,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "27,4% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "27,4% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "80,2%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "71,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,7 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "076": {
       "level": 1,
@@ -1512,7 +4351,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "46,5% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "46,5% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "99,8%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "98,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "2,3 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "096": {
       "level": 4,
@@ -1521,7 +4377,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "0% da energia total vem de fontes renováveis (2021)"
+      "headlineMetric": "0,0% da energia total vem de fontes renováveis (2021)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "100,0%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "100,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "20,2 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     },
     "090": {
       "level": 1,
@@ -1530,7 +4403,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "50,1% da energia total vem de fontes renováveis (2022)"
+      "headlineMetric": "50,1% da energia total vem de fontes renováveis (2022)",
+      "metrics": [
+        {
+          "label": "Acesso à eletricidade",
+          "value": "81,5%",
+          "source": "WDI (2024)"
+        },
+        {
+          "label": "Cozinha limpa",
+          "value": "14,0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Emissões de CO₂",
+          "value": "0,4 t/hab",
+          "source": "EDGAR (2024)"
+        }
+      ]
     }
   }
 }

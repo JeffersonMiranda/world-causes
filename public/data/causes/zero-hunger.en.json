@@ -1,6 +1,6 @@
 {
   "causeId": "zero-hunger",
-  "source": "FAO / World Bank API",
+  "source": "FAO / UNICEF / World Bank API",
   "countries": {
     "100": {
       "level": 0,
@@ -9,7 +9,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "10.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "104": {
       "level": 1,
@@ -18,7 +35,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "4.6% of population undernourished (2024)"
+      "headlineMetric": "4.6% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "31.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.4%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "108": {
       "level": 4,
@@ -27,7 +61,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "70.8% facing moderate or severe food insecurity (2024)"
+      "headlineMetric": "70.8% facing moderate or severe food insecurity (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "70.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "52.8%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.7%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "112": {
       "level": 0,
@@ -36,7 +87,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "1.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "1.2%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.3%",
+          "source": "WDI (2021)"
+        }
+      ]
     },
     "116": {
       "level": 1,
@@ -45,7 +113,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4.7% of population undernourished (2024)"
+      "headlineMetric": "4.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "36.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "21.9%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.4%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "120": {
       "level": 1,
@@ -54,7 +139,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "4.9% of population undernourished (2024)"
+      "headlineMetric": "4.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "60.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "21.7%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "124": {
       "level": 0,
@@ -63,7 +165,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "10.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "140": {
       "level": 4,
@@ -72,7 +191,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "29.8% of population undernourished (2024)"
+      "headlineMetric": "29.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "88.1%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "37.9%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "20.9%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "144": {
       "level": 1,
@@ -81,7 +217,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "4.9% of population undernourished (2024)"
+      "headlineMetric": "4.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "10.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "10.5%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "148": {
       "level": 4,
@@ -90,7 +243,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "33.6% of population undernourished (2024)"
+      "headlineMetric": "33.6% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "65.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "31.9%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "152": {
       "level": 0,
@@ -99,7 +269,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "16.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "156": {
       "level": 0,
@@ -108,7 +295,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "8.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "170": {
       "level": 1,
@@ -117,7 +321,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4.1% of population undernourished (2024)"
+      "headlineMetric": "4.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "28.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "178": {
       "level": 4,
@@ -126,7 +347,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "25% of population undernourished (2024)"
+      "headlineMetric": "25.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "21.2%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "180": {
       "level": 4,
@@ -135,7 +373,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "39.5% of population undernourished (2024)"
+      "headlineMetric": "39.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "81.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "44.7%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.5%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "188": {
       "level": 0,
@@ -144,7 +399,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "13.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.2%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "191": {
       "level": 0,
@@ -153,7 +425,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "192": {
       "level": 1,
@@ -162,7 +451,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "3.5% of population undernourished (2024)"
+      "headlineMetric": "3.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "7.1%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "25.2%",
+          "source": "WDI (2022)"
+        }
+      ]
     },
     "196": {
       "level": 0,
@@ -171,7 +477,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "1.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "203": {
       "level": 0,
@@ -180,7 +503,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "204": {
       "level": 2,
@@ -189,7 +529,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "11.1% of population undernourished (2024)"
+      "headlineMetric": "11.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "65.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "34.1%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "33.3%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "208": {
       "level": 0,
@@ -198,7 +555,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "6.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "214": {
       "level": 0,
@@ -207,7 +581,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "41.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "6.7%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "218": {
       "level": 2,
@@ -216,7 +607,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "10.8% of population undernourished (2024)"
+      "headlineMetric": "10.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "31.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "17.4%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "222": {
       "level": 2,
@@ -225,7 +633,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "5.3% of population undernourished (2024)"
+      "headlineMetric": "5.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "41.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "10.0%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "20.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "231": {
       "level": 3,
@@ -234,7 +659,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "19.9% of population undernourished (2024)"
+      "headlineMetric": "19.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "60.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "36.8%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.8%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "233": {
       "level": 0,
@@ -243,7 +685,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "13.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "242": {
       "level": 2,
@@ -252,7 +711,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "7.2% of population undernourished (2024)"
+      "headlineMetric": "7.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "29.2%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "7.2%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.4%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "246": {
       "level": 0,
@@ -261,7 +737,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "13.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "2.8%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "250": {
       "level": 0,
@@ -270,7 +763,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "262": {
       "level": 3,
@@ -279,7 +789,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "14.7% of population undernourished (2024)"
+      "headlineMetric": "14.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "49.2%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "25.5%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "38.6%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "266": {
       "level": 4,
@@ -288,7 +815,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "23.3% of population undernourished (2024)"
+      "headlineMetric": "23.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "14.4%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.7%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "268": {
       "level": 0,
@@ -297,7 +841,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "22.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "270": {
       "level": 3,
@@ -306,7 +867,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "17.5% of population undernourished (2024)"
+      "headlineMetric": "17.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "47.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "17.5%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "275": {
       "level": 2,
@@ -315,7 +893,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "27.4% facing moderate or severe food insecurity (2022)"
+      "headlineMetric": "27.4% facing moderate or severe food insecurity (2022)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "27.4%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "8.7%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "30.9%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "276": {
       "level": 0,
@@ -324,7 +919,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "288": {
       "level": 2,
@@ -333,7 +945,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "6.4% of population undernourished (2024)"
+      "headlineMetric": "6.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "43.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "17.4%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "300": {
       "level": 0,
@@ -342,7 +971,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "320": {
       "level": 3,
@@ -351,7 +997,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12.7% of population undernourished (2024)"
+      "headlineMetric": "12.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "49.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "46.0%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "324": {
       "level": 2,
@@ -360,7 +1023,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "8.7% of population undernourished (2024)"
+      "headlineMetric": "8.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "26.1%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "328": {
       "level": 0,
@@ -369,7 +1049,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "25.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "9.5%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "332": {
       "level": 4,
@@ -378,7 +1075,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "51.4% of population undernourished (2024)"
+      "headlineMetric": "51.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "83.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "22.0%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "340": {
       "level": 3,
@@ -387,7 +1101,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "14.3% of population undernourished (2024)"
+      "headlineMetric": "14.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "39.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "18.7%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.5%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "348": {
       "level": 0,
@@ -396,7 +1127,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "16.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "352": {
       "level": 0,
@@ -405,7 +1153,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "356": {
       "level": 2,
@@ -414,7 +1179,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "9.8% of population undernourished (2024)"
+      "headlineMetric": "9.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "35.5%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "5.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "360": {
       "level": 2,
@@ -423,7 +1205,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "6.3% of population undernourished (2024)"
+      "headlineMetric": "6.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "22.0%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "364": {
       "level": 2,
@@ -432,7 +1231,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "6.7% of population undernourished (2024)"
+      "headlineMetric": "6.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "37.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "26.1%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "368": {
       "level": 3,
@@ -441,7 +1257,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "13.4% of population undernourished (2024)"
+      "headlineMetric": "13.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.2%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "372": {
       "level": 0,
@@ -450,7 +1283,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "6.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "376": {
       "level": 0,
@@ -459,7 +1309,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "8.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "380": {
       "level": 0,
@@ -468,7 +1335,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "1.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "384": {
       "level": 2,
@@ -477,7 +1361,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "11.4% of population undernourished (2024)"
+      "headlineMetric": "11.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "37.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "23.4%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "388": {
       "level": 2,
@@ -486,7 +1387,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "8% of population undernourished (2024)"
+      "headlineMetric": "8.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "55.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "392": {
       "level": 0,
@@ -495,7 +1413,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "6.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "398": {
       "level": 0,
@@ -504,7 +1439,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "1.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "400": {
       "level": 3,
@@ -513,7 +1465,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "12.2% of population undernourished (2024)"
+      "headlineMetric": "12.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "8.2%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "20.7%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "404": {
       "level": 4,
@@ -522,7 +1491,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "34.9% of population undernourished (2024)"
+      "headlineMetric": "34.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "71.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "17.6%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "410": {
       "level": 0,
@@ -531,7 +1517,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "5.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "0.9%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "414": {
       "level": 0,
@@ -540,7 +1543,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "3.2%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "417": {
       "level": 1,
@@ -549,7 +1569,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "4.8% of population undernourished (2024)"
+      "headlineMetric": "4.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "14.1%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "418": {
       "level": 2,
@@ -558,7 +1595,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "10% of population undernourished (2024)"
+      "headlineMetric": "10.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "34.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "32.8%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.7%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "422": {
       "level": 2,
@@ -567,7 +1621,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "11.1% of population undernourished (2024)"
+      "headlineMetric": "11.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "44.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "13.9%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.5%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "426": {
       "level": 4,
@@ -576,7 +1647,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "61.6% facing moderate or severe food insecurity (2024)"
+      "headlineMetric": "61.6% facing moderate or severe food insecurity (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "61.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "35.6%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "23.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "428": {
       "level": 0,
@@ -585,7 +1673,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "11.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "0.5%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "430": {
       "level": 4,
@@ -594,7 +1699,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "37.3% of population undernourished (2024)"
+      "headlineMetric": "37.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "79.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "29.8%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "23.1%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "434": {
       "level": 3,
@@ -603,7 +1725,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "18.7% of population undernourished (2024)"
+      "headlineMetric": "18.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "31.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "7.9%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "440": {
       "level": 0,
@@ -612,7 +1751,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "6.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "1.0%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "442": {
       "level": 0,
@@ -621,7 +1777,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "2.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "450": {
       "level": 4,
@@ -630,7 +1803,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "41.8% of population undernourished (2024)"
+      "headlineMetric": "41.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "61.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "39.8%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.4%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "454": {
       "level": 4,
@@ -639,7 +1829,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "24.5% of population undernourished (2024)"
+      "headlineMetric": "24.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "81.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "35.5%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "458": {
       "level": 0,
@@ -648,7 +1855,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "15.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "21.2%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "8.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "466": {
       "level": 3,
@@ -657,7 +1881,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "12.1% of population undernourished (2024)"
+      "headlineMetric": "12.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "20.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "25.1%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.5%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "478": {
       "level": 2,
@@ -666,7 +1907,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "11% of population undernourished (2024)"
+      "headlineMetric": "11.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "65.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "25.1%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "23.9%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "484": {
       "level": 1,
@@ -675,7 +1933,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "3.1% of population undernourished (2024)"
+      "headlineMetric": "3.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "16.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "12.5%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "496": {
       "level": 0,
@@ -684,7 +1959,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "8.8%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.0%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "498": {
       "level": 0,
@@ -693,7 +1985,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "26.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "499": {
       "level": 0,
@@ -702,7 +2011,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "23.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "504": {
       "level": 2,
@@ -711,7 +2037,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "6.5% of population undernourished (2024)"
+      "headlineMetric": "6.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "14.2%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "508": {
       "level": 4,
@@ -720,7 +2063,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "22.3% of population undernourished (2024)"
+      "headlineMetric": "22.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "36.7%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "512": {
       "level": 2,
@@ -729,7 +2089,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "7.1% of population undernourished (2024)"
+      "headlineMetric": "7.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "516": {
       "level": 3,
@@ -738,7 +2115,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "20.1% of population undernourished (2024)"
+      "headlineMetric": "20.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "54.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.2%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "524": {
       "level": 2,
@@ -747,7 +2141,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "5.2% of population undernourished (2024)"
+      "headlineMetric": "5.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "35.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "24.8%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.0%",
+          "source": "WDI (2022)"
+        }
+      ]
     },
     "528": {
       "level": 0,
@@ -756,7 +2167,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "8.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.4%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "540": {
       "level": 1,
@@ -765,7 +2193,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "4.1% of population undernourished (2024)"
+      "headlineMetric": "4.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "548": {
       "level": 2,
@@ -774,7 +2219,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "5.8% of population undernourished (2024)"
+      "headlineMetric": "5.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "23.3%",
+          "source": "FAO (2020)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "554": {
       "level": 0,
@@ -783,7 +2245,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "17.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "558": {
       "level": 3,
@@ -792,7 +2271,24 @@
       "year": 2022,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "17.3% of population undernourished (2022)"
+      "headlineMetric": "17.3% of population undernourished (2022)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.6%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "562": {
       "level": 3,
@@ -801,7 +2297,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "12.9% of population undernourished (2024)"
+      "headlineMetric": "12.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "50.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "47.7%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "37.9%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "566": {
       "level": 4,
@@ -810,7 +2323,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "22.2% of population undernourished (2024)"
+      "headlineMetric": "22.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "76.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "33.8%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "578": {
       "level": 0,
@@ -819,7 +2349,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "586": {
       "level": 3,
@@ -828,7 +2375,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "16.1% of population undernourished (2024)"
+      "headlineMetric": "16.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "22.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "591": {
       "level": 1,
@@ -837,7 +2401,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4.7% of population undernourished (2024)"
+      "headlineMetric": "4.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "15.9%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "598": {
       "level": 4,
@@ -846,7 +2427,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "30.5% of population undernourished (2024)"
+      "headlineMetric": "30.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "57.3%",
+          "source": "FAO (2019)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.5%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "600": {
       "level": 1,
@@ -855,7 +2453,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "4.1% of population undernourished (2024)"
+      "headlineMetric": "4.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "25.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "604": {
       "level": 2,
@@ -864,7 +2479,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "5.7% of population undernourished (2024)"
+      "headlineMetric": "5.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "33.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "11.5%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.9%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "608": {
       "level": 1,
@@ -873,7 +2505,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "3.4% of population undernourished (2024)"
+      "headlineMetric": "3.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "32.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "26.7%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "616": {
       "level": 0,
@@ -882,7 +2531,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "2.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "620": {
       "level": 0,
@@ -891,7 +2557,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "11.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "624": {
       "level": 3,
@@ -900,7 +2583,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "20% of population undernourished (2024)"
+      "headlineMetric": "20.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "62.5%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "28.1%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "626": {
       "level": 3,
@@ -909,7 +2609,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "16.9% of population undernourished (2024)"
+      "headlineMetric": "16.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "53.7%",
+          "source": "FAO (2021)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "46.7%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "28.1%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "642": {
       "level": 0,
@@ -918,7 +2635,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "15.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "643": {
       "level": 0,
@@ -927,7 +2661,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "2.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.9%",
+          "source": "WDI (2021)"
+        }
+      ]
     },
     "646": {
       "level": 4,
@@ -936,7 +2687,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "22.6% of population undernourished (2024)"
+      "headlineMetric": "22.6% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "33.1%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.4%",
+          "source": "WDI (2022)"
+        }
+      ]
     },
     "682": {
       "level": 0,
@@ -945,7 +2713,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "10.8%",
+          "source": "UNICEF (2020)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "686": {
       "level": 2,
@@ -954,7 +2739,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "5.3% of population undernourished (2024)"
+      "headlineMetric": "5.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "27.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "17.5%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "688": {
       "level": 0,
@@ -963,7 +2765,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "6.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "5.4%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "694": {
       "level": 4,
@@ -972,7 +2791,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "25.3% of population undernourished (2024)"
+      "headlineMetric": "25.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "88.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "26.3%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "702": {
       "level": 1,
@@ -981,7 +2817,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "10.1% facing moderate or severe food insecurity (2024)"
+      "headlineMetric": "10.1% facing moderate or severe food insecurity (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "10.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "3.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "703": {
       "level": 0,
@@ -990,7 +2843,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "7.3% facing moderate or severe food insecurity (2024)"
+      "headlineMetric": "7.3% facing moderate or severe food insecurity (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "704": {
       "level": 2,
@@ -999,7 +2869,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "6.1% of population undernourished (2024)"
+      "headlineMetric": "6.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "18.2%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "8.8%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "705": {
       "level": 0,
@@ -1008,7 +2895,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "5.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "706": {
       "level": 4,
@@ -1017,7 +2921,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "56.5% of population undernourished (2024)"
+      "headlineMetric": "56.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "710": {
       "level": 2,
@@ -1026,7 +2947,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "11.2% of population undernourished (2024)"
+      "headlineMetric": "11.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "20.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "716": {
       "level": 3,
@@ -1035,7 +2973,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "18.4% of population undernourished (2024)"
+      "headlineMetric": "18.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "70.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "25.9%",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "724": {
       "level": 0,
@@ -1044,7 +2999,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.9%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "728": {
       "level": 3,
@@ -1053,7 +3025,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "19.1% of population undernourished (2024)"
+      "headlineMetric": "19.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "88.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "729": {
       "level": 2,
@@ -1062,7 +3051,24 @@
       "year": 2021,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "10.9% of population undernourished (2021)"
+      "headlineMetric": "10.9% of population undernourished (2021)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2021)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2021)"
+        }
+      ]
     },
     "740": {
       "level": 3,
@@ -1071,7 +3077,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "12.7% of population undernourished (2024)"
+      "headlineMetric": "12.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "35.9%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "748": {
       "level": 3,
@@ -1080,7 +3103,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "15.1% of population undernourished (2024)"
+      "headlineMetric": "15.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "61.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "20.0%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.6%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "752": {
       "level": 0,
@@ -1089,7 +3129,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "756": {
       "level": 0,
@@ -1098,7 +3155,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "2.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "4.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "760": {
       "level": 4,
@@ -1107,7 +3181,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "40.8% of population undernourished (2024)"
+      "headlineMetric": "40.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "762": {
       "level": 2,
@@ -1116,7 +3207,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "8% of population undernourished (2024)"
+      "headlineMetric": "8.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "24.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "13.7%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "26.5%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "764": {
       "level": 2,
@@ -1125,7 +3233,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "5.4% of population undernourished (2024)"
+      "headlineMetric": "5.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "12.4%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "768": {
       "level": 2,
@@ -1134,7 +3259,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "10.2% of population undernourished (2024)"
+      "headlineMetric": "10.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "56.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "20.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "780": {
       "level": 2,
@@ -1143,7 +3285,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "10.4% of population undernourished (2024)"
+      "headlineMetric": "10.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "27.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "22.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "784": {
       "level": 0,
@@ -1152,7 +3311,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "5.0%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "788": {
       "level": 1,
@@ -1161,7 +3337,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "2.8% of population undernourished (2024)"
+      "headlineMetric": "2.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "24.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.5%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "792": {
       "level": 0,
@@ -1170,7 +3363,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "795": {
       "level": 1,
@@ -1179,7 +3389,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4.1% of population undernourished (2024)"
+      "headlineMetric": "4.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "7.2%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "800": {
       "level": 3,
@@ -1188,7 +3415,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "20.9% of population undernourished (2024)"
+      "headlineMetric": "20.9% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "51.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "24.4%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.7%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "804": {
       "level": 2,
@@ -1197,7 +3441,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "10.8% of population undernourished (2024)"
+      "headlineMetric": "10.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "32.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "10.5%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "807": {
       "level": 0,
@@ -1206,7 +3467,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "4.3%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.0%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "818": {
       "level": 2,
@@ -1215,7 +3493,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "8.4% of population undernourished (2024)"
+      "headlineMetric": "8.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "29.9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "12.8%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.1%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "826": {
       "level": 0,
@@ -1224,7 +3519,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "2.0%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "834": {
       "level": 3,
@@ -1233,7 +3545,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "19.1% of population undernourished (2024)"
+      "headlineMetric": "19.1% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "57.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "30.0%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "8.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "840": {
       "level": 0,
@@ -1242,7 +3571,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "10.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "3.8%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "854": {
       "level": 2,
@@ -1251,7 +3597,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "11.7% of population undernourished (2024)"
+      "headlineMetric": "11.7% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "41.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "21.1%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "11.2%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "858": {
       "level": 0,
@@ -1260,7 +3623,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "15.5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "14.1%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "860": {
       "level": 0,
@@ -1269,7 +3649,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "6.5%",
+          "source": "UNICEF (2021)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.4%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "862": {
       "level": 2,
@@ -1278,7 +3675,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "5.3% of population undernourished (2024)"
+      "headlineMetric": "5.3% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "887": {
       "level": 4,
@@ -1287,7 +3701,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "74.4% facing moderate or severe food insecurity (2024)"
+      "headlineMetric": "74.4% facing moderate or severe food insecurity (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "74.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "48.5%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "44.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "894": {
       "level": 4,
@@ -1296,7 +3727,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "41% of population undernourished (2024)"
+      "headlineMetric": "41.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "45.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.8%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "004": {
       "level": 4,
@@ -1305,7 +3753,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "27.8% of population undernourished (2024)"
+      "headlineMetric": "27.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "77.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "44.6%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "008": {
       "level": 2,
@@ -1314,7 +3779,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": false,
-      "headlineMetric": "5.6% of population undernourished (2024)"
+      "headlineMetric": "5.6% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "31.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.6%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "012": {
       "level": 0,
@@ -1323,7 +3805,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "17.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "9.8%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "28.2%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "024": {
       "level": 3,
@@ -1332,7 +3831,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "17.4% of population undernourished (2024)"
+      "headlineMetric": "17.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "75.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "15.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "032": {
       "level": 1,
@@ -1341,7 +3857,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "2.8% of population undernourished (2024)"
+      "headlineMetric": "2.8% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "31.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "051": {
       "level": 0,
@@ -1350,7 +3883,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "7.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "13.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "036": {
       "level": 0,
@@ -1359,7 +3909,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "15.1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "6.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "040": {
       "level": 0,
@@ -1368,7 +3935,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "4.4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "9.7%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "031": {
       "level": 0,
@@ -1377,7 +3961,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "14.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "6.6%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.4%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "044": {
       "level": 1,
@@ -1386,7 +3987,24 @@
       "year": 2022,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "17.2% facing moderate or severe food insecurity (2022)"
+      "headlineMetric": "17.2% facing moderate or severe food insecurity (2022)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "17.2%",
+          "source": "FAO (2022)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "20.0%",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "050": {
       "level": 2,
@@ -1395,7 +4013,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "8.2% of population undernourished (2024)"
+      "headlineMetric": "8.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "26.2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "23.6%",
+          "source": "UNICEF (2022)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     },
     "056": {
       "level": 0,
@@ -1404,7 +4039,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "1.9%",
+          "source": "UNICEF (2023)"
+        },
+        {
+          "label": "Food imports",
+          "value": "12.8%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "084": {
       "level": 1,
@@ -1413,7 +4065,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "4.4% of population undernourished (2024)"
+      "headlineMetric": "4.4% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "12.8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "19.3%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "068": {
       "level": 3,
@@ -1422,7 +4091,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "19.5% of population undernourished (2024)"
+      "headlineMetric": "19.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "29.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "7.6%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "070": {
       "level": 0,
@@ -1431,7 +4117,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "8.7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "18.2%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "072": {
       "level": 3,
@@ -1440,7 +4143,24 @@
       "year": 2024,
       "trend": "improving",
       "isTrending": false,
-      "headlineMetric": "18.2% of population undernourished (2024)"
+      "headlineMetric": "18.2% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "52.0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "16.2%",
+          "source": "WDI (2023)"
+        }
+      ]
     },
     "076": {
       "level": 0,
@@ -1449,7 +4169,24 @@
       "year": 2024,
       "trend": "stable",
       "isTrending": false,
-      "headlineMetric": "<2.5% of population undernourished (2024)"
+      "headlineMetric": "<2.5% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "9.6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "8.0%",
+          "source": "UNICEF (2019)"
+        },
+        {
+          "label": "Food imports",
+          "value": "5.5%",
+          "source": "WDI (2025)"
+        }
+      ]
     },
     "090": {
       "level": 4,
@@ -1458,7 +4195,24 @@
       "year": 2024,
       "trend": "worsening",
       "isTrending": true,
-      "headlineMetric": "27% of population undernourished (2024)"
+      "headlineMetric": "27.0% of population undernourished (2024)",
+      "metrics": [
+        {
+          "label": "Food insecurity",
+          "value": "—",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Child stunting (<5y)",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Food imports",
+          "value": "—",
+          "source": "WDI (2024)"
+        }
+      ]
     }
   }
 }
