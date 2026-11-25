@@ -24,6 +24,23 @@ export interface CountryBasicProfile {
   year: number | null;
 }
 
+export interface CauseMetricItem {
+  label: string;
+  value: string;
+  source: string;
+}
+
+export interface DynamicCountrySummary {
+  level: 0 | 1 | 2 | 3 | 4;
+  rawValue: number;
+  metricType?: string;
+  year: number;
+  trend: TrendDirection;
+  isTrending?: boolean;
+  headlineMetric: string;
+  metrics?: CauseMetricItem[];
+}
+
 const payloadCache = new Map<string, CauseSummaryPayload | null>();
 const inflightRequests = new Map<string, Promise<CauseSummaryPayload | null>>();
 

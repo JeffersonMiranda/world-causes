@@ -1,7 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-// Tabela completa ISO-3 (World Bank) -> ISO Numérico (world-atlas 110m)
 const ALPHA3_TO_NUMERIC: Record<string, string> = {
   AFG: "004", ALB: "008", DZA: "012", AGO: "024", ARG: "032",
   ARM: "051", AUS: "036", AUT: "040", AZE: "031", BHS: "044",
@@ -42,21 +41,23 @@ const ALPHA3_TO_NUMERIC: Record<string, string> = {
 
 interface WorldBankEntry {
   countryiso3code: string;
-  country: { value: string };
   date: string;
   value: number | null;
 }
 
 type MetricType = "safely_managed" | "basic_access";
 
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 function classifyWaterAccess(pct: number, type: MetricType): 0 | 1 | 2 | 3 | 4 {
-  // Para acesso básico, a régua é ligeiramente mais exigente pois não garante tratamento laboratorial
   if (type === "safely_managed") {
-    if (pct >= 95) return 0; // Ótimo
-    if (pct >= 85) return 1; // Bom
-    if (pct >= 70) return 2; // Atenção
-    if (pct >= 50) return 3; // Elevado
-    return 4;                // Crítico
+    if (pct >= 95) return 0;
+    if (pct >= 85) return 1;
+    if (pct >= 70) return 2;
+    if (pct >= 50) return 3;
+    return 4;
   }
 
   if (pct >= 98) return 1;
@@ -76,39 +77,73 @@ function computeTrend(
   return "stable";
 }
 
-async function fetchIndicatorSeries(indicatorCode: string) {
+async function fetchIndicatorSeries(
+  indicatorCode: string,
+  retries = 3,
+) {
   const url = `https://api.worldbank.org/v2/country/all/indicator/${indicatorCode}?format=json&per_page=2500&mrv=6`;
-  const response = await fetch(url);
-  if (!response.ok) {
-    throw new Error(`Erro HTTP ${response.status} ao consultar ${indicatorCode}`);
+
+  for (let attempt = 1; attempt <= retries; attempt++) {
+    const response = await fetch(url, {
+      headers: {
+        "User-Agent": "world-causes-poc/1.0 (water-ingestion)",
+        Accept: "application/json",
+      },
+    });
+
+    if (response.status === 429 || response.status >= 500) {
+      await sleep(attempt * 2000);
+      continue;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Erro HTTP ${response.status} ao consultar ${indicatorCode}`);
+    }
+
+    const payload = (await response.json()) as [unknown, WorldBankEntry[]];
+    const rows = payload[1] ?? [];
+
+    const grouped = new Map<string, WorldBankEntry[]>();
+    for (const row of rows) {
+      if (!ALPHA3_TO_NUMERIC[row.countryiso3code] || row.value === null) continue;
+      const list = grouped.get(row.countryiso3code) ?? [];
+      list.push(row);
+      grouped.set(row.countryiso3code, list);
+    }
+
+    for (const list of grouped.values()) {
+      list.sort((a, b) => Number(b.date) - Number(a.date));
+    }
+
+    return grouped;
   }
 
-  const payload = (await response.json()) as [unknown, WorldBankEntry[]];
-  const rows = payload[1] ?? [];
-
-  const grouped = new Map<string, WorldBankEntry[]>();
-  for (const row of rows) {
-    if (!ALPHA3_TO_NUMERIC[row.countryiso3code] || row.value === null) continue;
-    const list = grouped.get(row.countryiso3code) ?? [];
-    list.push(row);
-    grouped.set(row.countryiso3code, list);
-  }
-
-  for (const list of grouped.values()) {
-    list.sort((a, b) => Number(b.date) - Number(a.date));
-  }
-
-  return grouped;
+  throw new Error(`Falha ao consultar ${indicatorCode} após ${retries} tentativas`);
 }
 
-async function runPocFetch() {
-  console.time("Tempo total de fetch + processamento");
-  console.log("Buscando indicadores JMP (Água Segura + Acesso Básico) em paralelo...");
+function formatPctPt(val: number): string {
+  return `${val.toFixed(1).replace(".", ",")}%`;
+}
 
-  const [safeMap, basicMap] = await Promise.all([
-    fetchIndicatorSeries("SH.H2O.SMDW.ZS"), // Água gerenciada com segurança
-    fetchIndicatorSeries("SH.H2O.BASW.ZS"), // Acesso básico à água potável (fallback)
-  ]);
+function formatPctEn(val: number): string {
+  return `${val.toFixed(1)}%`;
+}
+
+async function runWaterFetch() {
+  console.time("Tempo total de fetch + processamento");
+  console.log("Buscando indicadores JMP & FAO de Água Limpa (sequencial para evitar HTTP 429)...");
+
+  const safeMap = await fetchIndicatorSeries("SH.H2O.SMDW.ZS");
+  await sleep(650);
+  const basicMap = await fetchIndicatorSeries("SH.H2O.BASW.ZS");
+  await sleep(650);
+  const ruralMap = await fetchIndicatorSeries("SH.H2O.BASW.RU.ZS");
+  await sleep(650);
+  const urbanMap = await fetchIndicatorSeries("SH.H2O.BASW.UR.ZS");
+  await sleep(650);
+  const sanitationMap = await fetchIndicatorSeries("SH.STA.BASS.ZS");
+  await sleep(650);
+  const stressMap = await fetchIndicatorSeries("ER.H2O.FWST.ZS");
 
   const ptCountries: Record<string, unknown> = {};
   const enCountries: Record<string, unknown> = {};
@@ -137,17 +172,72 @@ async function runPocFetch() {
     const level = classifyWaterAccess(pct, metricType);
     const trend = computeTrend(pct, oldest?.value ?? null);
     const year = Number(latest.date);
-    const pctPt = pct.toString().replace(".", ",");
+
+    // Extrai valores mais recentes dos 3 indicadores complementares
+    const ruralLatest = ruralMap.get(iso3)?.[0];
+    const urbanLatest = urbanMap.get(iso3)?.[0];
+    const sanitationLatest = sanitationMap.get(iso3)?.[0];
+    const stressLatest = stressMap.get(iso3)?.[0];
+
+    const ruralUrbanPt =
+      ruralLatest && urbanLatest
+        ? `${formatPctPt(ruralLatest.value!)} / ${formatPctPt(urbanLatest.value!)}`
+        : ruralLatest
+          ? `${formatPctPt(ruralLatest.value!)} (rural)`
+          : "—";
+
+    const ruralUrbanEn =
+      ruralLatest && urbanLatest
+        ? `${formatPctEn(ruralLatest.value!)} / ${formatPctEn(urbanLatest.value!)}`
+        : ruralLatest
+          ? `${formatPctEn(ruralLatest.value!)} (rural)`
+          : "—";
+
+    const metricsPt = [
+      {
+        label: "Rural vs. Urbana",
+        value: ruralUrbanPt,
+        source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
+      },
+      {
+        label: "Saneamento básico",
+        value: sanitationLatest ? formatPctPt(sanitationLatest.value!) : "—",
+        source: `JMP (${sanitationLatest?.date ?? year})`,
+      },
+      {
+        label: "Estresse hídrico",
+        value: stressLatest ? formatPctPt(stressLatest.value!) : "—",
+        source: `FAO (${stressLatest?.date ?? year})`,
+      },
+    ];
+
+    const metricsEn = [
+      {
+        label: "Rural vs. Urban",
+        value: ruralUrbanEn,
+        source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
+      },
+      {
+        label: "Basic sanitation",
+        value: sanitationLatest ? formatPctEn(sanitationLatest.value!) : "—",
+        source: `JMP (${sanitationLatest?.date ?? year})`,
+      },
+      {
+        label: "Water stress",
+        value: stressLatest ? formatPctEn(stressLatest.value!) : "—",
+        source: `FAO (${stressLatest?.date ?? year})`,
+      },
+    ];
 
     const headlinePt =
       metricType === "safely_managed"
-        ? `${pctPt}% com água gerenciada com segurança (${year})`
-        : `${pctPt}% com acesso básico à água potável (${year})`;
+        ? `${formatPctPt(pct)} com água gerenciada com segurança (${year})`
+        : `${formatPctPt(pct)} com acesso básico à água potável (${year})`;
 
     const headlineEn =
       metricType === "safely_managed"
-        ? `${pct}% with safely managed drinking water (${year})`
-        : `${pct}% with at least basic drinking water (${year})`;
+        ? `${formatPctEn(pct)} with safely managed drinking water (${year})`
+        : `${formatPctEn(pct)} with at least basic drinking water (${year})`;
 
     ptCountries[isoNumeric] = {
       level,
@@ -157,6 +247,7 @@ async function runPocFetch() {
       trend,
       isTrending: level === 4 && trend === "worsening",
       headlineMetric: headlinePt,
+      metrics: metricsPt,
     };
 
     enCountries[isoNumeric] = {
@@ -167,6 +258,7 @@ async function runPocFetch() {
       trend,
       isTrending: level === 4 && trend === "worsening",
       headlineMetric: headlineEn,
+      metrics: metricsEn,
     };
   }
 
@@ -178,7 +270,7 @@ async function runPocFetch() {
     JSON.stringify(
       {
         causeId: "clean-water",
-        source: "WHO / UNICEF JMP (World Bank API)",
+        source: "WHO / UNICEF JMP & FAO (World Bank API)",
         countries: ptCountries,
       },
       null,
@@ -191,7 +283,7 @@ async function runPocFetch() {
     JSON.stringify(
       {
         causeId: "clean-water",
-        source: "WHO / UNICEF JMP (World Bank API)",
+        source: "WHO / UNICEF JMP & FAO (World Bank API)",
         countries: enCountries,
       },
       null,
@@ -201,11 +293,11 @@ async function runPocFetch() {
 
   console.timeEnd("Tempo total de fetch + processamento");
   console.log(
-    `Total mapeado: ${safeCount + fallbackCount} países (${safeCount} com água segura + ${fallbackCount} via fallback de acesso básico)`,
+    `Total mapeado: ${safeCount + fallbackCount} países (${safeCount} água segura + ${fallbackCount} acesso básico)`,
   );
   console.log("Brasil (076):", ptCountries["076"]);
-  console.log("Argentina (032 - fallback):", ptCountries["032"]);
-  console.log("Venezuela (862 - fallback):", ptCountries["862"]);
+  console.log("Peru (604):", ptCountries["604"]);
+  console.log("México (484):", ptCountries["484"]);
 }
 
-runPocFetch().catch(console.error);
+runWaterFetch().catch(console.error);
