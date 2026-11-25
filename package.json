@@ -11,7 +11,10 @@
 		"test:watch": "vitest",
 		"lint": "biome lint .",
 		"format": "biome format --write .",
-		"check": "biome check --write ."
+		"check": "biome check --write .",
+    "fetch-hunger": "npx tsx scripts/poc-fetch-hunger",
+    "fetch-energy": "npx tsx scripts/poc-fetch-energy",
+    "fetch-water": "npx tsx scripts/poc-fetch-water"
 	},
 	"dependencies": {
 		"d3-ease": "^3.0.2",
