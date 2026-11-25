@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { computed, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import type { GlobalCause } from "../constants/causesCatalog";
 import type { CountryBasicProfile } from "../services/causesDataService";
 import type { CountryQuickInsight } from "../utils/countryQuickInfo";
 
-defineProps<{
+const props = defineProps<{
   isOpen: boolean;
   insight: CountryQuickInsight | null;
   profile: CountryBasicProfile | null;
@@ -16,7 +17,41 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const { t, locale } = useI18n();
+const { t, locale, tm } = useI18n();
+const previewStepIndex = ref<number | null>(null);
+
+watch(
+  () => [props.insight?.displayName, props.activeCause.id],
+  () => {
+    previewStepIndex.value = null;
+  },
+);
+
+const levelLabels = computed(() => (tm("levels") as string[]) ?? []);
+
+const activeStepLabel = computed(() => {
+  if (previewStepIndex.value !== null) {
+    return levelLabels.value[previewStepIndex.value] ?? "";
+  }
+  return props.insight?.levelLabel ?? "";
+});
+
+const radialPercentage = computed<number | null>(() => {
+  const metric = props.insight?.headlineMetric ?? "";
+  const match = metric.match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if (!match?.[1]) return null;
+  const parsed = Number.parseFloat(match[1].replace(",", "."));
+  if (Number.isNaN(parsed)) return null;
+  return Math.min(100, Math.max(0, parsed));
+});
+
+const RING_RADIUS = 23;
+const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
+
+const ringDashOffset = computed(() => {
+  if (radialPercentage.value === null) return RING_CIRCUMFERENCE;
+  return RING_CIRCUMFERENCE * (1 - radialPercentage.value / 100);
+});
 
 function formatPopulation(pop: number | null | undefined): string {
   if (!pop) return "—";
@@ -42,12 +77,32 @@ function formatGdp(gdp: number | null | undefined): string {
   }
   return isPt ? `US$ ${gdp}` : `$${gdp}`;
 }
+
+function extractSinglePct(value: string): number | null {
+  if (value.includes("/")) return null;
+  const match = value.match(/(\d+(?:[.,]\d+)?)\s*%/);
+  if (!match?.[1]) return null;
+  const num = Number.parseFloat(match[1].replace(",", "."));
+  return Number.isNaN(num) ? null : Math.min(100, Math.max(0, num));
+}
+
+function getMetricIconType(
+  label: string,
+): "rural" | "sanitation" | "stress" | "default" {
+  const lower = label.toLowerCase();
+  if (lower.includes("rural") || lower.includes("urban")) return "rural";
+  if (lower.includes("saneamento") || lower.includes("sanitation"))
+    return "sanitation";
+  if (lower.includes("estresse") || lower.includes("stress")) return "stress";
+  return "default";
+}
 </script>
 
 <template>
   <Transition name="drawer">
     <aside v-if="isOpen && insight" class="country-drawer">
-      <div class="drawer-header">
+      <!-- Cabeçalho limpo com causa compacta e botão de fechar contrastante -->
+      <header class="drawer-header">
         <div class="drawer-title-group">
           <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-lg" />
           <span v-else class="drawer-flag">{{ insight.flag }}</span>
@@ -62,42 +117,101 @@ function formatGdp(gdp: number | null | undefined): string {
         </div>
 
         <button type="button" class="close-btn" :aria-label="t('ui.closePanel')" @click="emit('close')">
-          ✕
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6"
+            stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
         </button>
-      </div>
+      </header>
 
-      <!-- Faixa de Dados Básicos do País -->
-      <div v-if="profile" class="country-facts-strip">
+      <!-- Faixa de Perfil Básico (Subcards brancos sobre fundo slate) -->
+      <section v-if="profile" class="country-facts-strip">
         <div class="fact-cell">
-          <span class="fact-label">{{ t("ui.population") }}</span>
+          <div class="fact-top">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+              </svg>
+            </span>
+            <span class="fact-label">{{ t("ui.population") }}</span>
+          </div>
           <strong class="fact-value">
             {{ formatPopulation(profile.population) }}
           </strong>
         </div>
+
         <div class="fact-cell">
-          <span class="fact-label">{{ t("ui.urbanPop") }}</span>
+          <div class="fact-top">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01" />
+              </svg>
+            </span>
+            <span class="fact-label">{{ t("ui.urbanPop") }}</span>
+          </div>
           <strong class="fact-value">
             {{ profile.urbanPct !== null ? `${profile.urbanPct}%` : "—" }}
           </strong>
         </div>
+
         <div class="fact-cell">
-          <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
+          <div class="fact-top">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11" />
+              </svg>
+            </span>
+            <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
+          </div>
           <strong class="fact-value">
             {{ formatGdp(profile.gdpPerCapita) }}
           </strong>
         </div>
-      </div>
+      </section>
 
-      <!-- Card de Situação Atual + Tendência -->
+      <!-- Conteúdo Principal da Causa -->
       <template v-if="insight.hasData">
-        <div class="status-scale-card">
+        <!-- Hero Card: Branco puro com borda lateral na cor da causa -->
+        <section class="hero-metric-card" :style="{
+          '--level-color': fillColor,
+          '--cause-color': activeCause.accent,
+        }">
+          <div v-if="radialPercentage !== null" class="radial-gauge" aria-hidden="true">
+            <svg viewBox="0 0 56 56" class="radial-svg">
+              <circle cx="28" cy="28" :r="RING_RADIUS" class="radial-track" />
+              <circle cx="28" cy="28" :r="RING_RADIUS" class="radial-progress" :style="{
+                strokeDasharray: RING_CIRCUMFERENCE,
+                strokeDashoffset: ringDashOffset,
+              }" />
+            </svg>
+            <span class="radial-value">{{ radialPercentage.toFixed(0) }}%</span>
+          </div>
+
+          <div class="hero-metric-copy">
+            <strong class="hero-headline">{{ insight.headlineMetric }}</strong>
+          </div>
+        </section>
+
+        <!-- Subcard de Situação Atual + Escala Interativa -->
+        <section class="status-scale-card">
           <div class="status-scale-header">
             <div class="status-main">
               <span class="status-caption">{{ t("ui.currentSituation") }}</span>
               <div class="status-badge-row">
-                <span class="status-dot-lg" :style="{ backgroundColor: fillColor }" />
+                <span class="status-dot-lg" :style="{
+                  backgroundColor:
+                    previewStepIndex !== null
+                      ? activeCause.scale[previewStepIndex]
+                      : fillColor,
+                }" />
                 <strong class="status-title">
-                  {{ insight.levelLabel }}
+                  {{ activeStepLabel }}
                 </strong>
               </div>
             </div>
@@ -105,40 +219,92 @@ function formatGdp(gdp: number | null | undefined): string {
             <div class="trend-box">
               <span class="status-caption">{{ t("ui.recentDirection") }}</span>
               <span class="trend-pill" :class="insight.trend">
-                {{ insight.trendLabel }}
+                <svg v-if="insight.trend === 'improving'" viewBox="0 0 24 24" width="12" height="12" fill="none"
+                  stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+                <svg v-else-if="insight.trend === 'worsening'" viewBox="0 0 24 24" width="12" height="12" fill="none"
+                  stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="m7 7 10 10M17 7v10H7" />
+                </svg>
+                <svg v-else viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
+                  stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14m-5-5 5 5-5 5" />
+                </svg>
+                {{ insight.trendLabel.replace(/^[↗↘→]\s*/, "") }}
               </span>
             </div>
           </div>
 
-          <div class="scale-steps" aria-hidden="true">
-            <div v-for="(color, idx) in activeCause.scale" :key="idx" class="scale-step"
-              :class="{ current: idx === insight.level }" :style="{
-                backgroundColor: color,
-                opacity: idx === insight.level ? 1 : 0.28,
-              }" />
+          <div class="scale-steps" role="group" :aria-label="t('ui.currentSituation')">
+            <button v-for="(color, idx) in activeCause.scale" :key="idx" type="button" class="scale-step-btn" :class="{
+              current: idx === insight.level,
+              previewing: previewStepIndex === idx,
+            }" :title="levelLabels[idx]" :style="{
+              backgroundColor: color,
+              opacity:
+                idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
+            }" @mouseenter="previewStepIndex = idx" @mouseleave="previewStepIndex = null"
+              @click="previewStepIndex = previewStepIndex === idx ? null : idx" />
           </div>
 
           <div class="scale-extremes">
             <span>{{ t("ui.better") }}</span>
             <span>{{ t("ui.critical") }}</span>
           </div>
-        </div>
+        </section>
 
-        <div class="drawer-highlight-box">
-          <strong>{{ insight.headlineMetric }}</strong>
-        </div>
+        <!-- Subcards de Indicadores Complementares -->
+        <section v-if="insight.metrics?.length" class="metrics-section">
+          <div class="metrics-grid">
+            <article v-for="metric in insight.metrics" :key="metric.label" class="metric-card">
+              <div class="metric-card-top">
+                <span class="metric-icon-badge" :class="getMetricIconType(metric.label)">
+                  <svg v-if="getMetricIconType(metric.label) === 'rural'" viewBox="0 0 24 24" width="13" height="13"
+                    fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                  </svg>
+                  <svg v-else-if="getMetricIconType(metric.label) === 'sanitation'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                  </svg>
+                  <svg v-else-if="getMetricIconType(metric.label) === 'stress'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                  </svg>
+                  <svg v-else viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
+                    stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
+                  </svg>
+                </span>
+                <span class="metric-source">{{ metric.source }}</span>
+              </div>
 
-        <div v-if="insight.metrics?.length" class="metrics-grid">
-          <div v-for="metric in insight.metrics" :key="metric.label" class="metric-card">
-            <span class="metric-value">{{ metric.value }}</span>
-            <span class="metric-label">{{ metric.label }}</span>
-            <span class="metric-source">{{ metric.source }}</span>
+              <strong class="metric-value">{{ metric.value }}</strong>
+              <span class="metric-label">{{ metric.label }}</span>
+
+              <div v-if="extractSinglePct(metric.value) !== null" class="metric-mini-bar" aria-hidden="true">
+                <div class="metric-mini-fill" :style="{
+                  width: `${extractSinglePct(metric.value)}%`,
+                  backgroundColor: activeCause.accent,
+                }" />
+              </div>
+            </article>
           </div>
-        </div>
+        </section>
       </template>
 
       <template v-else>
         <div class="empty-state-box">
+          <div class="empty-icon">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          </div>
           <p class="empty-title">{{ t("ui.emptyStateTitle") }}</p>
           <p class="drawer-body">{{ t("ui.emptyStateBody") }}</p>
         </div>
@@ -148,24 +314,43 @@ function formatGdp(gdp: number | null | undefined): string {
 </template>
 
 <style scoped>
+/* Superfície base em Slate-100 para contrastar com os subcards brancos */
 .country-drawer {
   position: fixed;
   top: 102px;
   right: 20px;
   bottom: 20px;
-  width: min(400px, calc(100vw - 40px));
+  width: min(412px, calc(100vw - 40px));
   max-height: calc(100dvh - 122px);
   box-sizing: border-box;
   overflow-y: auto;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 22px;
-  padding: 22px;
-  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.42);
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow:
+    0 24px 48px -12px rgba(2, 6, 23, 0.5),
+    0 0 0 1px rgba(255, 255, 255, 0.7) inset;
   z-index: 30;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
+  scrollbar-width: thin;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 2px;
+}
+
+.drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
 }
 
 .rect-flag-lg {
@@ -174,24 +359,16 @@ function formatGdp(gdp: number | null | undefined): string {
   object-fit: cover;
   border-radius: 6px;
   box-shadow:
-    0 2px 6px rgba(15, 23, 42, 0.14),
-    0 0 0 1px rgba(15, 23, 42, 0.12);
+    0 3px 8px rgba(15, 23, 42, 0.16),
+    0 0 0 1px rgba(15, 23, 42, 0.14);
   flex-shrink: 0;
   display: block;
 }
 
-.drawer-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 14px;
-}
-
-.drawer-title-group {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  min-width: 0;
+.drawer-flag {
+  font-size: 32px;
+  line-height: 1;
+  flex-shrink: 0;
 }
 
 .drawer-title-text {
@@ -202,28 +379,23 @@ function formatGdp(gdp: number | null | undefined): string {
   min-width: 0;
 }
 
-.drawer-flag {
-  font-size: 32px;
-  line-height: 1;
-  flex-shrink: 0;
-}
-
 .drawer-header h2 {
   margin: 0;
   font-size: 20px;
   font-weight: 800;
   line-height: 1.15;
   color: #0f172a;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
 }
 
+/* Subtítulo compacto da causa (igual ao original) */
 .drawer-cause-subtitle {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
-  color: #64748b;
+  color: #475569;
   line-height: 1.2;
 }
 
@@ -234,52 +406,78 @@ function formatGdp(gdp: number | null | undefined): string {
   flex-shrink: 0;
 }
 
+/* Botão fechar com alto contraste sobre o fundo #f1f5f9 */
 .close-btn {
   flex-shrink: 0;
-  border: none;
-  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  background: #e2e8f0;
   width: 34px;
   height: 34px;
   border-radius: 50%;
   cursor: pointer;
-  font-size: 13px;
-  font-weight: 700;
-  color: #475569;
+  color: #1e293b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   transition:
-    background-color 150ms ease,
-    color 150ms ease;
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
 }
 
 .close-btn:hover {
-  background: #e2e8f0;
-  color: #0f172a;
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #ffffff;
+  transform: rotate(90deg);
 }
 
+/* Subcards de Perfil Básico (Branco puro contrastando com #f1f5f9) */
 .country-facts-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 10px 12px;
 }
 
 .fact-cell {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  transition:
+    border-color 160ms ease,
+    transform 160ms ease;
+}
+
+.fact-cell:hover {
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.fact-top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fact-icon {
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
 }
 
 .fact-label {
-  font-size: 10.5px;
-  font-weight: 600;
+  font-size: 10px;
+  font-weight: 700;
   color: #64748b;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.35px;
 }
 
 .fact-value {
@@ -288,49 +486,80 @@ function formatGdp(gdp: number | null | undefined): string {
   color: #0f172a;
 }
 
-.metrics-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+/* Hero Card Branco com destaque lateral na cor da causa */
+.hero-metric-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--cause-color);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
 }
 
-.metric-card {
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 10px;
+.radial-gauge {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radial-svg {
+  width: 54px;
+  height: 54px;
+  transform: rotate(-90deg);
+}
+
+.radial-track {
+  fill: none;
+  stroke: #e2e8f0;
+  stroke-width: 5.5;
+}
+
+.radial-progress {
+  fill: none;
+  stroke: var(--level-color);
+  stroke-width: 5.5;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.radial-value {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+.hero-metric-copy {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  min-width: 0;
 }
 
-.metric-value {
-  font-size: 13px;
+.hero-headline {
+  font-size: 14.5px;
   font-weight: 800;
+  line-height: 1.35;
   color: #0f172a;
 }
 
-.metric-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  line-height: 1.25;
-}
-
-.metric-source {
-  font-size: 10px;
-  color: #94a3b8;
-  margin-top: auto;
-}
-
+/* Subcard de Situação Atual + Degraus Interativos */
 .status-scale-card {
-  background: #f8fafc;
+  background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
   padding: 14px;
   display: flex;
   flex-direction: column;
   gap: 10px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
 }
 
 .status-scale-header {
@@ -352,7 +581,7 @@ function formatGdp(gdp: number | null | undefined): string {
 }
 
 .status-caption {
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.4px;
@@ -366,23 +595,27 @@ function formatGdp(gdp: number | null | undefined): string {
 }
 
 .status-dot-lg {
-  width: 14px;
-  height: 14px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   border: 1.5px solid rgba(15, 23, 42, 0.25);
   flex-shrink: 0;
+  transition: background-color 180ms ease;
 }
 
 .status-title {
-  font-size: 16px;
+  font-size: 15.5px;
   font-weight: 800;
   color: #0f172a;
 }
 
 .trend-pill {
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11.5px;
   font-weight: 700;
-  padding: 3px 10px;
+  padding: 4px 10px;
   border-radius: 999px;
   background: #e2e8f0;
   color: #334155;
@@ -408,16 +641,29 @@ function formatGdp(gdp: number | null | undefined): string {
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
   align-items: center;
-  height: 12px;
+  height: 14px;
 }
 
-.scale-step {
+.scale-step-btn {
+  border: none;
+  padding: 0;
   height: 7px;
   border-radius: 999px;
-  transition: all 200ms ease;
+  cursor: pointer;
+  transition:
+    height 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
 }
 
-.scale-step.current {
+.scale-step-btn:hover,
+.scale-step-btn.previewing {
+  height: 11px;
+  transform: scaleY(1.05);
+}
+
+.scale-step-btn.current {
   height: 11px;
   box-shadow: 0 0 0 2px #0f172a;
 }
@@ -428,41 +674,143 @@ function formatGdp(gdp: number | null | undefined): string {
   font-size: 10px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.3px;
-  color: #94a3b8;
+  letter-spacing: 0.35px;
+  color: #64748b;
 }
 
-.drawer-highlight-box {
-  background: #f8fafc;
-  border-left: 4px solid var(--accent);
-  padding: 10px 14px;
+/* Subcards de Indicadores Complementares */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 11px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  border-color: #94a3b8;
+  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
+}
+
+.metric-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.metric-icon-badge {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.metric-icon-badge.rural {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.metric-icon-badge.sanitation {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.metric-icon-badge.stress {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.metric-source {
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.metric-value {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.2;
+  margin-top: 2px;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.metric-mini-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+  margin-top: auto;
+}
+
+.metric-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 350ms ease;
+}
+
+/* Estado Vazio */
+.empty-state-box {
+  background: #ffffff;
+  border: 1px dashed #94a3b8;
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.empty-icon {
+  width: 36px;
+  height: 36px;
   border-radius: 10px;
-  font-size: 14px;
+  background: #f1f5f9;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 800;
   color: #0f172a;
 }
 
 .drawer-body {
   margin: 0;
-  font-size: 13.5px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.55;
   color: #475569;
-}
-
-.empty-state-box {
-  background: #f8fafc;
-  border: 1px dashed #cbd5e1;
-  border-radius: 16px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.empty-title {
-  margin: 0;
-  font-size: 14px;
-  font-weight: 700;
-  color: #0f172a;
 }
 
 .drawer-enter-active,
@@ -485,8 +833,8 @@ function formatGdp(gdp: number | null | undefined): string {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    max-height: 58dvh;
-    border-radius: 20px;
+    max-height: 62dvh;
+    border-radius: 22px;
     padding: 18px;
   }
 
