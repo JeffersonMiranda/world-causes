@@ -1,4 +1,4 @@
-import { geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
+import { geoDistance, geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 import { feature } from "topojson-client";
 import worldData from "world-atlas/countries-110m.json";
@@ -208,4 +208,50 @@ export function buildMapScene() {
     countries,
     labelableCountries: filterNonOverlappingLabels(countries),
   };
+}
+
+export function buildGeoTourOrder(
+  startCountryId: string,
+  countries: CountryFeature[],
+  validIds?: Set<string>,
+): CountryFeature[] {
+  const pool = validIds
+    ? countries.filter((c) => validIds.has(c.id) || c.id === startCountryId)
+    : countries;
+
+  const start = pool.find((c) => c.id === startCountryId);
+  if (!start || pool.length <= 1) return pool;
+
+  // Converte centroids [x, y] projetados de volta para [lon, lat] reais
+  const coordsMap = new Map<string, [number, number]>();
+  for (const country of pool) {
+    const inverted = mapProjection.invert?.(country.centroid);
+    coordsMap.set(country.id, inverted ?? [0, 0]);
+  }
+
+  const ordered: CountryFeature[] = [start];
+  const visited = new Set<string>([start.id]);
+  let currentCoords = coordsMap.get(start.id)!;
+
+  while (ordered.length < pool.length) {
+    let nearest: CountryFeature | null = null;
+    let minDistance = Number.POSITIVE_INFINITY;
+
+    for (const candidate of pool) {
+      if (visited.has(candidate.id)) continue;
+      const candidateCoords = coordsMap.get(candidate.id)!;
+      const dist = geoDistance(currentCoords, candidateCoords);
+      if (dist < minDistance) {
+        minDistance = dist;
+        nearest = candidate;
+      }
+    }
+
+    if (!nearest) break;
+    visited.add(nearest.id);
+    ordered.push(nearest);
+    currentCoords = coordsMap.get(nearest.id)!;
+  }
+
+  return ordered;
 }

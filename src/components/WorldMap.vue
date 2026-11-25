@@ -21,6 +21,7 @@ import {
   MAP_HEIGHT,
   MAP_WIDTH,
   type RegionPreset,
+  buildGeoTourOrder,
   buildMapScene,
 } from "../utils/mapGeometry";
 import CausesMenu from "./CausesMenu.vue";
@@ -47,6 +48,7 @@ const tooltipComponentRef = ref<InstanceType<typeof CountryQuickTooltip> | null>
 
 const countryProfiles = ref<Record<string, CountryBasicProfile>>({});
 const activeCausePayload = ref<CauseSummaryPayload | null>(null);
+const geoTourList = ref<CountryFeature[]>([]);
 
 const {
   activeRegionId,
@@ -90,6 +92,19 @@ onMounted(async () => {
   countryProfiles.value = await fetchCountriesProfiles();
 });
 
+const validDataCountryIds = computed(() => {
+  const ids = new Set<string>();
+  for (const [id, insight] of countryInsightsMap.value.entries()) {
+    if (insight.hasData) ids.add(id);
+  }
+  return ids;
+});
+
+const currentTourIndex = computed(() => {
+  if (!selectedCountry.value) return -1;
+  return geoTourList.value.findIndex((c) => c.id === selectedCountry.value?.id);
+});
+
 const countryInsightsMap = computed(() => {
   const currentLocale = locale.value as SupportedLocale;
   const countriesRecord = activeCausePayload.value?.countries ?? {};
@@ -110,6 +125,8 @@ const countryInsightsMap = computed(() => {
   }
   return map;
 });
+
+
 
 function getInsight(country: CountryFeature): CountryQuickInsight {
   return (
@@ -191,10 +208,29 @@ function handleFocusRegion(region: RegionPreset) {
   focusRegion(region);
 }
 
-function selectAndFocusCountry(country: CountryFeature) {
+function selectAndFocusCountry(country: CountryFeature, rebuildTour = true) {
   mobilePeekCountry.value = null;
   selectedCountry.value = country;
+
+  if (rebuildTour || !geoTourList.value.some((c) => c.id === country.id)) {
+    geoTourList.value = buildGeoTourOrder(
+      country.id,
+      scene.value.countries,
+      validDataCountryIds.value,
+    );
+  }
+
   focusCountry(country);
+}
+
+function stepGeoTour(direction: -1 | 1) {
+  const list = geoTourList.value;
+  if (list.length <= 1 || currentTourIndex.value === -1) return;
+  const nextIndex = (currentTourIndex.value + direction + list.length) % list.length;
+  const target = list[nextIndex];
+  if (target) {
+    selectAndFocusCountry(target, false);
+  }
 }
 
 function handleCountryClick(country: CountryFeature) {
@@ -306,9 +342,12 @@ function handleMouseMove(event: MouseEvent) {
       </g>
     </svg>
 
+
+
     <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
       :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
-        " @close="closeDrawer" />
+        " :tour-position="currentTourIndex >= 0 ? currentTourIndex + 1 : 0" :tour-total="geoTourList.length"
+      @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
   </div>
 </template>
 
