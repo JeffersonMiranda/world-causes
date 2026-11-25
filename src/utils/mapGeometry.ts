@@ -20,42 +20,8 @@ export interface RegionPreset {
   scale: number;
 }
 
-export interface ColorTheme {
-  id: string;
-  label: string;
-  accent: string;
-  scale: [string, string, string, string, string];
-}
-
 export const MAP_WIDTH = 960;
 export const MAP_HEIGHT = 500;
-
-export const COLOR_THEMES: ColorTheme[] = [
-  {
-    id: "neutral",
-    label: "Base Clean",
-    accent: "#0284c7",
-    scale: ["#cbd5e1", "#cbd5e1", "#cbd5e1", "#cbd5e1", "#cbd5e1"],
-  },
-  {
-    id: "ocean",
-    label: "Água & Clima",
-    accent: "#0284c7",
-    scale: ["#bae6fd", "#38bdf8", "#0284c7", "#1d4ed8", "#1e1b4b"],
-  },
-  {
-    id: "heat",
-    label: "Crise & Calor",
-    accent: "#e11d48",
-    scale: ["#fef08a", "#fb923c", "#f43f5e", "#be123c", "#4c0519"],
-  },
-  {
-    id: "forest",
-    label: "Florestas & Vida",
-    accent: "#059669",
-    scale: ["#bbf7d0", "#34d399", "#059669", "#065f46", "#022c22"],
-  },
-];
 
 export const REGION_PRESETS: RegionPreset[] = [
   { id: "world", label: "Mundo", x: 0, y: 0, scale: 1 },

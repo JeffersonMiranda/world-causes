@@ -7,6 +7,9 @@ import { computed, onMounted, onUnmounted, ref } from "vue";
 import {
   COLOR_THEMES,
   type ColorTheme,
+  MAP_SURFACE_PALETTE,
+} from "../constants/mapPalette";
+import {
   type CountryFeature,
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -27,6 +30,16 @@ const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
 let rafId = 0;
+
+const shellStyles = computed(() => ({
+  "--accent": activeTheme.value.accent,
+  "--viewport-bg": MAP_SURFACE_PALETTE.viewportBg,
+  "--ocean-stroke": MAP_SURFACE_PALETTE.oceanStroke,
+  "--graticule-stroke": MAP_SURFACE_PALETTE.graticuleStroke,
+  "--country-stroke": MAP_SURFACE_PALETTE.countryStroke,
+  "--country-hover-stroke": MAP_SURFACE_PALETTE.countryHoverStroke,
+  "--country-selected-stroke": MAP_SURFACE_PALETTE.countrySelectedStroke,
+}));
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
@@ -132,35 +145,59 @@ function handleMouseMove(event: MouseEvent) {
 }
 
 function getCountryFill(country: CountryFeature): string {
-  return activeTheme.value.scale[country.mockLevel] ?? "#cbd5e1";
+  return (
+    activeTheme.value.scale[country.mockLevel] ??
+    MAP_SURFACE_PALETTE.defaultLand
+  );
 }
 </script>
 
 <template>
-  <div class="map-shell" :style="{ '--accent': activeTheme.accent }" @mousemove="handleMouseMove">
+  <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
     <header class="top-bar">
       <div class="theme-pills" role="group" aria-label="Paletas de teste">
-        <button v-for="theme in COLOR_THEMES" :key="theme.id" type="button" class="pill-btn"
-          :class="{ active: activeTheme.id === theme.id }" @click="activeTheme = theme">
-          <span class="theme-dot" :style="{ backgroundColor: theme.scale[2] }" />
+        <button
+          v-for="theme in COLOR_THEMES"
+          :key="theme.id"
+          type="button"
+          class="pill-btn"
+          :class="{ active: activeTheme.id === theme.id }"
+          @click="activeTheme = theme"
+        >
+          <span
+            class="theme-dot"
+            :style="{ backgroundColor: theme.scale[2] }"
+          />
           {{ theme.label }}
         </button>
       </div>
     </header>
 
     <nav class="region-bar" aria-label="Zoom por região">
-      <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
-        :class="{ active: activeRegionId === region.id }" @click="focusRegion(region)">
+      <button
+        v-for="region in REGION_PRESETS"
+        :key="region.id"
+        type="button"
+        class="pill-btn"
+        :class="{ active: activeRegionId === region.id }"
+        @click="focusRegion(region)"
+      >
         {{ region.label }}
       </button>
     </nav>
 
-    <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`" class="world-svg" role="img"
-      aria-label="Mapa-múndi interativo">
+    <svg
+      ref="svgRef"
+      :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
+      class="world-svg"
+      role="img"
+      aria-label="Mapa-múndi interativo"
+    >
       <defs>
-        <radialGradient id="ocean-gradient" cx="50%" cy="45%" r="60%">
-          <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="100%" stop-color="#e0f2fe" />
+        <radialGradient id="ocean-gradient" cx="50%" cy="45%" r="62%">
+          <stop offset="0%" :stop-color="MAP_SURFACE_PALETTE.oceanStart" />
+          <stop offset="60%" :stop-color="MAP_SURFACE_PALETTE.oceanMid" />
+          <stop offset="100%" :stop-color="MAP_SURFACE_PALETTE.oceanEnd" />
         </radialGradient>
       </defs>
 
@@ -168,23 +205,39 @@ function getCountryFill(country: CountryFeature): string {
         <path :d="scene.spherePath" class="ocean-sphere" />
         <path :d="scene.graticulePath" class="graticule-lines" />
 
-        <g class="countries-layer" :class="{ 'has-focus': Boolean(hoveredCountry || selectedCountry) }">
-          <path v-for="country in scene.countries" :key="country.id" v-memo="[
-            getCountryFill(country),
-            selectedCountry?.id === country.id,
-            hoveredCountry?.id === country.id,
-            activeTheme.id,
-          ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
+        <g
+          class="countries-layer"
+          :class="{ 'has-focus': Boolean(hoveredCountry || selectedCountry) }"
+        >
+          <path
+            v-for="country in scene.countries"
+            :key="country.id"
+            v-memo="[
+              getCountryFill(country),
+              selectedCountry?.id === country.id,
+              hoveredCountry?.id === country.id,
+              activeTheme.id,
+            ]"
+            :d="country.pathData"
+            :style="{ fill: getCountryFill(country) }"
+            class="country-path"
+            :class="{
               selected: selectedCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               critical:
                 activeTheme.id !== 'neutral' && country.mockLevel === 4,
-            }" @mouseenter="hoveredCountry = country" @mouseleave="hoveredCountry = null"
-            @click="toggleSelectCountry(country)" />
+            }"
+            @mouseenter="hoveredCountry = country"
+            @mouseleave="hoveredCountry = null"
+            @click="toggleSelectCountry(country)"
+          />
         </g>
 
-        <g v-if="selectedCountry"
-          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`" class="radar-marker">
+        <g
+          v-if="selectedCountry"
+          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`"
+          class="radar-marker"
+        >
           <circle r="4" class="radar-ring" />
           <circle r="2.2" class="radar-core" />
         </g>
@@ -193,7 +246,10 @@ function getCountryFill(country: CountryFeature): string {
 
     <div v-show="hoveredCountry" ref="tooltipRef" class="tooltip">
       <div v-if="hoveredCountry" class="tooltip-title">
-        <span class="tooltip-swatch" :style="{ backgroundColor: getCountryFill(hoveredCountry) }" />
+        <span
+          class="tooltip-swatch"
+          :style="{ backgroundColor: getCountryFill(hoveredCountry) }"
+        />
         <strong>{{ hoveredCountry.name }}</strong>
       </div>
       <span class="tooltip-hint">Clique para aproximar</span>
@@ -203,7 +259,12 @@ function getCountryFill(country: CountryFeature): string {
       <aside v-if="selectedCountry" class="country-drawer">
         <div class="drawer-header">
           <h2>{{ selectedCountry.name }}</h2>
-          <button type="button" class="close-btn" aria-label="Fechar painel" @click="closeDrawer">
+          <button
+            type="button"
+            class="close-btn"
+            aria-label="Fechar painel"
+            @click="closeDrawer"
+          >
             ✕
           </button>
         </div>
@@ -224,7 +285,7 @@ function getCountryFill(country: CountryFeature): string {
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: #eef4fa;
+  background: var(--viewport-bg);
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
   cursor: default;
@@ -238,24 +299,24 @@ function getCountryFill(country: CountryFeature): string {
 
 .ocean-sphere {
   fill: url(#ocean-gradient);
-  stroke: #cbd5e1;
-  stroke-width: 1px;
+  stroke: var(--ocean-stroke);
+  stroke-width: 1.2px;
 }
 
 .graticule-lines {
   fill: none;
-  stroke: #0284c7;
-  stroke-width: 0.35px;
-  stroke-opacity: 0.25;
+  stroke: var(--graticule-stroke);
+  stroke-width: 0.4px;
+  stroke-opacity: 0.22;
   pointer-events: none;
 }
 
 .countries-layer.has-focus .country-path {
-  opacity: 0.72;
+  opacity: 0.76;
 }
 
 .country-path {
-  stroke: #ffffff;
+  stroke: var(--country-stroke);
   stroke-width: 0.55px;
   stroke-linejoin: round;
   transition:
@@ -273,9 +334,8 @@ function getCountryFill(country: CountryFeature): string {
   100% {
     fill-opacity: 1;
   }
-
   50% {
-    fill-opacity: 0.72;
+    fill-opacity: 0.74;
   }
 }
 
@@ -285,13 +345,13 @@ function getCountryFill(country: CountryFeature): string {
 }
 
 .country-path.hovered {
-  stroke: #0f172a;
-  stroke-width: 1px;
+  stroke: var(--country-hover-stroke);
+  stroke-width: 1.2px;
 }
 
 .country-path.selected {
-  stroke: #0f172a;
-  stroke-width: 1.3px;
+  stroke: var(--country-selected-stroke);
+  stroke-width: 1.4px;
 }
 
 .radar-marker {
@@ -317,7 +377,6 @@ function getCountryFill(country: CountryFeature): string {
     transform: scale(0.6);
     opacity: 0.95;
   }
-
   100% {
     transform: scale(3.4);
     opacity: 0;
@@ -336,11 +395,11 @@ function getCountryFill(country: CountryFeature): string {
 .region-bar {
   display: flex;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.94);
+  background: rgba(255, 255, 255, 0.96);
   padding: 6px;
   border-radius: 999px;
-  border: 1px solid #e2e8f0;
-  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
 }
 
 .region-bar {
@@ -360,7 +419,7 @@ function getCountryFill(country: CountryFeature): string {
   border-radius: 999px;
   font-size: 13px;
   font-weight: 600;
-  color: #334155;
+  color: #1e293b;
   cursor: pointer;
   transition:
     background-color 150ms ease,
@@ -369,7 +428,7 @@ function getCountryFill(country: CountryFeature): string {
 }
 
 .pill-btn:hover {
-  background: rgba(148, 163, 184, 0.16);
+  background: rgba(148, 163, 184, 0.2);
 }
 
 .pill-btn.active {
@@ -398,7 +457,8 @@ function getCountryFill(country: CountryFeature): string {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  border: 1px solid #334155;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
   will-change: transform;
 }
 
@@ -427,10 +487,9 @@ function getCountryFill(country: CountryFeature): string {
   bottom: 24px;
   width: 340px;
   background: #ffffff;
-  border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
+  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.35);
   z-index: 15;
   display: flex;
   flex-direction: column;
