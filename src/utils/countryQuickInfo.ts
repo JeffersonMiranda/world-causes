@@ -1,6 +1,6 @@
 import type { GlobalCause } from "../constants/causesCatalog";
 import { i18n, type SupportedLocale } from "../i18n";
-import type { DynamicCountrySummary } from "../services/causesDataService";
+import type { CauseMetricItem, DynamicCountrySummary } from "../services/causesDataService";
 import { getLocalizedCountryName, NUMERIC_TO_ALPHA2 } from "./countryNames";
 
 export type TrendDirection = "worsening" | "stable" | "improving";
@@ -17,6 +17,7 @@ export interface CountryQuickInsight {
   trend: TrendDirection;
   trendLabel: string;
   isTrending: boolean;
+  metrics: CauseMetricItem[];
 }
 
 export function getAlpha2Code(numericIsoId: string): string | null {
@@ -70,6 +71,7 @@ export function getCountryCauseInsight(
       trend: "stable",
       trendLabel: "—",
       isTrending: false,
+      metrics: [],
     };
   }
 
@@ -87,5 +89,6 @@ export function getCountryCauseInsight(
     trend: dynamicRecord.trend,
     trendLabel: t(`trends.${dynamicRecord.trend}`),
     isTrending: Boolean(dynamicRecord.isTrending),
+    metrics: dynamicRecord.metrics ?? [],
   };
 }
