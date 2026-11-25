@@ -86,16 +86,33 @@ function extractSinglePct(value: string): number | null {
   return Number.isNaN(num) ? null : Math.min(100, Math.max(0, num));
 }
 
+
 function getMetricIconType(
   label: string,
-): "rural" | "sanitation" | "stress" | "default" {
+): "rural" | "sanitation" | "stress" | "food" | "energy" | "default" {
   const lower = label.toLowerCase();
   if (lower.includes("rural") || lower.includes("urban")) return "rural";
   if (lower.includes("saneamento") || lower.includes("sanitation"))
     return "sanitation";
   if (lower.includes("estresse") || lower.includes("stress")) return "stress";
+  if (
+    lower.includes("aliment") ||
+    lower.includes("food") ||
+    lower.includes("infantil") ||
+    lower.includes("stunting")
+  )
+    return "food";
+  if (
+    lower.includes("eletricidade") ||
+    lower.includes("electricity") ||
+    lower.includes("cozinha") ||
+    lower.includes("cooking") ||
+    lower.includes("co₂")
+  )
+    return "energy";
   return "default";
 }
+
 </script>
 
 <template>
@@ -274,6 +291,19 @@ function getMetricIconType(
                     stroke-linejoin="round">
                     <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
                   </svg>
+
+                  <svg v-else-if="getMetricIconType(metric.label) === 'food'" viewBox="0 0 24 24" width="13" height="13"
+                    fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                    <path d="M10 2c1 .5 2 2 2 5" />
+                  </svg>
+                  <svg v-else-if="getMetricIconType(metric.label) === 'energy'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                  </svg>
+
                   <svg v-else viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
                     stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
@@ -722,6 +752,16 @@ function getMetricIconType(
   justify-content: center;
   background: #f1f5f9;
   color: #334155;
+}
+
+.metric-icon-badge.food {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.metric-icon-badge.energy {
+  background: #fef9c3;
+  color: #a16207;
 }
 
 .metric-icon-badge.rural {
