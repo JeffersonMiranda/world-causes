@@ -11,8 +11,6 @@ const props = defineProps<{
   profile: CountryBasicProfile | null;
   activeCause: GlobalCause;
   fillColor: string;
-  tourPosition?: number;
-  tourTotal?: number;
 }>();
 
 const emit = defineEmits<{
@@ -156,33 +154,6 @@ onUnmounted(() => {
     <aside v-if="isOpen && insight" class="country-drawer">
       <!-- Cabeçalho limpo com causa compacta e botão de fechar contrastante -->
       <header class="drawer-header">
-        <nav v-if="tourTotal && tourTotal > 1" class="geo-tour-bar" aria-label="Country navigation">
-          <button type="button" class="tour-nav-btn" title="País vizinho anterior (←)" @click="emit('prevCountry')">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="m15 18-6-6 6-6" />
-            </svg>
-          </button>
-
-          <span class="tour-counter">
-            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <path
-                d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-            </svg>
-            <strong>{{ tourPosition }}</strong> / {{ tourTotal }}
-            <kbd class="kbd-hint">← →</kbd>
-          </span>
-
-          <button type="button" class="tour-nav-btn" title="Próximo país vizinho (→)" @click="emit('nextCountry')">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path d="m9 18 6-6-6-6" />
-            </svg>
-          </button>
-        </nav>
-
         <div class="drawer-title-group">
           <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-lg" />
           <span v-else class="drawer-flag">{{ insight.flag }}</span>
@@ -929,70 +900,8 @@ onUnmounted(() => {
   opacity: 0;
 }
 
-.geo-tour-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 5px 8px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-}
 
-.tour-nav-btn {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  border: 1px solid #e2e8f0;
-  background: #f8fafc;
-  color: #1e293b;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    border-color 150ms ease,
-    color 150ms ease;
-}
 
-.tour-nav-btn:hover {
-  background: #0f172a;
-  border-color: #0f172a;
-  color: #ffffff;
-}
-
-.tour-counter {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  color: #64748b;
-}
-
-.tour-counter strong {
-  color: #0f172a;
-  font-weight: 800;
-}
-
-.kbd-hint {
-  margin-left: 4px;
-  padding: 1px 6px;
-  font-family: ui-monospace, SFMono-Regular, monospace;
-  font-size: 10px;
-  font-weight: 700;
-  color: #475569;
-  background: #f1f5f9;
-  border: 1px solid #cbd5e1;
-  border-radius: 5px;
-}
-
-@media (max-width: 767px) {
-  .kbd-hint {
-    display: none;
-  }
-}
 
 
 @media (max-width: 767px) {

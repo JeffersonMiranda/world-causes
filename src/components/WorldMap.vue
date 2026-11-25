@@ -346,8 +346,7 @@ function handleMouseMove(event: MouseEvent) {
 
     <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
       :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
-        " :tour-position="currentTourIndex >= 0 ? currentTourIndex + 1 : 0" :tour-total="geoTourList.length"
-      @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
+        " @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
   </div>
 </template>
 
