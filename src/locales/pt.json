@@ -1,0 +1,86 @@
+{
+    "ui": {
+    "better": "Melhor",
+    "critical": "Crítico",
+    "levelCount": "Nível {level} • {count} países",
+    "search": "Buscar",
+    "searchPlaceholder": "Digite o nome de um país (ex: Brasil, Peru, Chile)...",
+    "searchEmpty": "Nenhum país encontrado para \"{query}\".",
+    "panorama": "Panorama",
+    "panoramaEyebrow": "Panorama • {cause}",
+    "panoramaTitle": "Destaques no Mapa",
+    "mostAttention": "Maior Atenção",
+    "bestIndicators": "Melhores Indicadores",
+    "panoramaEmpty": "Ainda não há países ranqueados para {cause} nesta etapa. Selecione Água Limpa para explorar os destaques da América do Sul.",
+    "detailsBtn": "Detalhes →",
+    "trending": "⚡ Em alta",
+    "noData": "Sem dados",
+    "noDataMetric": "Ainda não há dados cadastrados para este país",
+    "situation": "Situação: {label} ({level}/5)",
+    "keyIndicators": "Indicadores Principais",
+    "localOrgs": "Quem atua no local",
+    "emptyStateTitle": "Ainda sem dados para esta combinação",
+    "emptyStateBody": "Nesta etapa de testes, carregamos dados reais de Água Limpa para os países da América do Sul. Clique em países como Brasil, Peru, Chile ou Venezuela para explorar o painel completo.",
+    "zoomIn": "Aumentar zoom",
+    "zoomOut": "Diminuir zoom",
+    "resetView": "Voltar à visão inicial",
+    "closePanel": "Fechar painel",
+    "switchLanguage": "Mudar idioma"
+  },
+  "levels": ["Ótimo", "Bom", "Atenção", "Elevado", "Crítico"],
+  "trends": {
+    "worsening": "↗ Agravando",
+    "improving": "↘ Melhorando",
+    "stable": "→ Estável"
+  },
+  "regions": {
+    "world": "Mundo",
+    "americas": "Américas",
+    "europe": "Europa",
+        "africa": "África",
+    "asia": "Ásia",
+    "oceania": "Oceania"
+  },
+  "causes": {
+    "clean-water": {
+      "label": "Água Limpa",
+      "tagline": "Acesso à água potável e saneamento básico"
+    },
+    "zero-hunger": {
+      "label": "Fim da Fome",
+      "tagline": "Combate à fome e segurança alimentar"
+    },
+    "forests-nature": {
+      "label": "Florestas Vivas",
+      "tagline": "Preservação de matas e combate ao desmatamento"
+    },
+    "climate-heat": {
+      "label": "Clima & Calor",
+      "tagline": "Ondas de calor, secas e eventos extremos"
+    },
+    "clean-energy": {
+      "label": "Energia Limpa",
+      "tagline": "Transição para energia solar, eólica e renovável"
+    },
+    "education-all": {
+      "label": "Educação",
+      "tagline": "Acesso à escola e alfabetização para todos"
+    },
+    "health-care": {
+      "label": "Saúde Básica",
+      "tagline": "Hospitais, vacinas e atendimento médico essencial"
+    },
+    "oceans-life": {
+      "label": "Vida nos Oceanos",
+      "tagline": "Proteção marinha e redução de plástico nos mares"
+    },
+    "wildlife-care": {
+      "label": "Animais & Fauna",
+      "tagline": "Proteção de espécies ameaçadas e habitats naturais"
+    },
+    "peace-freedom": {
+      "label": "Paz & Liberdade",
+      "tagline": "Segurança no dia a dia, paz e liberdade de expressão"
+    }
+  }
+}

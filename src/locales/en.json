@@ -1,0 +1,86 @@
+{
+  "ui": {
+    "better": "Best",
+    "critical": "Critical",
+    "levelCount": "Level {level} • {count} countries",
+    "search": "Search",
+    "searchPlaceholder": "Type a country name (e.g., Brazil, Peru, Chile)...",
+    "searchEmpty": "No countries found for \"{query}\".",
+    "panorama": "Overview",
+    "panoramaEyebrow": "Overview • {cause}",
+    "panoramaTitle": "Map Highlights",
+    "mostAttention": "Needs Attention",
+    "bestIndicators": "Top Performers",
+    "panoramaEmpty": "No countries ranked for {cause} yet. Select Clean Water to explore South America highlights.",
+    "detailsBtn": "Details →",
+    "trending": "⚡ Trending",
+    "noData": "No data",
+    "noDataMetric": "No data available for this country yet",
+    "situation": "Status: {label} ({level}/5)",
+    "keyIndicators": "Key Indicators",
+    "localOrgs": "Organizations on the ground",
+    "emptyStateTitle": "No data for this combination yet",
+    "emptyStateBody": "In this preview, we loaded Clean Water data for South American countries. Click Brazil, Peru, Chile, or Venezuela to explore the full breakdown.",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "resetView": "Reset view",
+    "closePanel": "Close panel",
+    "switchLanguage": "Switch language"
+  },
+  "levels": ["Optimal", "Good", "Moderate", "High", "Critical"],
+  "trends": {
+    "worsening": "↗ Worsening",
+    "improving": "↘ Improving",
+    "stable": "→ Stable"
+  },
+  "regions": {
+    "world": "World",
+    "americas": "Americas",
+    "europe": "Europe",
+    "africa": "Africa",
+    "asia": "Asia",
+    "oceania": "Oceania"
+  },
+  "causes": {
+    "clean-water": {
+      "label": "Clean Water",
+      "tagline": "Access to safe drinking water and basic sanitation"
+    },
+    "zero-hunger": {
+      "label": "Zero Hunger",
+      "tagline": "Fighting hunger and improving food security"
+    },
+    "forests-nature": {
+      "label": "Living Forests",
+      "tagline": "Protecting forests and halting deforestation"
+    },
+    "climate-heat": {
+      "label": "Climate & Heat",
+      "tagline": "Heatwaves, droughts, and extreme weather events"
+    },
+    "clean-energy": {
+      "label": "Clean Energy",
+      "tagline": "Transitioning to solar, wind, and renewable power"
+    },
+    "education-all": {
+      "label": "Education",
+      "tagline": "Access to schooling and literacy for everyone"
+    },
+    "health-care": {
+      "label": "Basic Health",
+      "tagline": "Hospitals, vaccines, and essential medical care"
+    },
+    "oceans-life": {
+      "label": "Ocean Life",
+      "tagline": "Marine protection and reducing ocean plastic"
+    },
+    "wildlife-care": {
+      "label": "Wildlife",
+      "tagline": "Protecting endangered species and natural habitats"
+    },
+    "peace-freedom": {
+      "label": "Peace & Freedom",
+      "tagline": "Everyday safety, peace, and freedom of expression"
+    }
+  }
+}
