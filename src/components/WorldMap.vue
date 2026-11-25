@@ -24,6 +24,7 @@ import {
 } from "../utils/mapGeometry";
 import CausesMenu from "./CausesMenu.vue";
 import MapDiscoveryTools from "./MapDiscoveryTools.vue";
+import { getShortLocalizedLabel } from "../utils/countryNames";
 
 const { t, locale } = useI18n();
 const scene = computed(() => buildMapScene());
@@ -585,12 +586,17 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           <text
             v-for="country in scene.labelableCountries"
             :key="`label-${country.id}`"
-            v-once
             :x="country.centroid[0]"
             :y="country.centroid[1]"
             class="country-label"
           >
-            {{ country.shortLabel }}
+            {{
+              getShortLocalizedLabel(
+                country.id,
+                country.name,
+                locale as SupportedLocale,
+              )
+            }}
           </text>
         </g>
 
