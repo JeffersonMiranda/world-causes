@@ -8,7 +8,8 @@ export interface CountryFeature {
   name: string;
   pathData: string;
   bounds: [[number, number], [number, number]];
-  mockLevel: number; // 0 a 4 para testar escalas de cor
+  centroid: [number, number];
+  mockLevel: number;
 }
 
 export interface RegionPreset {
@@ -25,7 +26,6 @@ export interface ColorTheme {
   accent: string;
   scale: [string, string, string, string, string];
 }
-
 
 export const MAP_WIDTH = 960;
 export const MAP_HEIGHT = 500;
@@ -94,11 +94,13 @@ export function buildMapScene() {
     .filter((item: Feature<Geometry, CountryProperties>) => item.id !== "010")
     .map((item: Feature<Geometry, CountryProperties>, index: number) => {
       const id = String(item.id ?? `country-${index}`);
+      const centroid = pathGenerator.centroid(item);
       return {
         id,
         name: item.properties?.name ?? "Desconhecido",
         pathData: pathGenerator(item) ?? "",
         bounds: pathGenerator.bounds(item),
+        centroid: Number.isNaN(centroid[0]) ? [0, 0] : centroid,
         mockLevel: hashCountryLevel(id),
       };
     })
