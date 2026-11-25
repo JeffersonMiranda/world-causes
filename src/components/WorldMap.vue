@@ -24,10 +24,12 @@ const scene = computed(() => buildMapScene());
 
 const hoveredCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
+const hoveredLevel = ref<number | null>(null);
 const activeRegionId = ref<string>("");
 const activeTheme = ref<ColorTheme>(COLOR_THEMES[1] as ColorTheme);
 const isPanning = ref(false);
 const isMobile = ref(false);
+const showSemanticLabels = ref(false);
 
 const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
@@ -47,7 +49,7 @@ const shellStyles = computed(() => ({
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
-  .clickDistance(4) // Ignora micro-arrastes de até 4px para não engolir o clique
+  .clickDistance(4)
   .translateExtent([
     [-120, -60],
     [MAP_WIDTH + 120, MAP_HEIGHT + 60],
@@ -56,6 +58,13 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
     if (mapGroupRef.value) {
       mapGroupRef.value.setAttribute("transform", event.transform.toString());
     }
+
+    // Semantic zoom: alterna boolean apenas quando cruza o limiar 2.1x
+    const shouldShowLabels = event.transform.k >= 2.1;
+    if (showSemanticLabels.value !== shouldShowLabels) {
+      showSemanticLabels.value = shouldShowLabels;
+    }
+
     if (event.sourceEvent) {
       isPanning.value = true;
       hoveredCountry.value = null;
@@ -96,12 +105,12 @@ onMounted(() => {
     const selection = select(svgRef.value);
     selection.call(zoomBehavior);
 
-    // Inicia focado na região detectada do usuário (ou Mundo em telas largas se preferir)
-    const initialRegion = isMobile.value
-      ? detectUserRegion()
-      : detectUserRegion();
+    const initialRegion = detectUserRegion();
     activeRegionId.value = initialRegion.id;
-    selection.call(zoomBehavior.transform, computeRegionTransform(initialRegion));
+    selection.call(
+      zoomBehavior.transform,
+      computeRegionTransform(initialRegion),
+    );
   }
 });
 
@@ -119,6 +128,24 @@ function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
     .duration(600)
     .ease(easeCubicInOut)
     .call(zoomBehavior.transform, transform);
+}
+
+function zoomByFactor(factor: number) {
+  if (!svgRef.value) return;
+  activeRegionId.value = "";
+  select(svgRef.value)
+    .interrupt()
+    .transition()
+    .duration(260)
+    .ease(easeCubicInOut)
+    .call(zoomBehavior.scaleBy, factor);
+}
+
+function resetView() {
+  selectedCountry.value = null;
+  const fallbackRegion = detectUserRegion();
+  activeRegionId.value = fallbackRegion.id;
+  animateTransform(computeRegionTransform(fallbackRegion));
 }
 
 function focusRegion(region: RegionPreset) {
@@ -139,14 +166,14 @@ function focusCountry(country: CountryFeature) {
     Math.max(1.8, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
   );
 
-  // No mobile, centraliza na metade superior (acima do bottom sheet)
-  // No desktop, desloca à esquerda (ao lado do drawer direito)
   const targetX = isMobile.value ? MAP_WIDTH * 0.5 : MAP_WIDTH * 0.42;
   const targetY = isMobile.value ? MAP_HEIGHT * 0.36 : MAP_HEIGHT * 0.5;
 
   activeRegionId.value = "";
   animateTransform(
-    zoomIdentity.translate(targetX - scale * cx, targetY - scale * cy).scale(scale),
+    zoomIdentity
+      .translate(targetX - scale * cx, targetY - scale * cy)
+      .scale(scale),
   );
 }
 
@@ -161,9 +188,7 @@ function toggleSelectCountry(country: CountryFeature) {
 
 function closeDrawer() {
   selectedCountry.value = null;
-  const fallbackRegion = detectUserRegion();
-  activeRegionId.value = fallbackRegion.id;
-  animateTransform(computeRegionTransform(fallbackRegion));
+  resetView();
 }
 
 function handleMouseMove(event: MouseEvent) {
@@ -190,10 +215,21 @@ function getCountryFill(country: CountryFeature): string {
     MAP_SURFACE_PALETTE.defaultLand
   );
 }
+
+function isCountryHighlighted(country: CountryFeature): boolean {
+  if (hoveredLevel.value !== null) {
+    return country.mockLevel === hoveredLevel.value;
+  }
+  return (
+    hoveredCountry.value?.id === country.id ||
+    selectedCountry.value?.id === country.id
+  );
+}
 </script>
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
+    <!-- Barra Superior de Temas -->
     <header class="top-bar">
       <div class="theme-pills" role="group" aria-label="Paletas de teste">
         <button
@@ -213,21 +249,85 @@ function getCountryFill(country: CountryFeature): string {
       </div>
     </header>
 
-    <nav class="region-bar" 
-    :class="{ 'drawer-open': Boolean(selectedCountry) }"    
-    aria-label="Zoom por região">
-      <button
-        v-for="region in REGION_PRESETS"
-        :key="region.id"
-        type="button"
-        class="pill-btn"
-        :class="{ active: activeRegionId === region.id }"
-        @click="focusRegion(region)"
-      >
-        {{ region.label }}
-      </button>
-    </nav>
+    <!-- Barra Inferior de Regiões + Legenda Interativa -->
+    <div
+      class="bottom-controls"
+      :class="{ 'drawer-open': Boolean(selectedCountry) }"
+    >
+      <nav class="region-bar" aria-label="Zoom por região">
+        <button
+          v-for="region in REGION_PRESETS"
+          :key="region.id"
+          type="button"
+          class="pill-btn"
+          :class="{ active: activeRegionId === region.id }"
+          @click="focusRegion(region)"
+        >
+          {{ region.label }}
+        </button>
+      </nav>
 
+      <!-- Item 1: Legenda Interativa por Nível -->
+      <div
+        v-if="activeTheme.id !== 'neutral'"
+        class="legend-bar"
+        role="group"
+        aria-label="Filtrar países por intensidade"
+      >
+        <span class="legend-label">Menor</span>
+        <button
+          v-for="(color, levelIndex) in activeTheme.scale"
+          :key="levelIndex"
+          type="button"
+          class="legend-swatch"
+          :class="{ active: hoveredLevel === levelIndex }"
+          :style="{ backgroundColor: color }"
+          :aria-label="`Nível ${levelIndex + 1}`"
+          @mouseenter="hoveredLevel = levelIndex"
+          @mouseleave="hoveredLevel = null"
+          @click="
+            hoveredLevel = hoveredLevel === levelIndex ? null : levelIndex
+          "
+        />
+        <span class="legend-label">Maior</span>
+      </div>
+    </div>
+
+    <!-- Item 3: Controles Manuais de Zoom -->
+    <div
+      class="zoom-controls"
+      :class="{ 'drawer-open': Boolean(selectedCountry) }"
+      role="group"
+      aria-label="Controles de zoom"
+    >
+      <button
+        type="button"
+        class="zoom-btn"
+        aria-label="Aumentar zoom"
+        @click="zoomByFactor(1.45)"
+      >
+        +
+      </button>
+      <button
+        type="button"
+        class="zoom-btn"
+        aria-label="Diminuir zoom"
+        @click="zoomByFactor(0.68)"
+      >
+        −
+      </button>
+      <button
+        type="button"
+        class="zoom-btn reset-btn"
+        aria-label="Centralizar região"
+        title="Voltar à sua região"
+        @click="resetView"
+      >
+        ⟲
+      </button>
+    </div>
+
+    <!-- Mapa Vetorial 2D -->
     <svg
       ref="svgRef"
       :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
@@ -253,7 +353,11 @@ function getCountryFill(country: CountryFeature): string {
           class="countries-layer"
           :class="{
             'has-focus':
-              !isPanning && Boolean(hoveredCountry || selectedCountry),
+              !isPanning &&
+              Boolean(
+                hoveredCountry || selectedCountry || hoveredLevel !== null,
+              ),
+            'level-filter': hoveredLevel !== null,
           }"
         >
           <path
@@ -263,6 +367,7 @@ function getCountryFill(country: CountryFeature): string {
               getCountryFill(country),
               selectedCountry?.id === country.id,
               hoveredCountry?.id === country.id,
+              hoveredLevel,
               activeTheme.id,
             ]"
             :d="country.pathData"
@@ -271,6 +376,7 @@ function getCountryFill(country: CountryFeature): string {
             :class="{
               selected: selectedCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
+              highlighted: isCountryHighlighted(country),
               critical:
                 activeTheme.id !== 'neutral' && country.mockLevel === 4,
             }"
@@ -280,6 +386,24 @@ function getCountryFill(country: CountryFeature): string {
           />
         </g>
 
+        <!-- Item 4: Rótulos Dinâmicos (Semantic Zoom k >= 2.1) -->
+        <g
+          class="labels-layer"
+          :class="{ visible: showSemanticLabels && !isPanning }"
+        >
+          <text
+            v-for="country in scene.labelableCountries"
+            :key="`label-${country.id}`"
+            v-once
+            :x="country.centroid[0]"
+            :y="country.centroid[1]"
+            class="country-label"
+          >
+            {{ country.shortLabel }}
+          </text>
+        </g>
+
+        <!-- Sinalizador no país selecionado -->
         <g
           v-if="selectedCountry"
           :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`"
@@ -291,6 +415,7 @@ function getCountryFill(country: CountryFeature): string {
       </g>
     </svg>
 
+    <!-- Tooltip flutuante -->
     <div
       v-show="hoveredCountry && !isPanning && !isMobile"
       ref="tooltipRef"
@@ -306,6 +431,7 @@ function getCountryFill(country: CountryFeature): string {
       <span class="tooltip-hint">Clique para aproximar</span>
     </div>
 
+    <!-- Drawer / Bottom Sheet -->
     <Transition name="drawer">
       <aside v-if="selectedCountry" class="country-drawer">
         <div class="drawer-header">
@@ -340,7 +466,6 @@ function getCountryFill(country: CountryFeature): string {
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
   cursor: default;
-  touch-action: none;
 }
 
 .world-svg {
@@ -348,9 +473,9 @@ function getCountryFill(country: CountryFeature): string {
   height: 100%;
   display: block;
   cursor: default;
+  touch-action: none;
 }
 
-/* Desliga hover e animações durante o arraste para 60fps constantes */
 .world-svg.is-panning .countries-layer {
   pointer-events: none;
 }
@@ -374,7 +499,11 @@ function getCountryFill(country: CountryFeature): string {
 }
 
 .countries-layer.has-focus .country-path {
-  opacity: 0.78;
+  opacity: 0.72;
+}
+
+.countries-layer.level-filter .country-path {
+  opacity: 0.24;
 }
 
 .country-path {
@@ -384,7 +513,9 @@ function getCountryFill(country: CountryFeature): string {
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  transition: fill 280ms ease;
+  transition:
+    fill 280ms ease,
+    opacity 180ms ease;
   cursor: pointer;
 }
 
@@ -402,8 +533,8 @@ function getCountryFill(country: CountryFeature): string {
   }
 }
 
-.countries-layer.has-focus .country-path.hovered,
-.countries-layer.has-focus .country-path.selected {
+.countries-layer.has-focus .country-path.highlighted,
+.countries-layer.level-filter .country-path.highlighted {
   opacity: 1;
 }
 
@@ -417,6 +548,31 @@ function getCountryFill(country: CountryFeature): string {
   stroke: var(--country-selected-stroke);
   stroke-width: 2.2px;
   stroke-opacity: 1;
+}
+
+/* Item 4: Rótulos Dinâmicos (Semantic Zoom) */
+.labels-layer {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+}
+
+.labels-layer.visible {
+  opacity: 1;
+}
+
+.country-label {
+  font-size: 4.5px;
+  font-weight: 700;
+  fill: #0f172a;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.92);
+  stroke-width: 1.4px;
+  stroke-linejoin: round;
+  text-anchor: middle;
+  dominant-baseline: central;
+  letter-spacing: 0.1px;
+  user-select: none;
 }
 
 .radar-marker {
@@ -460,10 +616,25 @@ function getCountryFill(country: CountryFeature): string {
   pointer-events: none;
 }
 
+.bottom-controls {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 92px);
+  pointer-events: none;
+}
+
 .theme-pills,
-.region-bar {
+.region-bar,
+.legend-bar {
   pointer-events: auto;
   display: flex;
+  align-items: center;
   gap: 6px;
   background: rgba(255, 255, 255, 0.96);
   padding: 6px;
@@ -480,12 +651,82 @@ function getCountryFill(country: CountryFeature): string {
   display: none;
 }
 
-.region-bar {
+/* Item 1: Legenda Interativa */
+.legend-bar {
+  padding: 7px 14px;
+  gap: 6px;
+}
+
+.legend-label {
+  font-size: 11px;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.legend-swatch {
+  width: 22px;
+  height: 14px;
+  border-radius: 4px;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  cursor: pointer;
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.legend-swatch:hover,
+.legend-swatch.active {
+  transform: scale(1.22);
+  border-color: #0f172a;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+/* Item 3: Controles Manuais de Zoom */
+.zoom-controls {
   position: absolute;
+  right: 20px;
   bottom: 20px;
-  left: 20px;
   z-index: 10;
-  max-width: calc(100vw - 40px);
+  display: flex;
+  flex-direction: column;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 16px;
+  padding: 4px;
+  gap: 4px;
+  box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+  transition: transform 240ms ease;
+}
+
+.zoom-controls.drawer-open {
+  transform: translateX(-376px);
+}
+
+.zoom-btn {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  color: #0f172a;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 150ms ease;
+}
+
+.zoom-btn:hover {
+  background: rgba(148, 163, 184, 0.22);
+}
+
+.reset-btn {
+  font-size: 15px;
+  border-top: 1px solid #e2e8f0;
+  border-radius: 0 0 12px 12px;
 }
 
 .pill-btn {
@@ -559,9 +800,10 @@ function getCountryFill(country: CountryFeature): string {
   font-size: 11px;
   color: #94a3b8;
 }
+
 .country-drawer {
   position: fixed;
-  top: 84px; /* Abaixo da barra superior para nunca sobrepor nem cortar */
+  top: 84px;
   right: 20px;
   bottom: 20px;
   width: min(360px, calc(100vw - 40px));
@@ -641,17 +883,27 @@ function getCountryFill(country: CountryFeature): string {
   opacity: 0;
 }
 
-/* Responsividade Mobile: Bottom Sheet 100% dentro da viewport */
 @media (max-width: 767px) {
-  .region-bar {
+  .bottom-controls {
     left: 12px;
-    right: 12px;
+    right: 60px;
     bottom: max(14px, env(safe-area-inset-bottom));
     max-width: none;
     transition: opacity 180ms ease;
   }
 
-  .region-bar.drawer-open {
+  .bottom-controls.drawer-open {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .zoom-controls {
+    right: 12px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  .zoom-controls.drawer-open {
+    transform: none;
     opacity: 0;
     pointer-events: none;
   }

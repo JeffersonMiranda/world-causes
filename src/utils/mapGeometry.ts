@@ -6,16 +6,18 @@ import worldData from "world-atlas/countries-110m.json";
 export interface CountryFeature {
   id: string;
   name: string;
+  shortLabel: string;
   pathData: string;
   bounds: [[number, number], [number, number]];
   centroid: [number, number];
+  area: number;
   mockLevel: number;
 }
 
 export interface RegionPreset {
   id: string;
   label: string;
-  center: [number, number]; // [longitude, latitude]
+  center: [number, number];
   desktopScale: number;
   mobileScale: number;
 }
@@ -81,20 +83,12 @@ export function detectUserRegion(): RegionPreset {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
     const regionPrefix = timeZone.split("/")[0]?.toLowerCase() ?? "";
 
-    if (regionPrefix === "america") {
-      return REGION_PRESETS[1] as RegionPreset; // Américas
-    }
-    if (regionPrefix === "europe") {
-      return REGION_PRESETS[2] as RegionPreset; // Europa
-    }
-    if (regionPrefix === "africa") {
-      return REGION_PRESETS[3] as RegionPreset; // África
-    }
-    if (regionPrefix === "asia") {
-      return REGION_PRESETS[4] as RegionPreset; // Ásia
-    }
+    if (regionPrefix === "america") return REGION_PRESETS[1] as RegionPreset;
+    if (regionPrefix === "europe") return REGION_PRESETS[2] as RegionPreset;
+    if (regionPrefix === "africa") return REGION_PRESETS[3] as RegionPreset;
+    if (regionPrefix === "asia") return REGION_PRESETS[4] as RegionPreset;
     if (regionPrefix === "australia" || regionPrefix === "pacific") {
-      return REGION_PRESETS[5] as RegionPreset; // Oceania
+      return REGION_PRESETS[5] as RegionPreset;
     }
   } catch {
     // Fallback silencioso
@@ -114,6 +108,15 @@ function hashCountryLevel(id: string): number {
   return Math.abs(hash);
 }
 
+function formatShortLabel(name: string): string {
+  if (name === "United States of America") return "USA";
+  if (name === "Democratic Republic of the Congo") return "DR Congo";
+  if (name === "Central African Republic") return "CAR";
+  if (name === "United Kingdom") return "UK";
+  if (name === "Russian Federation") return "Russia";
+  return name.length > 14 ? `${name.slice(0, 12)}…` : name;
+}
+
 export function buildMapScene() {
   const geoJson = feature(worldData, worldData.objects.countries);
   const pathGenerator = geoPath().projection(mapProjection);
@@ -125,21 +128,33 @@ export function buildMapScene() {
     .filter((item: Feature<Geometry, CountryProperties>) => item.id !== "010")
     .map((item: Feature<Geometry, CountryProperties>, index: number) => {
       const id = String(item.id ?? `country-${index}`);
+      const name = item.properties?.name ?? "Desconhecido";
       const centroid = pathGenerator.centroid(item);
       return {
         id,
-        name: item.properties?.name ?? "Desconhecido",
+        name,
+        shortLabel: formatShortLabel(name),
         pathData: pathGenerator(item) ?? "",
         bounds: pathGenerator.bounds(item),
         centroid: Number.isNaN(centroid[0]) ? [0, 0] : centroid,
+        area: pathGenerator.area(item),
         mockLevel: hashCountryLevel(id),
       };
     })
     .filter((country) => country.pathData.length > 0);
 
+  // Filtra apenas países com área visual suficiente para exibir rótulos no zoom
+  const labelableCountries = countries.filter(
+    (country) =>
+      country.area > 110 &&
+      country.centroid[0] > 0 &&
+      country.centroid[1] > 0,
+  );
+
   return {
     spherePath,
     graticulePath,
     countries,
+    labelableCountries,
   };
 }
