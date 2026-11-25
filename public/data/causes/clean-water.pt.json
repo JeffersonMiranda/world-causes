@@ -1,0 +1,1500 @@
+{
+  "causeId": "clean-water",
+  "source": "WHO / UNICEF JMP (World Bank API)",
+  "countries": {
+    "100": {
+      "level": 0,
+      "rawValue": 96.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,2% com água gerenciada com segurança (2024)"
+    },
+    "104": {
+      "level": 3,
+      "rawValue": 59.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "59,7% com água gerenciada com segurança (2024)"
+    },
+    "108": {
+      "level": 4,
+      "rawValue": 65.9,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65,9% com acesso básico à água potável (2024)"
+    },
+    "112": {
+      "level": 1,
+      "rawValue": 93.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "93,1% com água gerenciada com segurança (2024)"
+    },
+    "116": {
+      "level": 4,
+      "rawValue": 30,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "30% com água gerenciada com segurança (2024)"
+    },
+    "120": {
+      "level": 4,
+      "rawValue": 71.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71,4% com acesso básico à água potável (2024)"
+    },
+    "124": {
+      "level": 0,
+      "rawValue": 96.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,9% com água gerenciada com segurança (2024)"
+    },
+    "140": {
+      "level": 4,
+      "rawValue": 6.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,2% com água gerenciada com segurança (2024)"
+    },
+    "144": {
+      "level": 4,
+      "rawValue": 46.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "46,9% com água gerenciada com segurança (2024)"
+    },
+    "148": {
+      "level": 4,
+      "rawValue": 6.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,3% com água gerenciada com segurança (2024)"
+    },
+    "152": {
+      "level": 0,
+      "rawValue": 97.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "97,8% com água gerenciada com segurança (2024)"
+    },
+    "156": {
+      "level": 2,
+      "rawValue": 96.1,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96,1% com acesso básico à água potável (2024)"
+    },
+    "170": {
+      "level": 2,
+      "rawValue": 74.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74,3% com água gerenciada com segurança (2024)"
+    },
+    "178": {
+      "level": 4,
+      "rawValue": 45.9,
+      "metricType": "safely_managed",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "45,9% com água gerenciada com segurança (2021)"
+    },
+    "180": {
+      "level": 4,
+      "rawValue": 11.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,9% com água gerenciada com segurança (2024)"
+    },
+    "188": {
+      "level": 2,
+      "rawValue": 80.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80,5% com água gerenciada com segurança (2024)"
+    },
+    "191": {
+      "level": 1,
+      "rawValue": 87.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "87,3% com água gerenciada com segurança (2024)"
+    },
+    "192": {
+      "level": 2,
+      "rawValue": 95.1,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95,1% com acesso básico à água potável (2024)"
+    },
+    "196": {
+      "level": 0,
+      "rawValue": 99.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,7% com água gerenciada com segurança (2024)"
+    },
+    "203": {
+      "level": 0,
+      "rawValue": 98.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,1% com água gerenciada com segurança (2024)"
+    },
+    "204": {
+      "level": 4,
+      "rawValue": 17.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,7% com água gerenciada com segurança (2024)"
+    },
+    "208": {
+      "level": 0,
+      "rawValue": 99.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,9% com água gerenciada com segurança (2024)"
+    },
+    "214": {
+      "level": 4,
+      "rawValue": 45.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "45,3% com água gerenciada com segurança (2024)"
+    },
+    "218": {
+      "level": 3,
+      "rawValue": 69.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "69,9% com água gerenciada com segurança (2024)"
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 91.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "91,6% com acesso básico à água potável (2024)"
+    },
+    "231": {
+      "level": 4,
+      "rawValue": 13.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "13,5% com água gerenciada com segurança (2024)"
+    },
+    "233": {
+      "level": 0,
+      "rawValue": 98.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,9% com água gerenciada com segurança (2024)"
+    },
+    "242": {
+      "level": 4,
+      "rawValue": 42.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "42,1% com água gerenciada com segurança (2024)"
+    },
+    "246": {
+      "level": 0,
+      "rawValue": 99.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,6% com água gerenciada com segurança (2024)"
+    },
+    "250": {
+      "level": 0,
+      "rawValue": 99.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,7% com água gerenciada com segurança (2024)"
+    },
+    "262": {
+      "level": 3,
+      "rawValue": 79.7,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "79,7% com acesso básico à água potável (2024)"
+    },
+    "266": {
+      "level": 3,
+      "rawValue": 88.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "88,6% com acesso básico à água potável (2024)"
+    },
+    "268": {
+      "level": 2,
+      "rawValue": 70.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70,5% com água gerenciada com segurança (2024)"
+    },
+    "270": {
+      "level": 4,
+      "rawValue": 48.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "48,2% com água gerenciada com segurança (2024)"
+    },
+    "275": {
+      "level": 2,
+      "rawValue": 80.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80,6% com água gerenciada com segurança (2024)"
+    },
+    "276": {
+      "level": 0,
+      "rawValue": 99.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,9% com água gerenciada com segurança (2024)"
+    },
+    "288": {
+      "level": 4,
+      "rawValue": 42.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "42,9% com água gerenciada com segurança (2024)"
+    },
+    "300": {
+      "level": 0,
+      "rawValue": 96.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,7% com água gerenciada com segurança (2024)"
+    },
+    "304": {
+      "level": 1,
+      "rawValue": 100,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com acesso básico à água potável (2024)"
+    },
+    "320": {
+      "level": 4,
+      "rawValue": 48.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "48,8% com água gerenciada com segurança (2024)"
+    },
+    "324": {
+      "level": 4,
+      "rawValue": 74.2,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "74,2% com acesso básico à água potável (2024)"
+    },
+    "328": {
+      "level": 3,
+      "rawValue": 67.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "67,2% com água gerenciada com segurança (2024)"
+    },
+    "332": {
+      "level": 4,
+      "rawValue": 73.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73,3% com acesso básico à água potável (2024)"
+    },
+    "340": {
+      "level": 3,
+      "rawValue": 65.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65,5% com água gerenciada com segurança (2024)"
+    },
+    "348": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "352": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 76.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76,4% com água gerenciada com segurança (2024)"
+    },
+    "360": {
+      "level": 4,
+      "rawValue": 30.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "30,5% com água gerenciada com segurança (2024)"
+    },
+    "364": {
+      "level": 1,
+      "rawValue": 94.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94,4% com água gerenciada com segurança (2024)"
+    },
+    "368": {
+      "level": 3,
+      "rawValue": 59.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "59,8% com água gerenciada com segurança (2024)"
+    },
+    "372": {
+      "level": 0,
+      "rawValue": 96.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96,1% com água gerenciada com segurança (2024)"
+    },
+    "376": {
+      "level": 0,
+      "rawValue": 99.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,5% com água gerenciada com segurança (2024)"
+    },
+    "380": {
+      "level": 0,
+      "rawValue": 96.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,8% com água gerenciada com segurança (2024)"
+    },
+    "384": {
+      "level": 4,
+      "rawValue": 36.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "36,4% com água gerenciada com segurança (2024)"
+    },
+    "388": {
+      "level": 3,
+      "rawValue": 87.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "87,6% com acesso básico à água potável (2024)"
+    },
+    "392": {
+      "level": 0,
+      "rawValue": 98.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,7% com água gerenciada com segurança (2024)"
+    },
+    "398": {
+      "level": 1,
+      "rawValue": 91.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "91,5% com água gerenciada com segurança (2024)"
+    },
+    "400": {
+      "level": 1,
+      "rawValue": 89,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "89% com água gerenciada com segurança (2024)"
+    },
+    "404": {
+      "level": 4,
+      "rawValue": 65.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65,6% com acesso básico à água potável (2024)"
+    },
+    "408": {
+      "level": 3,
+      "rawValue": 66.6,
+      "metricType": "safely_managed",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "66,6% com água gerenciada com segurança (2023)"
+    },
+    "410": {
+      "level": 0,
+      "rawValue": 99.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,3% com água gerenciada com segurança (2024)"
+    },
+    "414": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "417": {
+      "level": 2,
+      "rawValue": 73.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "73,9% com água gerenciada com segurança (2024)"
+    },
+    "418": {
+      "level": 4,
+      "rawValue": 35.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "35,2% com água gerenciada com segurança (2024)"
+    },
+    "422": {
+      "level": 4,
+      "rawValue": 47.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "47,7% com água gerenciada com segurança (2024)"
+    },
+    "426": {
+      "level": 4,
+      "rawValue": 31.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "31,3% com água gerenciada com segurança (2024)"
+    },
+    "428": {
+      "level": 0,
+      "rawValue": 97,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "97% com água gerenciada com segurança (2024)"
+    },
+    "430": {
+      "level": 3,
+      "rawValue": 78.8,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78,8% com acesso básico à água potável (2024)"
+    },
+    "434": {
+      "level": 2,
+      "rawValue": 96.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,4% com acesso básico à água potável (2024)"
+    },
+    "440": {
+      "level": 0,
+      "rawValue": 96.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,7% com água gerenciada com segurança (2024)"
+    },
+    "442": {
+      "level": 0,
+      "rawValue": 99.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,7% com água gerenciada com segurança (2024)"
+    },
+    "450": {
+      "level": 4,
+      "rawValue": 22.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "22,1% com água gerenciada com segurança (2024)"
+    },
+    "454": {
+      "level": 4,
+      "rawValue": 18.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18,2% com água gerenciada com segurança (2024)"
+    },
+    "458": {
+      "level": 1,
+      "rawValue": 94.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94,7% com água gerenciada com segurança (2024)"
+    },
+    "466": {
+      "level": 3,
+      "rawValue": 86.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "86,4% com acesso básico à água potável (2024)"
+    },
+    "478": {
+      "level": 3,
+      "rawValue": 77.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77,3% com acesso básico à água potável (2024)"
+    },
+    "484": {
+      "level": 4,
+      "rawValue": 43,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "43% com água gerenciada com segurança (2024)"
+    },
+    "496": {
+      "level": 4,
+      "rawValue": 43.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "43,4% com água gerenciada com segurança (2024)"
+    },
+    "498": {
+      "level": 2,
+      "rawValue": 75.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "75,8% com água gerenciada com segurança (2024)"
+    },
+    "499": {
+      "level": 1,
+      "rawValue": 85.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "85,5% com água gerenciada com segurança (2024)"
+    },
+    "504": {
+      "level": 2,
+      "rawValue": 80,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "80% com água gerenciada com segurança (2024)"
+    },
+    "508": {
+      "level": 4,
+      "rawValue": 27.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27,5% com água gerenciada com segurança (2024)"
+    },
+    "512": {
+      "level": 1,
+      "rawValue": 91.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "91,1% com água gerenciada com segurança (2024)"
+    },
+    "516": {
+      "level": 3,
+      "rawValue": 86.5,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "86,5% com acesso básico à água potável (2024)"
+    },
+    "524": {
+      "level": 4,
+      "rawValue": 16.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "16,5% com água gerenciada com segurança (2024)"
+    },
+    "528": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "540": {
+      "level": 0,
+      "rawValue": 96.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,9% com água gerenciada com segurança (2024)"
+    },
+    "548": {
+      "level": 4,
+      "rawValue": 19.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "19,2% com água gerenciada com segurança (2024)"
+    },
+    "554": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "562": {
+      "level": 4,
+      "rawValue": 53.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "53,4% com acesso básico à água potável (2024)"
+    },
+    "566": {
+      "level": 4,
+      "rawValue": 29.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "29,9% com água gerenciada com segurança (2024)"
+    },
+    "578": {
+      "level": 0,
+      "rawValue": 99.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,1% com água gerenciada com segurança (2024)"
+    },
+    "586": {
+      "level": 4,
+      "rawValue": 45,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "45% com água gerenciada com segurança (2024)"
+    },
+    "591": {
+      "level": 2,
+      "rawValue": 95.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95,3% com acesso básico à água potável (2024)"
+    },
+    "598": {
+      "level": 4,
+      "rawValue": 53.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "53,3% com acesso básico à água potável (2024)"
+    },
+    "600": {
+      "level": 3,
+      "rawValue": 64.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "64,4% com água gerenciada com segurança (2024)"
+    },
+    "604": {
+      "level": 4,
+      "rawValue": 49.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "49,4% com água gerenciada com segurança (2024)"
+    },
+    "608": {
+      "level": 4,
+      "rawValue": 48.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "48,5% com água gerenciada com segurança (2024)"
+    },
+    "616": {
+      "level": 1,
+      "rawValue": 88.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "88,7% com água gerenciada com segurança (2024)"
+    },
+    "620": {
+      "level": 0,
+      "rawValue": 95.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95,2% com água gerenciada com segurança (2024)"
+    },
+    "624": {
+      "level": 4,
+      "rawValue": 24,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "24% com água gerenciada com segurança (2024)"
+    },
+    "626": {
+      "level": 3,
+      "rawValue": 87.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "87,3% com acesso básico à água potável (2024)"
+    },
+    "630": {
+      "level": 0,
+      "rawValue": 98.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,9% com água gerenciada com segurança (2024)"
+    },
+    "634": {
+      "level": 0,
+      "rawValue": 95.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95,3% com água gerenciada com segurança (2024)"
+    },
+    "642": {
+      "level": 2,
+      "rawValue": 82.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82,2% com água gerenciada com segurança (2024)"
+    },
+    "643": {
+      "level": 2,
+      "rawValue": 76.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76,3% com água gerenciada com segurança (2024)"
+    },
+    "646": {
+      "level": 4,
+      "rawValue": 61.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61,4% com acesso básico à água potável (2024)"
+    },
+    "682": {
+      "level": 1,
+      "rawValue": 99,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99% com acesso básico à água potável (2024)"
+    },
+    "686": {
+      "level": 4,
+      "rawValue": 27.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27,2% com água gerenciada com segurança (2024)"
+    },
+    "688": {
+      "level": 2,
+      "rawValue": 75,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "75% com água gerenciada com segurança (2024)"
+    },
+    "694": {
+      "level": 4,
+      "rawValue": 10.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,9% com água gerenciada com segurança (2024)"
+    },
+    "702": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com água gerenciada com segurança (2024)"
+    },
+    "703": {
+      "level": 0,
+      "rawValue": 99.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,6% com água gerenciada com segurança (2024)"
+    },
+    "704": {
+      "level": 3,
+      "rawValue": 58.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "58,6% com água gerenciada com segurança (2024)"
+    },
+    "705": {
+      "level": 0,
+      "rawValue": 99.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "99,6% com água gerenciada com segurança (2024)"
+    },
+    "706": {
+      "level": 3,
+      "rawValue": 75.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "75,3% com acesso básico à água potável (2024)"
+    },
+    "710": {
+      "level": 3,
+      "rawValue": 68,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "68% com água gerenciada com segurança (2024)"
+    },
+    "716": {
+      "level": 4,
+      "rawValue": 25.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "25,5% com água gerenciada com segurança (2024)"
+    },
+    "724": {
+      "level": 0,
+      "rawValue": 99.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,5% com água gerenciada com segurança (2024)"
+    },
+    "728": {
+      "level": 4,
+      "rawValue": 39.7,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "39,7% com acesso básico à água potável (2024)"
+    },
+    "729": {
+      "level": 4,
+      "rawValue": 64.9,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64,9% com acesso básico à água potável (2024)"
+    },
+    "740": {
+      "level": 3,
+      "rawValue": 55.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "55,8% com água gerenciada com segurança (2024)"
+    },
+    "748": {
+      "level": 4,
+      "rawValue": 38.2,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "38,2% com água gerenciada com segurança (2024)"
+    },
+    "752": {
+      "level": 0,
+      "rawValue": 99.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,8% com água gerenciada com segurança (2024)"
+    },
+    "756": {
+      "level": 0,
+      "rawValue": 96.7,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,7% com água gerenciada com segurança (2024)"
+    },
+    "760": {
+      "level": 2,
+      "rawValue": 94.1,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94,1% com acesso básico à água potável (2024)"
+    },
+    "762": {
+      "level": 3,
+      "rawValue": 65.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65,1% com água gerenciada com segurança (2024)"
+    },
+    "764": {
+      "level": 1,
+      "rawValue": 100,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com acesso básico à água potável (2024)"
+    },
+    "768": {
+      "level": 4,
+      "rawValue": 20.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20,5% com água gerenciada com segurança (2024)"
+    },
+    "780": {
+      "level": 3,
+      "rawValue": 69.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "69,4% com água gerenciada com segurança (2024)"
+    },
+    "784": {
+      "level": 0,
+      "rawValue": 98.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,6% com água gerenciada com segurança (2024)"
+    },
+    "788": {
+      "level": 3,
+      "rawValue": 65,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "65% com água gerenciada com segurança (2024)"
+    },
+    "792": {
+      "level": 2,
+      "rawValue": 96,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96% com acesso básico à água potável (2024)"
+    },
+    "795": {
+      "level": 1,
+      "rawValue": 94.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94,9% com água gerenciada com segurança (2024)"
+    },
+    "800": {
+      "level": 4,
+      "rawValue": 18.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18,1% com água gerenciada com segurança (2024)"
+    },
+    "804": {
+      "level": 1,
+      "rawValue": 87.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "87,9% com água gerenciada com segurança (2024)"
+    },
+    "807": {
+      "level": 2,
+      "rawValue": 80.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80,8% com água gerenciada com segurança (2024)"
+    },
+    "818": {
+      "level": 2,
+      "rawValue": 78.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78,9% com água gerenciada com segurança (2024)"
+    },
+    "826": {
+      "level": 0,
+      "rawValue": 99.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,8% com água gerenciada com segurança (2024)"
+    },
+    "834": {
+      "level": 4,
+      "rawValue": 31.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "31,3% com água gerenciada com segurança (2024)"
+    },
+    "840": {
+      "level": 0,
+      "rawValue": 97.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "97,6% com água gerenciada com segurança (2024)"
+    },
+    "854": {
+      "level": 4,
+      "rawValue": 50,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "50% com acesso básico à água potável (2024)"
+    },
+    "858": {
+      "level": 1,
+      "rawValue": 99.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,6% com acesso básico à água potável (2024)"
+    },
+    "860": {
+      "level": 2,
+      "rawValue": 81.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "81,9% com água gerenciada com segurança (2024)"
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 93.3,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "93,3% com acesso básico à água potável (2024)"
+    },
+    "887": {
+      "level": 3,
+      "rawValue": 75,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "75% com acesso básico à água potável (2024)"
+    },
+    "894": {
+      "level": 4,
+      "rawValue": 73.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73,4% com acesso básico à água potável (2024)"
+    },
+    "004": {
+      "level": 4,
+      "rawValue": 30.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "30,6% com água gerenciada com segurança (2024)"
+    },
+    "008": {
+      "level": 2,
+      "rawValue": 70.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70,8% com água gerenciada com segurança (2024)"
+    },
+    "012": {
+      "level": 3,
+      "rawValue": 69,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "69% com água gerenciada com segurança (2024)"
+    },
+    "024": {
+      "level": 4,
+      "rawValue": 68,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68% com acesso básico à água potável (2024)"
+    },
+    "051": {
+      "level": 2,
+      "rawValue": 82.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82,1% com água gerenciada com segurança (2024)"
+    },
+    "036": {
+      "level": 1,
+      "rawValue": 100,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com acesso básico à água potável (2024)"
+    },
+    "040": {
+      "level": 0,
+      "rawValue": 98.9,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,9% com água gerenciada com segurança (2024)"
+    },
+    "031": {
+      "level": 3,
+      "rawValue": 57.8,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57,8% com água gerenciada com segurança (2024)"
+    },
+    "044": {
+      "level": 1,
+      "rawValue": 98.9,
+      "metricType": "basic_access",
+      "year": 2019,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98,9% com acesso básico à água potável (2019)"
+    },
+    "050": {
+      "level": 3,
+      "rawValue": 59.1,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "59,1% com água gerenciada com segurança (2024)"
+    },
+    "056": {
+      "level": 0,
+      "rawValue": 99.5,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99,5% com água gerenciada com segurança (2024)"
+    },
+    "084": {
+      "level": 2,
+      "rawValue": 94.8,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94,8% com acesso básico à água potável (2024)"
+    },
+    "064": {
+      "level": 3,
+      "rawValue": 65.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65,6% com água gerenciada com segurança (2024)"
+    },
+    "068": {
+      "level": 2,
+      "rawValue": 93.4,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "93,4% com acesso básico à água potável (2024)"
+    },
+    "070": {
+      "level": 1,
+      "rawValue": 86.4,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "86,4% com água gerenciada com segurança (2024)"
+    },
+    "072": {
+      "level": 3,
+      "rawValue": 63.3,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "63,3% com água gerenciada com segurança (2024)"
+    },
+    "076": {
+      "level": 1,
+      "rawValue": 88.6,
+      "metricType": "safely_managed",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "88,6% com água gerenciada com segurança (2024)"
+    },
+    "096": {
+      "level": 1,
+      "rawValue": 100,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100% com acesso básico à água potável (2024)"
+    },
+    "090": {
+      "level": 4,
+      "rawValue": 71.6,
+      "metricType": "basic_access",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "71,6% com acesso básico à água potável (2024)"
+    }
+  }
+}
