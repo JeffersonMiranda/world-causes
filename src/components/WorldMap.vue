@@ -317,12 +317,27 @@ function getCountryFill(country: CountryFeature): string {
 
 .country-path {
   stroke: var(--country-stroke);
-  stroke-width: 0.55px;
+  stroke-width: 0.9px;
+  stroke-opacity: 0.65;
   stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
   transition:
     fill 300ms ease,
     opacity 160ms ease;
   cursor: pointer;
+}
+
+.country-path.hovered {
+  stroke: var(--country-hover-stroke);
+  stroke-width: 1.8px;
+  stroke-opacity: 1;
+}
+
+.country-path.selected {
+  stroke: var(--country-selected-stroke);
+  stroke-width: 2.2px;
+  stroke-opacity: 1;
 }
 
 .country-path.critical {
