@@ -40,6 +40,9 @@ const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
+const isSearchModalOpen = ref(false);
+const isOverlayBlockingMap = ref(false);
+
 let rafId = 0;
 
 // Mapa reativo de insights por ID de país para a causa ativa
@@ -331,6 +334,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
     <!-- Menu Moderno das 10 Causas -->
     <CausesMenu
+      v-show="!isSearchModalOpen"
       :active-cause="activeCause"
       @select="activeCause = $event"
     />
@@ -440,6 +444,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         :countries="scene.countries"
         :insights-map="countryInsightsMap"
         :active-cause="activeCause"
+        @search-state-change="isSearchModalOpen = $event"
+        @overlay-state-change="
+          (open) => {
+            isOverlayBlockingMap = open;
+            if (open) hoveredCountry = null;
+          }
+        "
         @select-country="
           (country) => {
             mobilePeekCountry = null;
@@ -500,8 +511,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         <g
           class="countries-layer"
           :class="{
+            'blocked-by-overlay': isOverlayBlockingMap,
             'has-focus':
               !isPanning &&
+              !isOverlayBlockingMap &&
               Boolean(
                 hoveredCountry ||
                   mobilePeekCountry ||
@@ -746,6 +759,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .countries-layer {
   filter: drop-shadow(0 6px 14px rgba(2, 6, 23, 0.42));
+}
+
+.countries-layer.blocked-by-overlay {
+  pointer-events: none;
 }
 
 .world-svg.is-panning .countries-layer {
