@@ -429,9 +429,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       <div v-if="isMobile && mobilePeekCountry && activeQuickInsight" class="mobile-peek-card">
         <div class="quick-header">
           <span class="quick-country">
-            <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
+            <img v-if="activeQuickInsight.flagUrl" :src="activeQuickInsight.flagUrl"
+              :alt="activeQuickInsight.displayName" class="rect-flag-sm" />
+            <span v-else class="quick-flag">{{ activeQuickInsight.flag }}</span>
             <strong>{{ activeQuickInsight.displayName }}</strong>
           </span>
+
           <span class="quick-level-badge" :style="{
             backgroundColor: activeQuickInsight.hasData
               ? getCountryFill(mobilePeekCountry)
@@ -593,11 +596,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       <template v-if="hoveredCountry && activeQuickInsight">
         <div class="quick-header">
           <span class="quick-country">
-            <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
+            <img v-if="activeQuickInsight.flagUrl" :src="activeQuickInsight.flagUrl"
+              :alt="activeQuickInsight.displayName" class="rect-flag-sm" />
+            <span v-else class="quick-flag">{{ activeQuickInsight.flag }}</span>
             <strong>{{ activeQuickInsight.displayName }}</strong>
-          </span>
-          <span v-if="activeQuickInsight.isTrending" class="trending-pill">
-            {{ t("ui.trending") }}
           </span>
         </div>
 
@@ -622,16 +624,22 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     <!-- Drawer lateral / Bottom Sheet Populado -->
     <Transition name="drawer">
       <aside v-if="selectedCountry && selectedCountryInsight" class="country-drawer">
+
         <div class="drawer-header">
           <div class="drawer-title-group">
-            <span class="drawer-flag">{{ selectedCountryInsight.flag }}</span>
-            <div>
+            <img v-if="selectedCountryInsight.flagUrl" :src="selectedCountryInsight.flagUrl"
+              :alt="selectedCountryInsight.displayName" class="rect-flag-lg" />
+            <span v-else class="drawer-flag">{{ selectedCountryInsight.flag }}</span>
+
+            <div class="drawer-title-text">
               <h2>{{ selectedCountryInsight.displayName }}</h2>
               <span class="drawer-cause-subtitle">
+                <span class="cause-inline-dot" :style="{ backgroundColor: activeCause.accent }" />
                 {{ t(`causes.${activeCause.id}.label`) }}
               </span>
             </div>
           </div>
+
           <button type="button" class="close-btn" :aria-label="t('ui.closePanel')" @click="closeDrawer">
             ✕
           </button>
@@ -1350,52 +1358,106 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   gap: 16px;
 }
 
+
+/* Bandeiras retangulares nítidas (Tooltip e Drawer) */
+.rect-flag-sm {
+  width: 22px;
+  height: 15px;
+  object-fit: cover;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22);
+  flex-shrink: 0;
+  display: block;
+}
+
+.rect-flag-lg {
+  width: 48px;
+  height: 34px;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.14),
+    0 0 0 1px rgba(15, 23, 42, 0.12);
+  flex-shrink: 0;
+  display: block;
+}
+
 .drawer-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
+  align-items: center;
+  gap: 14px;
 }
 
 .drawer-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 14px;
+  min-width: 0;
+}
+
+.drawer-title-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  min-width: 0;
 }
 
 .drawer-flag {
-  font-size: 28px;
+  font-size: 32px;
   line-height: 1;
+  flex-shrink: 0;
 }
 
 .drawer-header h2 {
   margin: 0;
   font-size: 20px;
-  line-height: 1.2;
+  font-weight: 800;
+  line-height: 1.15;
   color: #0f172a;
+  letter-spacing: -0.01em;
 }
 
 .drawer-cause-subtitle {
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
   font-weight: 600;
   color: #64748b;
+  line-height: 1.2;
+}
+
+.cause-inline-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
 }
 
 .close-btn {
   flex-shrink: 0;
   border: none;
   background: #f1f5f9;
-  width: 32px;
-  height: 32px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   cursor: pointer;
-  font-weight: bold;
+  font-size: 13px;
+  font-weight: 700;
   color: #475569;
-  transition: background-color 150ms ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
 }
 
 .close-btn:hover {
   background: #e2e8f0;
+  color: #0f172a;
 }
 
 .drawer-status-row {

@@ -7,6 +7,8 @@ export type TrendDirection = "worsening" | "stable" | "improving";
 
 export interface CountryQuickInsight {
   hasData: boolean;
+  alpha2: string | null;
+  flagUrl: string | null;
   displayName: string;
   flag: string;
   level: number;
@@ -17,9 +19,19 @@ export interface CountryQuickInsight {
   isTrending: boolean;
 }
 
-export function getFlagEmoji(numericIsoId: string): string {
+export function getAlpha2Code(numericIsoId: string): string | null {
   const padded = numericIsoId.padStart(3, "0");
-  const alpha2 = NUMERIC_TO_ALPHA2[padded];
+  return NUMERIC_TO_ALPHA2[padded] ?? null;
+}
+
+export function getFlagUrl(numericIsoId: string): string | null {
+  const alpha2 = getAlpha2Code(numericIsoId);
+  if (!alpha2) return null;
+  return `https://flagcdn.com/${alpha2.toLowerCase()}.svg`;
+}
+
+export function getFlagEmoji(numericIsoId: string): string {
+  const alpha2 = getAlpha2Code(numericIsoId);
   if (!alpha2) return "🌍";
 
   const codePoints = [...alpha2].map(
@@ -42,10 +54,14 @@ export function getCountryCauseInsight(
     fallbackName,
     locale,
   );
+  const alpha2 = getAlpha2Code(paddedId);
+  const flagUrl = getFlagUrl(paddedId);
 
   if (!dynamicRecord) {
     return {
       hasData: false,
+      alpha2,
+      flagUrl,
       displayName: localizedCountryName,
       flag: getFlagEmoji(paddedId),
       level: -1,
@@ -61,6 +77,8 @@ export function getCountryCauseInsight(
 
   return {
     hasData: true,
+    alpha2,
+    flagUrl,
     displayName: localizedCountryName,
     flag: getFlagEmoji(paddedId),
     level: dynamicRecord.level,
