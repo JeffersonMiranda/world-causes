@@ -1,5 +1,10 @@
 {
-    "ui": {
+  "ui": {
+    "currentSituation": "Situação atual",
+    "recentDirection": "Últimos anos",
+    "population": "População",
+    "urbanPop": "Urbana",
+    "gdpPerCapita": "PIB / hab.",
     "better": "Melhor",
     "critical": "Crítico",
     "levelCount": "Nível {level} • {count} países",
@@ -27,17 +32,23 @@
     "closePanel": "Fechar painel",
     "switchLanguage": "Mudar idioma"
   },
-  "levels": ["Ótimo", "Bom", "Atenção", "Elevado", "Crítico"],
+  "levels": [
+    "Muito bom",
+    "Bom",
+    "Moderado",
+    "Preocupante",
+    "Crítico"
+  ],
   "trends": {
-    "worsening": "↗ Agravando",
-    "improving": "↘ Melhorando",
+    "worsening": "↘ Piorando",
+    "improving": "↗ Melhorando",
     "stable": "→ Estável"
   },
   "regions": {
     "world": "Mundo",
     "americas": "Américas",
     "europe": "Europa",
-        "africa": "África",
+    "africa": "África",
     "asia": "Ásia",
     "oceania": "Oceania"
   },

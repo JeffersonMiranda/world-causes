@@ -1,5 +1,10 @@
 {
   "ui": {
+    "currentSituation": "Current status",
+    "recentDirection": "Recent trend",
+    "population": "Population",
+    "urbanPop": "Urban",
+    "gdpPerCapita": "GDP / capita",
     "better": "Best",
     "critical": "Critical",
     "levelCount": "Level {level} • {count} countries",
@@ -27,10 +32,16 @@
     "closePanel": "Close panel",
     "switchLanguage": "Switch language"
   },
-  "levels": ["Optimal", "Good", "Moderate", "High", "Critical"],
+  "levels": [
+    "Very good",
+    "Good",
+    "Moderate",
+    "Concerning",
+    "Critical"
+  ],
   "trends": {
-    "worsening": "↗ Worsening",
-    "improving": "↘ Improving",
+   "worsening": "↘ Worsening",
+    "improving": "↗ Improving",
     "stable": "→ Stable"
   },
   "regions": {
@@ -41,7 +52,7 @@
     "asia": "Asia",
     "oceania": "Oceania"
   },
- "causes": {
+  "causes": {
     "clean-water": {
       "label": "Clean Water",
       "tagline": "Access to safe drinking water and basic sanitation"
