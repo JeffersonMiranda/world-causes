@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import HelloWorld from "./components/HelloWorld.vue";
+
+import WorldMap from './components/WorldMap.vue';
+
 </script>
 
 <template>
-  <HelloWorld />
+  <WorldMap />
+
+
 </template>
