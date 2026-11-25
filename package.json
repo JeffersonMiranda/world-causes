@@ -1,0 +1,40 @@
+{
+	"name": "world-causes-poc",
+	"private": true,
+	"version": "0.0.0",
+	"type": "module",
+	"scripts": {
+		"dev": "vite",
+		"build": "vue-tsc -b && vite build",
+		"preview": "vite preview",
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"lint": "biome lint .",
+		"format": "biome format --write .",
+		"check": "biome check --write ."
+	},
+	"dependencies": {
+		"d3-geo": "^3.1.2",
+		"d3-selection": "^3.0.1",
+		"d3-zoom": "^3.0.1",
+		"topojson-client": "^3.1.0",
+		"vue": "^3.5.44",
+		"world-atlas": "^2.0.2"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "^2.6.8",
+		"@types/d3-geo": "^3.1.1",
+		"@types/d3-selection": "^3.0.12",
+		"@types/d3-zoom": "^3.0.9",
+		"@types/node": "^24.19.2",
+		"@types/topojson-client": "^3.1.5",
+		"@vitejs/plugin-vue": "^6.0.10",
+		"@vue/test-utils": "^2.6.0",
+		"@vue/tsconfig": "^0.9.1",
+		"jsdom": "^31.0.1",
+		"typescript": "~6.0.3",
+		"vite": "^8.3.6",
+		"vitest": "^5.1.1",
+		"vue-tsc": "^3.3.14"
+	}
+}
