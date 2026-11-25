@@ -17,8 +17,17 @@ export interface CauseSummaryPayload {
   countries: Record<string, DynamicCountrySummary>;
 }
 
+export interface CountryBasicProfile {
+  population: number | null;
+  urbanPct: number | null;
+  gdpPerCapita: number | null;
+  year: number | null;
+}
+
 const payloadCache = new Map<string, CauseSummaryPayload | null>();
 const inflightRequests = new Map<string, Promise<CauseSummaryPayload | null>>();
+
+let profilesCache: Record<string, CountryBasicProfile> | null = null;
 
 export async function fetchCauseSummary(
   causeId: string,
@@ -63,4 +72,19 @@ export async function fetchCauseSummary(
 
   inflightRequests.set(cacheKey, request);
   return request;
+}
+
+export async function fetchCountriesProfiles(): Promise<
+  Record<string, CountryBasicProfile>
+> {
+  if (profilesCache) return profilesCache;
+
+  try {
+    const response = await fetch("/data/countries-profile.json");
+    if (!response.ok) return {};
+    profilesCache = (await response.json()) as Record<string, CountryBasicProfile>;
+    return profilesCache;
+  } catch {
+    return {};
+  }
 }
