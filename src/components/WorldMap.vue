@@ -16,14 +16,18 @@ import {
   REGION_PRESETS,
   type RegionPreset,
   buildMapScene,
+  detectUserRegion,
+  projectGeoPoint,
 } from "../utils/mapGeometry";
 
 const scene = computed(() => buildMapScene());
 
 const hoveredCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
-const activeRegionId = ref<string>("world");
-const activeTheme = ref<ColorTheme>(COLOR_THEMES[1]);
+const activeRegionId = ref<string>("");
+const activeTheme = ref<ColorTheme>(COLOR_THEMES[1] as ColorTheme);
+const isPanning = ref(false);
+const isMobile = ref(false);
 
 const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
@@ -44,9 +48,15 @@ const shellStyles = computed(() => ({
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
   .translateExtent([
-    [-40, -20],
-    [MAP_WIDTH + 40, MAP_HEIGHT + 20],
+    [-120, -60],
+    [MAP_WIDTH + 120, MAP_HEIGHT + 60],
   ])
+  .on("start", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+    if (event.sourceEvent) {
+      isPanning.value = true;
+      hoveredCountry.value = null;
+    }
+  })
   .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
     if (mapGroupRef.value) {
       mapGroupRef.value.setAttribute("transform", event.transform.toString());
@@ -54,7 +64,14 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
     if (event.sourceEvent) {
       activeRegionId.value = "";
     }
+  })
+  .on("end", () => {
+    isPanning.value = false;
   });
+
+function updateViewportFlag() {
+  isMobile.value = window.innerWidth < 768;
+}
 
 function handleKeyDown(event: KeyboardEvent) {
   if (event.key === "Escape" && selectedCountry.value) {
@@ -62,14 +79,37 @@ function handleKeyDown(event: KeyboardEvent) {
   }
 }
 
-onMounted(() => {
-  if (svgRef.value) {
-    select(svgRef.value).call(zoomBehavior);
+function computeRegionTransform(region: RegionPreset) {
+  const scale = isMobile.value ? region.mobileScale : region.desktopScale;
+  if (region.id === "world" && !isMobile.value) {
+    return zoomIdentity;
   }
+  const [px, py] = projectGeoPoint(region.center);
+  const tx = MAP_WIDTH / 2 - scale * px;
+  const ty = MAP_HEIGHT / 2 - scale * py;
+  return zoomIdentity.translate(tx, ty).scale(scale);
+}
+
+onMounted(() => {
+  updateViewportFlag();
+  window.addEventListener("resize", updateViewportFlag);
   window.addEventListener("keydown", handleKeyDown);
+
+  if (svgRef.value) {
+    const selection = select(svgRef.value);
+    selection.call(zoomBehavior);
+
+    // Inicia focado na região detectada do usuário (ou Mundo em telas largas se preferir)
+    const initialRegion = isMobile.value
+      ? detectUserRegion()
+      : detectUserRegion();
+    activeRegionId.value = initialRegion.id;
+    selection.call(zoomBehavior.transform, computeRegionTransform(initialRegion));
+  }
 });
 
 onUnmounted(() => {
+  window.removeEventListener("resize", updateViewportFlag);
   window.removeEventListener("keydown", handleKeyDown);
   if (rafId) cancelAnimationFrame(rafId);
 });
@@ -79,7 +119,7 @@ function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
   select(svgRef.value)
     .interrupt()
     .transition()
-    .duration(650)
+    .duration(600)
     .ease(easeCubicInOut)
     .call(zoomBehavior.transform, transform);
 }
@@ -87,7 +127,7 @@ function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
 function focusRegion(region: RegionPreset) {
   activeRegionId.value = region.id;
   selectedCountry.value = null;
-  animateTransform(zoomIdentity.translate(region.x, region.y).scale(region.scale));
+  animateTransform(computeRegionTransform(region));
 }
 
 function focusCountry(country: CountryFeature) {
@@ -98,14 +138,19 @@ function focusCountry(country: CountryFeature) {
   const cy = (y0 + y1) / 2;
 
   const scale = Math.min(
-    4.2,
-    Math.max(1.6, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
+    4.5,
+    Math.max(1.8, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
   );
-  const tx = MAP_WIDTH * 0.42 - scale * cx;
-  const ty = MAP_HEIGHT * 0.5 - scale * cy;
+
+  // No mobile, centraliza na metade superior (acima do bottom sheet)
+  // No desktop, desloca à esquerda (ao lado do drawer direito)
+  const targetX = isMobile.value ? MAP_WIDTH * 0.5 : MAP_WIDTH * 0.42;
+  const targetY = isMobile.value ? MAP_HEIGHT * 0.36 : MAP_HEIGHT * 0.5;
 
   activeRegionId.value = "";
-  animateTransform(zoomIdentity.translate(tx, ty).scale(scale));
+  animateTransform(
+    zoomIdentity.translate(targetX - scale * cx, targetY - scale * cy).scale(scale),
+  );
 }
 
 function toggleSelectCountry(country: CountryFeature) {
@@ -119,15 +164,13 @@ function toggleSelectCountry(country: CountryFeature) {
 
 function closeDrawer() {
   selectedCountry.value = null;
-  const worldPreset = REGION_PRESETS[0];
-  if (worldPreset) {
-    activeRegionId.value = worldPreset.id;
-    animateTransform(zoomIdentity);
-  }
+  const fallbackRegion = detectUserRegion();
+  activeRegionId.value = fallbackRegion.id;
+  animateTransform(computeRegionTransform(fallbackRegion));
 }
 
 function handleMouseMove(event: MouseEvent) {
-  if (!hoveredCountry.value) return;
+  if (!hoveredCountry.value || isPanning.value || isMobile.value) return;
 
   const { clientX, clientY } = event;
   if (rafId) cancelAnimationFrame(rafId);
@@ -189,7 +232,9 @@ function getCountryFill(country: CountryFeature): string {
     <svg
       ref="svgRef"
       :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
+      preserveAspectRatio="xMidYMid slice"
       class="world-svg"
+      :class="{ 'is-panning': isPanning }"
       role="img"
       aria-label="Mapa-múndi interativo"
     >
@@ -207,7 +252,10 @@ function getCountryFill(country: CountryFeature): string {
 
         <g
           class="countries-layer"
-          :class="{ 'has-focus': Boolean(hoveredCountry || selectedCountry) }"
+          :class="{
+            'has-focus':
+              !isPanning && Boolean(hoveredCountry || selectedCountry),
+          }"
         >
           <path
             v-for="country in scene.countries"
@@ -244,7 +292,11 @@ function getCountryFill(country: CountryFeature): string {
       </g>
     </svg>
 
-    <div v-show="hoveredCountry" ref="tooltipRef" class="tooltip">
+    <div
+      v-show="hoveredCountry && !isPanning && !isMobile"
+      ref="tooltipRef"
+      class="tooltip"
+    >
       <div v-if="hoveredCountry" class="tooltip-title">
         <span
           class="tooltip-swatch"
@@ -273,7 +325,7 @@ function getCountryFill(country: CountryFeature): string {
         </span>
         <p class="drawer-body">
           Câmera centralizada automaticamente nos limites geográficos do país.
-          Pressione <strong>ESC</strong> ou clique no ✕ para voltar à visão global.
+          Pressione <strong>ESC</strong> ou toque no ✕ para voltar à sua região.
         </p>
       </aside>
     </Transition>
@@ -284,17 +336,28 @@ function getCountryFill(country: CountryFeature): string {
 .map-shell {
   position: relative;
   width: 100vw;
-  height: 100vh;
+  height: 100dvh;
   background: var(--viewport-bg);
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
   cursor: default;
+  touch-action: none;
 }
 
 .world-svg {
   width: 100%;
   height: 100%;
+  display: block;
   cursor: default;
+}
+
+/* Desliga hover e animações durante o arraste para 60fps constantes */
+.world-svg.is-panning .countries-layer {
+  pointer-events: none;
+}
+
+.world-svg.is-panning .country-path.critical {
+  animation: none;
 }
 
 .ocean-sphere {
@@ -307,12 +370,12 @@ function getCountryFill(country: CountryFeature): string {
   fill: none;
   stroke: var(--graticule-stroke);
   stroke-width: 0.4px;
-  stroke-opacity: 0.22;
+  stroke-opacity: 0.2;
   pointer-events: none;
 }
 
 .countries-layer.has-focus .country-path {
-  opacity: 0.76;
+  opacity: 0.78;
 }
 
 .country-path {
@@ -322,22 +385,8 @@ function getCountryFill(country: CountryFeature): string {
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
-  transition:
-    fill 300ms ease,
-    opacity 160ms ease;
+  transition: fill 280ms ease;
   cursor: pointer;
-}
-
-.country-path.hovered {
-  stroke: var(--country-hover-stroke);
-  stroke-width: 1.8px;
-  stroke-opacity: 1;
-}
-
-.country-path.selected {
-  stroke: var(--country-selected-stroke);
-  stroke-width: 2.2px;
-  stroke-opacity: 1;
 }
 
 .country-path.critical {
@@ -350,7 +399,7 @@ function getCountryFill(country: CountryFeature): string {
     fill-opacity: 1;
   }
   50% {
-    fill-opacity: 0.74;
+    fill-opacity: 0.75;
   }
 }
 
@@ -361,12 +410,14 @@ function getCountryFill(country: CountryFeature): string {
 
 .country-path.hovered {
   stroke: var(--country-hover-stroke);
-  stroke-width: 1.2px;
+  stroke-width: 1.8px;
+  stroke-opacity: 1;
 }
 
 .country-path.selected {
   stroke: var(--country-selected-stroke);
-  stroke-width: 1.4px;
+  stroke-width: 2.2px;
+  stroke-opacity: 1;
 }
 
 .radar-marker {
@@ -400,14 +451,19 @@ function getCountryFill(country: CountryFeature): string {
 
 .top-bar {
   position: absolute;
-  top: 20px;
-  left: 50%;
-  transform: translateX(-50%);
+  top: 16px;
+  left: 0;
+  right: 0;
   z-index: 10;
+  display: flex;
+  justify-content: center;
+  padding: 0 12px;
+  pointer-events: none;
 }
 
 .theme-pills,
 .region-bar {
+  pointer-events: auto;
   display: flex;
   gap: 6px;
   background: rgba(255, 255, 255, 0.96);
@@ -415,13 +471,22 @@ function getCountryFill(country: CountryFeature): string {
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.theme-pills::-webkit-scrollbar,
+.region-bar::-webkit-scrollbar {
+  display: none;
 }
 
 .region-bar {
   position: absolute;
-  bottom: 24px;
-  left: 24px;
+  bottom: 20px;
+  left: 20px;
   z-index: 10;
+  max-width: calc(100vw - 40px);
 }
 
 .pill-btn {
@@ -440,6 +505,7 @@ function getCountryFill(country: CountryFeature): string {
     background-color 150ms ease,
     color 150ms ease;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pill-btn:hover {
@@ -567,5 +633,33 @@ function getCountryFill(country: CountryFeature): string {
 .drawer-leave-to {
   transform: translateX(24px);
   opacity: 0;
+}
+
+/* Responsividade Mobile: Bottom Sheet e barras deslizáveis */
+@media (max-width: 767px) {
+  .region-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 14px;
+    max-width: none;
+  }
+
+  .country-drawer {
+    top: auto;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    max-height: 46dvh;
+    border-radius: 20px;
+    padding: 20px;
+    z-index: 25;
+  }
+
+  .drawer-enter-from,
+  .drawer-leave-to {
+    transform: translateY(100%);
+    opacity: 0;
+  }
 }
 </style>

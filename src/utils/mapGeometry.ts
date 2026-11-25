@@ -1,7 +1,7 @@
 import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 import { feature } from "topojson-client";
-import worldData from "world-atlas/countries-50m.json";
+import worldData from "world-atlas/countries-110m.json";
 
 export interface CountryFeature {
   id: string;
@@ -15,22 +15,92 @@ export interface CountryFeature {
 export interface RegionPreset {
   id: string;
   label: string;
-  x: number;
-  y: number;
-  scale: number;
+  center: [number, number]; // [longitude, latitude]
+  desktopScale: number;
+  mobileScale: number;
 }
 
 export const MAP_WIDTH = 960;
 export const MAP_HEIGHT = 500;
 
 export const REGION_PRESETS: RegionPreset[] = [
-  { id: "world", label: "Mundo", x: 0, y: 0, scale: 1 },
-  { id: "americas", label: "Américas", x: -130, y: -70, scale: 1.95 },
-  { id: "europe", label: "Europa", x: -860, y: -40, scale: 2.8 },
-  { id: "africa", label: "África", x: -670, y: -230, scale: 2.3 },
-  { id: "asia", label: "Ásia", x: -1020, y: -110, scale: 2.05 },
-  { id: "oceania", label: "Oceania", x: -1580, y: -520, scale: 2.6 },
+  {
+    id: "world",
+    label: "Mundo",
+    center: [10, 12],
+    desktopScale: 1,
+    mobileScale: 1.5,
+  },
+  {
+    id: "americas",
+    label: "Américas",
+    center: [-62, -12],
+    desktopScale: 2.0,
+    mobileScale: 2.6,
+  },
+  {
+    id: "europe",
+    label: "Europa",
+    center: [14, 50],
+    desktopScale: 2.8,
+    mobileScale: 3.4,
+  },
+  {
+    id: "africa",
+    label: "África",
+    center: [20, 2],
+    desktopScale: 2.3,
+    mobileScale: 2.8,
+  },
+  {
+    id: "asia",
+    label: "Ásia",
+    center: [92, 28],
+    desktopScale: 2.1,
+    mobileScale: 2.6,
+  },
+  {
+    id: "oceania",
+    label: "Oceania",
+    center: [138, -24],
+    desktopScale: 2.6,
+    mobileScale: 3.1,
+  },
 ];
+
+const mapProjection = geoNaturalEarth1()
+  .scale(175)
+  .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 15]);
+
+export function projectGeoPoint(coords: [number, number]): [number, number] {
+  return mapProjection(coords) ?? [MAP_WIDTH / 2, MAP_HEIGHT / 2];
+}
+
+export function detectUserRegion(): RegionPreset {
+  try {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    const regionPrefix = timeZone.split("/")[0]?.toLowerCase() ?? "";
+
+    if (regionPrefix === "america") {
+      return REGION_PRESETS[1] as RegionPreset; // Américas
+    }
+    if (regionPrefix === "europe") {
+      return REGION_PRESETS[2] as RegionPreset; // Europa
+    }
+    if (regionPrefix === "africa") {
+      return REGION_PRESETS[3] as RegionPreset; // África
+    }
+    if (regionPrefix === "asia") {
+      return REGION_PRESETS[4] as RegionPreset; // Ásia
+    }
+    if (regionPrefix === "australia" || regionPrefix === "pacific") {
+      return REGION_PRESETS[5] as RegionPreset; // Oceania
+    }
+  } catch {
+    // Fallback silencioso
+  }
+  return REGION_PRESETS[1] as RegionPreset;
+}
 
 interface CountryProperties {
   name?: string;
@@ -46,12 +116,7 @@ function hashCountryLevel(id: string): number {
 
 export function buildMapScene() {
   const geoJson = feature(worldData, worldData.objects.countries);
-
-  const projection = geoNaturalEarth1()
-    .scale(175)
-    .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 15]);
-
-  const pathGenerator = geoPath().projection(projection);
+  const pathGenerator = geoPath().projection(mapProjection);
 
   const spherePath = pathGenerator({ type: "Sphere" }) ?? "";
   const graticulePath = pathGenerator(geoGraticule10()) ?? "";
