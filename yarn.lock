@@ -399,6 +399,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/d3-ease@npm:^3":
+  version: 3.0.2
+  resolution: "@types/d3-ease@npm:3.0.2"
+  checksum: 10c0/aff5a1e572a937ee9bff6465225d7ba27d5e0c976bd9eacdac2e6f10700a7cb0c9ea2597aff6b43a6ed850a3210030870238894a77ec73e309b4a9d0333f099c
+  languageName: node
+  linkType: hard
+
 "@types/d3-geo@npm:^3.1.1":
   version: 3.1.1
   resolution: "@types/d3-geo@npm:3.1.1"
@@ -421,6 +428,15 @@ __metadata:
   version: 3.0.12
   resolution: "@types/d3-selection@npm:3.0.12"
   checksum: 10c0/1fc4036f2b95e17bcbe57247812fc8fdef7b0645d6c583317706a57242e6129907d6c9e17e0351f18e97e71a3a6bc46f19e32578a3c0c55e9e1d052a53292604
+  languageName: node
+  linkType: hard
+
+"@types/d3-transition@npm:^3.0.9":
+  version: 3.0.9
+  resolution: "@types/d3-transition@npm:3.0.9"
+  dependencies:
+    "@types/d3-selection": "npm:*"
+  checksum: 10c0/4f68b9df7ac745b3491216c54203cbbfa0f117ae4c60e2609cdef2db963582152035407fdff995b10ee383bae2f05b7743493f48e1b8e46df54faa836a8fb7b5
   languageName: node
   linkType: hard
 
@@ -474,7 +490,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@types/topojson-specification@npm:*":
+"@types/topojson-specification@npm:*, @types/topojson-specification@npm:^1.0.5":
   version: 1.0.5
   resolution: "@types/topojson-specification@npm:1.0.5"
   dependencies:
@@ -851,7 +867,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"d3-ease@npm:1 - 3":
+"d3-ease@npm:1 - 3, d3-ease@npm:^3.0.2":
   version: 3.0.2
   resolution: "d3-ease@npm:3.0.2"
   checksum: 10c0/1e4aefa32246830d0f43b59c823201392a9ca8e9ce39587f3aadf32c9adce23add29d84bf7d68bf15c25050356bf4307dbb125cd9726524b98d7ff5ea0e73eef
@@ -890,7 +906,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"d3-transition@npm:2 - 3":
+"d3-transition@npm:2 - 3, d3-transition@npm:^3.0.2":
   version: 3.0.2
   resolution: "d3-transition@npm:3.0.2"
   dependencies:
@@ -1965,16 +1981,21 @@ __metadata:
   resolution: "world-causes-poc@workspace:."
   dependencies:
     "@biomejs/biome": "npm:^2.6.8"
+    "@types/d3-ease": "npm:^3"
     "@types/d3-geo": "npm:^3.1.1"
     "@types/d3-selection": "npm:^3.0.12"
+    "@types/d3-transition": "npm:^3.0.9"
     "@types/d3-zoom": "npm:^3.0.9"
     "@types/node": "npm:^24.19.2"
     "@types/topojson-client": "npm:^3.1.5"
+    "@types/topojson-specification": "npm:^1.0.5"
     "@vitejs/plugin-vue": "npm:^6.0.10"
     "@vue/test-utils": "npm:^2.6.0"
     "@vue/tsconfig": "npm:^0.9.1"
+    d3-ease: "npm:^3.0.2"
     d3-geo: "npm:^3.1.2"
     d3-selection: "npm:^3.0.1"
+    d3-transition: "npm:^3.0.2"
     d3-zoom: "npm:^3.0.1"
     jsdom: "npm:^31.0.1"
     topojson-client: "npm:^3.1.0"

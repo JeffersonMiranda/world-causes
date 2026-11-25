@@ -14,8 +14,10 @@
 		"check": "biome check --write ."
 	},
 	"dependencies": {
+		"d3-ease": "^3.0.2",
 		"d3-geo": "^3.1.2",
 		"d3-selection": "^3.0.1",
+		"d3-transition": "^3.0.2",
 		"d3-zoom": "^3.0.1",
 		"topojson-client": "^3.1.0",
 		"vue": "^3.5.44",
@@ -23,11 +25,14 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.8",
+		"@types/d3-ease": "^3",
 		"@types/d3-geo": "^3.1.1",
 		"@types/d3-selection": "^3.0.12",
+		"@types/d3-transition": "^3.0.9",
 		"@types/d3-zoom": "^3.0.9",
 		"@types/node": "^24.19.2",
 		"@types/topojson-client": "^3.1.5",
+		"@types/topojson-specification": "^1.0.5",
 		"@vitejs/plugin-vue": "^6.0.10",
 		"@vue/test-utils": "^2.6.0",
 		"@vue/tsconfig": "^0.9.1",
