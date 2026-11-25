@@ -6,19 +6,16 @@ export interface ColorTheme {
 }
 
 export const MAP_SURFACE_PALETTE = {
-  // Fundo externo da tela (azul-marinho profundo para destacar a esfera)
   viewportBg: "radial-gradient(circle at 50% 45%, #0f294a 0%, #061326 100%)",
-  // Oceano azul vivo dentro da projeção Natural Earth
   oceanStart: "#0284c7",
   oceanMid: "#0369a1",
   oceanEnd: "#1e3a8a",
   oceanStroke: "#38bdf8",
-  // Grade geográfica e bordas dos países
   graticuleStroke: "#7dd3fc",
-  countryStroke: "#ffffff",
+  // Fronteira escura nítida que destaca países claros sem sumir nos escuros
+  countryStroke: "#334155",
   countryHoverStroke: "#facc15",
   countrySelectedStroke: "#ffffff",
-  // Cor neutra padrão antes de aplicar escalas temáticas
   defaultLand: "#f1f5f9",
 } as const;
 
