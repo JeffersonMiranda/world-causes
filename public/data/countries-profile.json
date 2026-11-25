@@ -1,0 +1,1022 @@
+{
+  "100": {
+    "population": 6433302,
+    "urbanPct": 74.2,
+    "gdpPerCapita": 20328,
+    "year": 2025
+  },
+  "104": {
+    "population": 54850648,
+    "urbanPct": 30.6,
+    "gdpPerCapita": 1489,
+    "year": 2025
+  },
+  "108": {
+    "population": 14390003,
+    "urbanPct": 25.7,
+    "gdpPerCapita": 234,
+    "year": 2025
+  },
+  "112": {
+    "population": 9085991,
+    "urbanPct": 79.5,
+    "gdpPerCapita": 10279,
+    "year": 2025
+  },
+  "116": {
+    "population": 17847982,
+    "urbanPct": 41.1,
+    "gdpPerCapita": 2872,
+    "year": 2025
+  },
+  "120": {
+    "population": 29879337,
+    "urbanPct": 55.7,
+    "gdpPerCapita": 1972,
+    "year": 2025
+  },
+  "124": {
+    "population": 41651653,
+    "urbanPct": 82.9,
+    "gdpPerCapita": 55698,
+    "year": 2025
+  },
+  "140": {
+    "population": 5513282,
+    "urbanPct": 44.6,
+    "gdpPerCapita": 556,
+    "year": 2025
+  },
+  "144": {
+    "population": 21756000,
+    "urbanPct": 20.5,
+    "gdpPerCapita": 5002,
+    "year": 2025
+  },
+  "148": {
+    "population": 21003705,
+    "urbanPct": 27.6,
+    "gdpPerCapita": 1022,
+    "year": 2025
+  },
+  "152": {
+    "population": 19859921,
+    "urbanPct": 89.2,
+    "gdpPerCapita": 17995,
+    "year": 2025
+  },
+  "156": {
+    "population": 1406585000,
+    "urbanPct": 66.3,
+    "gdpPerCapita": 13862,
+    "year": 2025
+  },
+  "170": {
+    "population": 53425635,
+    "urbanPct": 78.8,
+    "gdpPerCapita": 8562,
+    "year": 2025
+  },
+  "178": {
+    "population": 6484437,
+    "urbanPct": 64.1,
+    "gdpPerCapita": 2515,
+    "year": 2025
+  },
+  "180": {
+    "population": 112832473,
+    "urbanPct": 45.1,
+    "gdpPerCapita": 807,
+    "year": 2025
+  },
+  "188": {
+    "population": 5152950,
+    "urbanPct": 79.7,
+    "gdpPerCapita": 19970,
+    "year": 2025
+  },
+  "191": {
+    "population": 3876200,
+    "urbanPct": 57.8,
+    "gdpPerCapita": 27104,
+    "year": 2025
+  },
+  "192": {
+    "population": 10937203,
+    "urbanPct": 77.2,
+    "gdpPerCapita": null,
+    "year": 2025
+  },
+  "196": {
+    "population": 1370754,
+    "urbanPct": 66.7,
+    "gdpPerCapita": 41783,
+    "year": 2025
+  },
+  "203": {
+    "population": 10886878,
+    "urbanPct": 72.9,
+    "gdpPerCapita": 35917,
+    "year": 2025
+  },
+  "204": {
+    "population": 14814460,
+    "urbanPct": 53.4,
+    "gdpPerCapita": 1658,
+    "year": 2025
+  },
+  "208": {
+    "population": 6009169,
+    "urbanPct": 88.8,
+    "gdpPerCapita": 76970,
+    "year": 2025
+  },
+  "214": {
+    "population": 11520487,
+    "urbanPct": 72.5,
+    "gdpPerCapita": 11059,
+    "year": 2025
+  },
+  "218": {
+    "population": 18289896,
+    "urbanPct": 63.4,
+    "gdpPerCapita": 7125,
+    "year": 2025
+  },
+  "222": {
+    "population": 6365503,
+    "urbanPct": 75.5,
+    "gdpPerCapita": 5767,
+    "year": 2025
+  },
+  "226": {
+    "population": 1938431,
+    "urbanPct": 71.6,
+    "gdpPerCapita": 6615,
+    "year": 2025
+  },
+  "231": {
+    "population": 135472051,
+    "urbanPct": 24.1,
+    "gdpPerCapita": 933,
+    "year": 2025
+  },
+  "232": {
+    "population": 3607003,
+    "urbanPct": 34.5,
+    "gdpPerCapita": null,
+    "year": 2025
+  },
+  "233": {
+    "population": 1366475,
+    "urbanPct": 70.7,
+    "gdpPerCapita": 34418,
+    "year": 2025
+  },
+  "242": {
+    "population": 933154,
+    "urbanPct": 59.5,
+    "gdpPerCapita": 6642,
+    "year": 2025
+  },
+  "246": {
+    "population": 5646436,
+    "urbanPct": 74.5,
+    "gdpPerCapita": 56149,
+    "year": 2025
+  },
+  "250": {
+    "population": 68720337,
+    "urbanPct": 78.8,
+    "gdpPerCapita": 48986,
+    "year": 2025
+  },
+  "262": {
+    "population": 1184076,
+    "urbanPct": 73,
+    "gdpPerCapita": 3906,
+    "year": 2025
+  },
+  "266": {
+    "population": 2593130,
+    "urbanPct": 92.1,
+    "gdpPerCapita": 8263,
+    "year": 2025
+  },
+  "268": {
+    "population": 3935766,
+    "urbanPct": 61.2,
+    "gdpPerCapita": 9692,
+    "year": 2025
+  },
+  "270": {
+    "population": 2822093,
+    "urbanPct": 65,
+    "gdpPerCapita": 919,
+    "year": 2025
+  },
+  "275": {
+    "population": 5413596,
+    "urbanPct": 87.4,
+    "gdpPerCapita": 3171,
+    "year": 2025
+  },
+  "276": {
+    "population": 83491249,
+    "urbanPct": 82.1,
+    "gdpPerCapita": 60496,
+    "year": 2025
+  },
+  "288": {
+    "population": 35064272,
+    "urbanPct": 58.9,
+    "gdpPerCapita": 3257,
+    "year": 2025
+  },
+  "300": {
+    "population": 10413962,
+    "urbanPct": 79.2,
+    "gdpPerCapita": 26948,
+    "year": 2025
+  },
+  "304": {
+    "population": 56831,
+    "urbanPct": 88.6,
+    "gdpPerCapita": 58499,
+    "year": 2025
+  },
+  "320": {
+    "population": 18687881,
+    "urbanPct": 56.3,
+    "gdpPerCapita": 6598,
+    "year": 2025
+  },
+  "324": {
+    "population": 15099727,
+    "urbanPct": 38.5,
+    "gdpPerCapita": 1877,
+    "year": 2025
+  },
+  "328": {
+    "population": 835986,
+    "urbanPct": 26.5,
+    "gdpPerCapita": 32414,
+    "year": 2025
+  },
+  "332": {
+    "population": 11906095,
+    "urbanPct": 55.6,
+    "gdpPerCapita": 2694,
+    "year": 2025
+  },
+  "340": {
+    "population": 11005850,
+    "urbanPct": 59.3,
+    "gdpPerCapita": 3598,
+    "year": 2025
+  },
+  "348": {
+    "population": 9514251,
+    "urbanPct": 70.7,
+    "gdpPerCapita": 25907,
+    "year": 2025
+  },
+  "352": {
+    "population": 392404,
+    "urbanPct": 94.2,
+    "gdpPerCapita": 98323,
+    "year": 2025
+  },
+  "356": {
+    "population": 1463865525,
+    "urbanPct": 35.7,
+    "gdpPerCapita": 2702,
+    "year": 2025
+  },
+  "360": {
+    "population": 285721236,
+    "urbanPct": 59.4,
+    "gdpPerCapita": 5060,
+    "year": 2025
+  },
+  "364": {
+    "population": 92417681,
+    "urbanPct": 77.4,
+    "gdpPerCapita": 3924,
+    "year": 2025
+  },
+  "368": {
+    "population": 47020774,
+    "urbanPct": 69.9,
+    "gdpPerCapita": 5410,
+    "year": 2025
+  },
+  "372": {
+    "population": 5484367,
+    "urbanPct": 64.6,
+    "gdpPerCapita": 131592,
+    "year": 2025
+  },
+  "376": {
+    "population": 10122800,
+    "urbanPct": 91.6,
+    "gdpPerCapita": 60337,
+    "year": 2025
+  },
+  "380": {
+    "population": 58915656,
+    "urbanPct": 69.7,
+    "gdpPerCapita": 43309,
+    "year": 2025
+  },
+  "384": {
+    "population": 32711547,
+    "urbanPct": 54.5,
+    "gdpPerCapita": 3050,
+    "year": 2025
+  },
+  "388": {
+    "population": 2837077,
+    "urbanPct": 59.4,
+    "gdpPerCapita": 8003,
+    "year": 2025
+  },
+  "392": {
+    "population": 123366734,
+    "urbanPct": 92.3,
+    "gdpPerCapita": 35951,
+    "year": 2025
+  },
+  "398": {
+    "population": 20843754,
+    "urbanPct": 62.4,
+    "gdpPerCapita": 14692,
+    "year": 2025
+  },
+  "400": {
+    "population": 11520684,
+    "urbanPct": 93.2,
+    "gdpPerCapita": 5348,
+    "year": 2025
+  },
+  "404": {
+    "population": 57532493,
+    "urbanPct": 32.2,
+    "gdpPerCapita": 2363,
+    "year": 2025
+  },
+  "408": {
+    "population": 26571036,
+    "urbanPct": 64.2,
+    "gdpPerCapita": null,
+    "year": 2025
+  },
+  "410": {
+    "population": 51684564,
+    "urbanPct": 81.2,
+    "gdpPerCapita": 36227,
+    "year": 2025
+  },
+  "414": {
+    "population": 4865298,
+    "urbanPct": 100,
+    "gdpPerCapita": 32312,
+    "year": 2025
+  },
+  "417": {
+    "population": 7343064,
+    "urbanPct": 34.7,
+    "gdpPerCapita": 3081,
+    "year": 2025
+  },
+  "418": {
+    "population": 7873046,
+    "urbanPct": 40.3,
+    "gdpPerCapita": 2325,
+    "year": 2025
+  },
+  "422": {
+    "population": 5849421,
+    "urbanPct": 91,
+    "gdpPerCapita": 4473,
+    "year": 2025
+  },
+  "426": {
+    "population": 2363325,
+    "urbanPct": 44.7,
+    "gdpPerCapita": 1089,
+    "year": 2025
+  },
+  "428": {
+    "population": 1847785,
+    "urbanPct": 68.6,
+    "gdpPerCapita": 26312,
+    "year": 2025
+  },
+  "430": {
+    "population": 5731206,
+    "urbanPct": 56.1,
+    "gdpPerCapita": 915,
+    "year": 2025
+  },
+  "434": {
+    "population": 7458555,
+    "urbanPct": 87.9,
+    "gdpPerCapita": 6449,
+    "year": 2025
+  },
+  "440": {
+    "population": 2888774,
+    "urbanPct": 69.1,
+    "gdpPerCapita": 32959,
+    "year": 2025
+  },
+  "442": {
+    "population": 686970,
+    "urbanPct": 94.9,
+    "gdpPerCapita": 147252,
+    "year": 2025
+  },
+  "450": {
+    "population": 32740678,
+    "urbanPct": 32.9,
+    "gdpPerCapita": 599,
+    "year": 2025
+  },
+  "454": {
+    "population": 22216120,
+    "urbanPct": 17.6,
+    "gdpPerCapita": 672,
+    "year": 2025
+  },
+  "458": {
+    "population": 35977838,
+    "urbanPct": 77.4,
+    "gdpPerCapita": 13125,
+    "year": 2025
+  },
+  "466": {
+    "population": 25198821,
+    "urbanPct": 32.2,
+    "gdpPerCapita": 1193,
+    "year": 2025
+  },
+  "478": {
+    "population": 5315065,
+    "urbanPct": 61.5,
+    "gdpPerCapita": 2198,
+    "year": 2025
+  },
+  "484": {
+    "population": 131946900,
+    "urbanPct": 80,
+    "gdpPerCapita": 13889,
+    "year": 2025
+  },
+  "496": {
+    "population": 3568978,
+    "urbanPct": 71.1,
+    "gdpPerCapita": 7108,
+    "year": 2025
+  },
+  "498": {
+    "population": 2360527,
+    "urbanPct": 43.7,
+    "gdpPerCapita": 8622,
+    "year": 2025
+  },
+  "499": {
+    "population": 623129,
+    "urbanPct": 65.6,
+    "gdpPerCapita": 14817,
+    "year": 2025
+  },
+  "504": {
+    "population": 38430770,
+    "urbanPct": 63.1,
+    "gdpPerCapita": 4672,
+    "year": 2025
+  },
+  "508": {
+    "population": 35631653,
+    "urbanPct": 37.2,
+    "gdpPerCapita": 627,
+    "year": 2025
+  },
+  "512": {
+    "population": 5494691,
+    "urbanPct": 79.5,
+    "gdpPerCapita": 19947,
+    "year": 2025
+  },
+  "516": {
+    "population": 3092816,
+    "urbanPct": 50.9,
+    "gdpPerCapita": 4876,
+    "year": 2025
+  },
+  "524": {
+    "population": 29618118,
+    "urbanPct": 67,
+    "gdpPerCapita": 1536,
+    "year": 2025
+  },
+  "528": {
+    "population": 18087633,
+    "urbanPct": 95.9,
+    "gdpPerCapita": 73684,
+    "year": 2025
+  },
+  "540": {
+    "population": 295333,
+    "urbanPct": 68.2,
+    "gdpPerCapita": 29213,
+    "year": 2025
+  },
+  "548": {
+    "population": 335169,
+    "urbanPct": 22.3,
+    "gdpPerCapita": 4039,
+    "year": 2025
+  },
+  "554": {
+    "population": 5324700,
+    "urbanPct": 84,
+    "gdpPerCapita": 49591,
+    "year": 2025
+  },
+  "558": {
+    "population": 7007502,
+    "urbanPct": 59.4,
+    "gdpPerCapita": 3173,
+    "year": 2025
+  },
+  "562": {
+    "population": 27917831,
+    "urbanPct": 18.4,
+    "gdpPerCapita": 775,
+    "year": 2025
+  },
+  "566": {
+    "population": 237527782,
+    "urbanPct": 63.8,
+    "gdpPerCapita": 1224,
+    "year": 2025
+  },
+  "578": {
+    "population": 5610870,
+    "urbanPct": 83.6,
+    "gdpPerCapita": 94594,
+    "year": 2025
+  },
+  "586": {
+    "population": 255219554,
+    "urbanPct": 39.5,
+    "gdpPerCapita": 1596,
+    "year": 2025
+  },
+  "591": {
+    "population": 4571189,
+    "urbanPct": 66.2,
+    "gdpPerCapita": 19790,
+    "year": 2025
+  },
+  "598": {
+    "population": 10762817,
+    "urbanPct": 15.8,
+    "gdpPerCapita": 3020,
+    "year": 2025
+  },
+  "600": {
+    "population": 7013078,
+    "urbanPct": 70.4,
+    "gdpPerCapita": 7027,
+    "year": 2025
+  },
+  "604": {
+    "population": 34576665,
+    "urbanPct": 85.6,
+    "gdpPerCapita": 9684,
+    "year": 2025
+  },
+  "608": {
+    "population": 116786962,
+    "urbanPct": 55.8,
+    "gdpPerCapita": 4171,
+    "year": 2025
+  },
+  "616": {
+    "population": 36435861,
+    "urbanPct": 60.1,
+    "gdpPerCapita": 28420,
+    "year": 2025
+  },
+  "620": {
+    "population": 10804871,
+    "urbanPct": 61.5,
+    "gdpPerCapita": 32082,
+    "year": 2025
+  },
+  "624": {
+    "population": 2249515,
+    "urbanPct": 46.7,
+    "gdpPerCapita": 1124,
+    "year": 2025
+  },
+  "626": {
+    "population": 1418517,
+    "urbanPct": 28.8,
+    "gdpPerCapita": 1341,
+    "year": 2025
+  },
+  "630": {
+    "population": 3184835,
+    "urbanPct": 94.3,
+    "gdpPerCapita": 40620,
+    "year": 2025
+  },
+  "634": {
+    "population": 2972215,
+    "urbanPct": 99.4,
+    "gdpPerCapita": 72525,
+    "year": 2025
+  },
+  "642": {
+    "population": 19020271,
+    "urbanPct": 52.2,
+    "gdpPerCapita": 22538,
+    "year": 2025
+  },
+  "643": {
+    "population": 143513328,
+    "urbanPct": 75.3,
+    "gdpPerCapita": 17547,
+    "year": 2025
+  },
+  "646": {
+    "population": 14569341,
+    "urbanPct": 30.9,
+    "gdpPerCapita": 1124,
+    "year": 2025
+  },
+  "682": {
+    "population": 36973555,
+    "urbanPct": 84.6,
+    "gdpPerCapita": 34537,
+    "year": 2025
+  },
+  "686": {
+    "population": 18931966,
+    "urbanPct": 55.8,
+    "gdpPerCapita": 1955,
+    "year": 2025
+  },
+  "688": {
+    "population": 6549143,
+    "urbanPct": 62.6,
+    "gdpPerCapita": 15262,
+    "year": 2025
+  },
+  "694": {
+    "population": 8819794,
+    "urbanPct": 45.9,
+    "gdpPerCapita": 846,
+    "year": 2025
+  },
+  "702": {
+    "population": 6111175,
+    "urbanPct": 100,
+    "gdpPerCapita": 98814,
+    "year": 2025
+  },
+  "703": {
+    "population": 5413813,
+    "urbanPct": 53.2,
+    "gdpPerCapita": 28544,
+    "year": 2025
+  },
+  "704": {
+    "population": 101598527,
+    "urbanPct": 38.8,
+    "gdpPerCapita": 5066,
+    "year": 2025
+  },
+  "705": {
+    "population": 2130986,
+    "urbanPct": 56,
+    "gdpPerCapita": 37376,
+    "year": 2025
+  },
+  "706": {
+    "population": 19654739,
+    "urbanPct": 55.1,
+    "gdpPerCapita": 661,
+    "year": 2025
+  },
+  "710": {
+    "population": 64747319,
+    "urbanPct": 63.8,
+    "gdpPerCapita": 6598,
+    "year": 2025
+  },
+  "716": {
+    "population": 16950795,
+    "urbanPct": 40.5,
+    "gdpPerCapita": 3021,
+    "year": 2025
+  },
+  "724": {
+    "population": 49355143,
+    "urbanPct": 80.5,
+    "gdpPerCapita": 38627,
+    "year": 2025
+  },
+  "728": {
+    "population": 12188788,
+    "urbanPct": 21.7,
+    "gdpPerCapita": null,
+    "year": 2025
+  },
+  "729": {
+    "population": 51662147,
+    "urbanPct": 34.9,
+    "gdpPerCapita": 1165,
+    "year": 2025
+  },
+  "740": {
+    "population": 639850,
+    "urbanPct": 65.8,
+    "gdpPerCapita": 7070,
+    "year": 2025
+  },
+  "748": {
+    "population": 1256174,
+    "urbanPct": 26.7,
+    "gdpPerCapita": 4108,
+    "year": 2025
+  },
+  "752": {
+    "population": 10596620,
+    "urbanPct": 89.1,
+    "gdpPerCapita": 63133,
+    "year": 2025
+  },
+  "756": {
+    "population": 9092436,
+    "urbanPct": 85.7,
+    "gdpPerCapita": 114769,
+    "year": 2025
+  },
+  "760": {
+    "population": 25620427,
+    "urbanPct": 72.1,
+    "gdpPerCapita": 1057,
+    "year": 2025
+  },
+  "762": {
+    "population": 10786734,
+    "urbanPct": 26.2,
+    "gdpPerCapita": 1637,
+    "year": 2025
+  },
+  "764": {
+    "population": 71619863,
+    "urbanPct": 62.8,
+    "gdpPerCapita": 8057,
+    "year": 2025
+  },
+  "768": {
+    "population": 8591626,
+    "urbanPct": 44.4,
+    "gdpPerCapita": 1384,
+    "year": 2025
+  },
+  "780": {
+    "population": 1367764,
+    "urbanPct": 54,
+    "gdpPerCapita": 18967,
+    "year": 2025
+  },
+  "784": {
+    "population": 11513149,
+    "urbanPct": 86,
+    "gdpPerCapita": 50274,
+    "year": 2025
+  },
+  "788": {
+    "population": 12348573,
+    "urbanPct": 70.7,
+    "gdpPerCapita": 4657,
+    "year": 2025
+  },
+  "792": {
+    "population": 85878556,
+    "urbanPct": 89.5,
+    "gdpPerCapita": 18599,
+    "year": 2025
+  },
+  "795": {
+    "population": 7618847,
+    "urbanPct": 47.1,
+    "gdpPerCapita": 6540,
+    "year": 2025
+  },
+  "800": {
+    "population": 51384894,
+    "urbanPct": 31.9,
+    "gdpPerCapita": 1206,
+    "year": 2025
+  },
+  "804": {
+    "population": 38980376,
+    "urbanPct": 69.6,
+    "gdpPerCapita": 5866,
+    "year": 2025
+  },
+  "807": {
+    "population": 1820909,
+    "urbanPct": 62.9,
+    "gdpPerCapita": 10490,
+    "year": 2025
+  },
+  "818": {
+    "population": 118365995,
+    "urbanPct": 42.9,
+    "gdpPerCapita": 3086,
+    "year": 2025
+  },
+  "826": {
+    "population": 69487000,
+    "urbanPct": 83.3,
+    "gdpPerCapita": 57602,
+    "year": 2025
+  },
+  "834": {
+    "population": 70545865,
+    "urbanPct": 36.9,
+    "gdpPerCapita": 1319,
+    "year": 2025
+  },
+  "840": {
+    "population": 341784857,
+    "urbanPct": 80.2,
+    "gdpPerCapita": 90027,
+    "year": 2025
+  },
+  "854": {
+    "population": 24074580,
+    "urbanPct": 28.9,
+    "gdpPerCapita": 1148,
+    "year": 2025
+  },
+  "858": {
+    "population": 3384688,
+    "urbanPct": 95.7,
+    "gdpPerCapita": 25216,
+    "year": 2025
+  },
+  "860": {
+    "population": 37053428,
+    "urbanPct": 51,
+    "gdpPerCapita": 3968,
+    "year": 2025
+  },
+  "862": {
+    "population": 28516896,
+    "urbanPct": 89.3,
+    "gdpPerCapita": 3495,
+    "year": 2025
+  },
+  "887": {
+    "population": 41773878,
+    "urbanPct": 37,
+    "gdpPerCapita": null,
+    "year": 2025
+  },
+  "894": {
+    "population": 21913874,
+    "urbanPct": 45.9,
+    "gdpPerCapita": 1318,
+    "year": 2025
+  },
+  "004": {
+    "population": 43844111,
+    "urbanPct": 25.9,
+    "gdpPerCapita": 417,
+    "year": 2025
+  },
+  "008": {
+    "population": 2349580,
+    "urbanPct": 58.9,
+    "gdpPerCapita": 12998,
+    "year": 2025
+  },
+  "012": {
+    "population": 47435312,
+    "urbanPct": 75.8,
+    "gdpPerCapita": 6051,
+    "year": 2025
+  },
+  "024": {
+    "population": 39040039,
+    "urbanPct": 71.5,
+    "gdpPerCapita": 3129,
+    "year": 2025
+  },
+  "032": {
+    "population": 45851378,
+    "urbanPct": 92.4,
+    "gdpPerCapita": 14898,
+    "year": 2025
+  },
+  "051": {
+    "population": 3086700,
+    "urbanPct": 65.9,
+    "gdpPerCapita": 9474,
+    "year": 2025
+  },
+  "036": {
+    "population": 27614411,
+    "urbanPct": 87.7,
+    "gdpPerCapita": 65130,
+    "year": 2025
+  },
+  "040": {
+    "population": 9208163,
+    "urbanPct": 69.7,
+    "gdpPerCapita": 62930,
+    "year": 2025
+  },
+  "031": {
+    "population": 10246996,
+    "urbanPct": 58.6,
+    "gdpPerCapita": 7411,
+    "year": 2025
+  },
+  "044": {
+    "population": 403033,
+    "urbanPct": 81.3,
+    "gdpPerCapita": 39455,
+    "year": 2025
+  },
+  "050": {
+    "population": 175686899,
+    "urbanPct": 33.2,
+    "gdpPerCapita": 2597,
+    "year": 2025
+  },
+  "056": {
+    "population": 11941781,
+    "urbanPct": 87.7,
+    "gdpPerCapita": 60750,
+    "year": 2025
+  },
+  "084": {
+    "population": 422924,
+    "urbanPct": 41.6,
+    "gdpPerCapita": 7865,
+    "year": 2025
+  },
+  "064": {
+    "population": 796682,
+    "urbanPct": 43.4,
+    "gdpPerCapita": 4493,
+    "year": 2025
+  },
+  "068": {
+    "population": 12581843,
+    "urbanPct": 71.6,
+    "gdpPerCapita": 5148,
+    "year": 2025
+  },
+  "070": {
+    "population": 3140095,
+    "urbanPct": 52.7,
+    "gdpPerCapita": 10382,
+    "year": 2025
+  },
+  "072": {
+    "population": 2562122,
+    "urbanPct": 68,
+    "gdpPerCapita": 7778,
+    "year": 2025
+  },
+  "076": {
+    "population": 212812405,
+    "urbanPct": 88.2,
+    "gdpPerCapita": 10713,
+    "year": 2025
+  },
+  "096": {
+    "population": 466330,
+    "urbanPct": 75,
+    "gdpPerCapita": 32235,
+    "year": 2025
+  },
+  "090": {
+    "population": 838645,
+    "urbanPct": 31.3,
+    "gdpPerCapita": 2086,
+    "year": 2025
+  }
+}

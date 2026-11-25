@@ -1,0 +1,1536 @@
+{
+  "causeId": "clean-energy",
+  "source": "World Bank / IEA / IRENA",
+  "countries": {
+    "100": {
+      "level": 2,
+      "rawValue": 20.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "104": {
+      "level": 0,
+      "rawValue": 62.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "108": {
+      "level": 0,
+      "rawValue": 83,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "83% da energia total vem de fontes renováveis (2022)"
+    },
+    "112": {
+      "level": 3,
+      "rawValue": 8.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "8,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "116": {
+      "level": 1,
+      "rawValue": 52.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "52,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "120": {
+      "level": 0,
+      "rawValue": 79.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "79,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "124": {
+      "level": 2,
+      "rawValue": 23.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "23,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "140": {
+      "level": 0,
+      "rawValue": 90.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "144": {
+      "level": 1,
+      "rawValue": 48.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "48,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "148": {
+      "level": 0,
+      "rawValue": 70,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "70% da energia total vem de fontes renováveis (2022)"
+    },
+    "152": {
+      "level": 2,
+      "rawValue": 24.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "156": {
+      "level": 3,
+      "rawValue": 15.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "170": {
+      "level": 2,
+      "rawValue": 29.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "29,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "178": {
+      "level": 0,
+      "rawValue": 71.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "180": {
+      "level": 0,
+      "rawValue": 96.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "188": {
+      "level": 2,
+      "rawValue": 34.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "191": {
+      "level": 2,
+      "rawValue": 34.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "34,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "192": {
+      "level": 2,
+      "rawValue": 20.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "20,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "196": {
+      "level": 3,
+      "rawValue": 15.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "15,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "203": {
+      "level": 3,
+      "rawValue": 17.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "17,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "204": {
+      "level": 1,
+      "rawValue": 54.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "54,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "208": {
+      "level": 1,
+      "rawValue": 39.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "39,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "214": {
+      "level": 3,
+      "rawValue": 14.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "14,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "218": {
+      "level": 2,
+      "rawValue": 18.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 21.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "21,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "226": {
+      "level": 4,
+      "rawValue": 4.2,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,2% da energia total vem de fontes renováveis (2022)"
+    },
+    "231": {
+      "level": 0,
+      "rawValue": 90.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "90,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "232": {
+      "level": 0,
+      "rawValue": 80.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "233": {
+      "level": 1,
+      "rawValue": 38,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "38% da energia total vem de fontes renováveis (2021)"
+    },
+    "242": {
+      "level": 2,
+      "rawValue": 28.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "28,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "246": {
+      "level": 1,
+      "rawValue": 50.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "50,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "250": {
+      "level": 3,
+      "rawValue": 16.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "16,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "262": {
+      "level": 2,
+      "rawValue": 26.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "26,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "266": {
+      "level": 0,
+      "rawValue": 91.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "91,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "268": {
+      "level": 2,
+      "rawValue": 25.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "25,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "270": {
+      "level": 1,
+      "rawValue": 47.7,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "47,7% da energia total vem de fontes renováveis (2022)"
+    },
+    "275": {
+      "level": 3,
+      "rawValue": 15.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "15,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "276": {
+      "level": 3,
+      "rawValue": 17.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "17,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "288": {
+      "level": 1,
+      "rawValue": 39,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "39% da energia total vem de fontes renováveis (2021)"
+    },
+    "300": {
+      "level": 2,
+      "rawValue": 21.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "21,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "304": {
+      "level": 3,
+      "rawValue": 11.7,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2022)"
+    },
+    "320": {
+      "level": 0,
+      "rawValue": 62.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "62,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "324": {
+      "level": 0,
+      "rawValue": 66.6,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "66,6% da energia total vem de fontes renováveis (2022)"
+    },
+    "328": {
+      "level": 3,
+      "rawValue": 12.1,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "12,1% da energia total vem de fontes renováveis (2022)"
+    },
+    "332": {
+      "level": 0,
+      "rawValue": 76.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "340": {
+      "level": 1,
+      "rawValue": 45.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "45,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "348": {
+      "level": 3,
+      "rawValue": 15.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "15,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "352": {
+      "level": 0,
+      "rawValue": 82.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 34.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "360": {
+      "level": 2,
+      "rawValue": 20.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "20,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "364": {
+      "level": 4,
+      "rawValue": 0.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "368": {
+      "level": 4,
+      "rawValue": 1.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "372": {
+      "level": 3,
+      "rawValue": 12.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "376": {
+      "level": 4,
+      "rawValue": 6.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "380": {
+      "level": 3,
+      "rawValue": 17.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "384": {
+      "level": 1,
+      "rawValue": 58.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "58,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "388": {
+      "level": 3,
+      "rawValue": 10.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "392": {
+      "level": 3,
+      "rawValue": 8.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "398": {
+      "level": 4,
+      "rawValue": 2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2% da energia total vem de fontes renováveis (2021)"
+    },
+    "400": {
+      "level": 3,
+      "rawValue": 11.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "404": {
+      "level": 0,
+      "rawValue": 67.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "67,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "408": {
+      "level": 3,
+      "rawValue": 14.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "14,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "410": {
+      "level": 4,
+      "rawValue": 3.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "414": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "417": {
+      "level": 2,
+      "rawValue": 27.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "418": {
+      "level": 1,
+      "rawValue": 49.2,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "49,2% da energia total vem de fontes renováveis (2022)"
+    },
+    "422": {
+      "level": 4,
+      "rawValue": 6.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "426": {
+      "level": 2,
+      "rawValue": 34.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "428": {
+      "level": 1,
+      "rawValue": 44,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "44% da energia total vem de fontes renováveis (2021)"
+    },
+    "430": {
+      "level": 0,
+      "rawValue": 92.8,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "92,8% da energia total vem de fontes renováveis (2022)"
+    },
+    "434": {
+      "level": 4,
+      "rawValue": 3.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "440": {
+      "level": 2,
+      "rawValue": 33.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "33,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "442": {
+      "level": 2,
+      "rawValue": 20.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "450": {
+      "level": 0,
+      "rawValue": 83.1,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83,1% da energia total vem de fontes renováveis (2022)"
+    },
+    "454": {
+      "level": 0,
+      "rawValue": 62.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "62,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "458": {
+      "level": 3,
+      "rawValue": 7.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "466": {
+      "level": 0,
+      "rawValue": 71.1,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "71,1% da energia total vem de fontes renováveis (2022)"
+    },
+    "478": {
+      "level": 2,
+      "rawValue": 19.6,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "19,6% da energia total vem de fontes renováveis (2022)"
+    },
+    "484": {
+      "level": 3,
+      "rawValue": 13,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "13% da energia total vem de fontes renováveis (2021)"
+    },
+    "496": {
+      "level": 4,
+      "rawValue": 3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3% da energia total vem de fontes renováveis (2021)"
+    },
+    "498": {
+      "level": 2,
+      "rawValue": 21.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "21,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "499": {
+      "level": 1,
+      "rawValue": 39.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "39,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "504": {
+      "level": 3,
+      "rawValue": 10.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "508": {
+      "level": 0,
+      "rawValue": 76.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "512": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "516": {
+      "level": 2,
+      "rawValue": 30,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "30% da energia total vem de fontes renováveis (2021)"
+    },
+    "524": {
+      "level": 0,
+      "rawValue": 73.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "73,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "528": {
+      "level": 3,
+      "rawValue": 12.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "540": {
+      "level": 3,
+      "rawValue": 9.6,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9,6% da energia total vem de fontes renováveis (2022)"
+    },
+    "548": {
+      "level": 2,
+      "rawValue": 25,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "25% da energia total vem de fontes renováveis (2022)"
+    },
+    "554": {
+      "level": 2,
+      "rawValue": 28.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "28,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "558": {
+      "level": 1,
+      "rawValue": 50.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "50,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "562": {
+      "level": 0,
+      "rawValue": 79.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "79,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "566": {
+      "level": 0,
+      "rawValue": 80.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "578": {
+      "level": 0,
+      "rawValue": 61.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "586": {
+      "level": 1,
+      "rawValue": 41.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "41,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "591": {
+      "level": 2,
+      "rawValue": 28,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "28% da energia total vem de fontes renováveis (2021)"
+    },
+    "598": {
+      "level": 1,
+      "rawValue": 54.6,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "54,6% da energia total vem de fontes renováveis (2022)"
+    },
+    "600": {
+      "level": 1,
+      "rawValue": 58.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "58,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "604": {
+      "level": 2,
+      "rawValue": 30.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "30,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "608": {
+      "level": 2,
+      "rawValue": 28,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "28% da energia total vem de fontes renováveis (2021)"
+    },
+    "616": {
+      "level": 3,
+      "rawValue": 15.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "15,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "620": {
+      "level": 2,
+      "rawValue": 32.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "32,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "624": {
+      "level": 0,
+      "rawValue": 87.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "87,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "626": {
+      "level": 3,
+      "rawValue": 11.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "11,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "630": {
+      "level": 4,
+      "rawValue": 2.5,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2,5% da energia total vem de fontes renováveis (2022)"
+    },
+    "634": {
+      "level": 4,
+      "rawValue": 0,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0% da energia total vem de fontes renováveis (2021)"
+    },
+    "642": {
+      "level": 2,
+      "rawValue": 23.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "23,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "643": {
+      "level": 4,
+      "rawValue": 3.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "646": {
+      "level": 0,
+      "rawValue": 79.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "79,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "682": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "686": {
+      "level": 1,
+      "rawValue": 35.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "35,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "688": {
+      "level": 2,
+      "rawValue": 27.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "694": {
+      "level": 0,
+      "rawValue": 71.6,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "71,6% da energia total vem de fontes renováveis (2022)"
+    },
+    "702": {
+      "level": 4,
+      "rawValue": 1.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "703": {
+      "level": 3,
+      "rawValue": 17.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "17,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "704": {
+      "level": 2,
+      "rawValue": 24.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "24,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "705": {
+      "level": 2,
+      "rawValue": 23.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "23,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "706": {
+      "level": 0,
+      "rawValue": 95.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "710": {
+      "level": 3,
+      "rawValue": 9.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "716": {
+      "level": 0,
+      "rawValue": 82.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "724": {
+      "level": 2,
+      "rawValue": 19,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "19% da energia total vem de fontes renováveis (2021)"
+    },
+    "728": {
+      "level": 2,
+      "rawValue": 32.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "32,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "729": {
+      "level": 0,
+      "rawValue": 61,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61% da energia total vem de fontes renováveis (2021)"
+    },
+    "740": {
+      "level": 3,
+      "rawValue": 14.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "14,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "748": {
+      "level": 0,
+      "rawValue": 64.7,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "64,7% da energia total vem de fontes renováveis (2022)"
+    },
+    "752": {
+      "level": 1,
+      "rawValue": 57.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "756": {
+      "level": 2,
+      "rawValue": 27.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "760": {
+      "level": 4,
+      "rawValue": 1.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "762": {
+      "level": 2,
+      "rawValue": 34.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "34,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "764": {
+      "level": 2,
+      "rawValue": 19,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "19% da energia total vem de fontes renováveis (2021)"
+    },
+    "768": {
+      "level": 0,
+      "rawValue": 75.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "75,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "780": {
+      "level": 4,
+      "rawValue": 0.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "784": {
+      "level": 4,
+      "rawValue": 1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1% da energia total vem de fontes renováveis (2021)"
+    },
+    "788": {
+      "level": 3,
+      "rawValue": 11.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "792": {
+      "level": 3,
+      "rawValue": 12,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "12% da energia total vem de fontes renováveis (2021)"
+    },
+    "795": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "800": {
+      "level": 0,
+      "rawValue": 90.9,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "90,9% da energia total vem de fontes renováveis (2022)"
+    },
+    "804": {
+      "level": 3,
+      "rawValue": 8.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "807": {
+      "level": 2,
+      "rawValue": 19.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "19,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "818": {
+      "level": 4,
+      "rawValue": 6.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "826": {
+      "level": 3,
+      "rawValue": 12.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "834": {
+      "level": 0,
+      "rawValue": 78.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "78,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "840": {
+      "level": 3,
+      "rawValue": 10.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "854": {
+      "level": 0,
+      "rawValue": 71.4,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "71,4% da energia total vem de fontes renováveis (2022)"
+    },
+    "858": {
+      "level": 1,
+      "rawValue": 57.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "57,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "860": {
+      "level": 4,
+      "rawValue": 1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1% da energia total vem de fontes renováveis (2021)"
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 33.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "33,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "887": {
+      "level": 4,
+      "rawValue": 3.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "894": {
+      "level": 0,
+      "rawValue": 83,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83% da energia total vem de fontes renováveis (2021)"
+    },
+    "004": {
+      "level": 2,
+      "rawValue": 20,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "20% da energia total vem de fontes renováveis (2022)"
+    },
+    "008": {
+      "level": 1,
+      "rawValue": 41.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "41,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "012": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "024": {
+      "level": 1,
+      "rawValue": 52.9,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "52,9% da energia total vem de fontes renováveis (2021)"
+    },
+    "032": {
+      "level": 3,
+      "rawValue": 9.2,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "9,2% da energia total vem de fontes renováveis (2021)"
+    },
+    "051": {
+      "level": 3,
+      "rawValue": 9.1,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "9,1% da energia total vem de fontes renováveis (2021)"
+    },
+    "036": {
+      "level": 3,
+      "rawValue": 12.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "040": {
+      "level": 1,
+      "rawValue": 36,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "36% da energia total vem de fontes renováveis (2021)"
+    },
+    "031": {
+      "level": 4,
+      "rawValue": 1.3,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,3% da energia total vem de fontes renováveis (2021)"
+    },
+    "044": {
+      "level": 4,
+      "rawValue": 1.1,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,1% da energia total vem de fontes renováveis (2022)"
+    },
+    "050": {
+      "level": 2,
+      "rawValue": 25,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "25% da energia total vem de fontes renováveis (2021)"
+    },
+    "056": {
+      "level": 3,
+      "rawValue": 11.7,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11,7% da energia total vem de fontes renováveis (2021)"
+    },
+    "084": {
+      "level": 2,
+      "rawValue": 30.8,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "30,8% da energia total vem de fontes renováveis (2022)"
+    },
+    "064": {
+      "level": 0,
+      "rawValue": 82.5,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "82,5% da energia total vem de fontes renováveis (2022)"
+    },
+    "068": {
+      "level": 3,
+      "rawValue": 12.8,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "12,8% da energia total vem de fontes renováveis (2021)"
+    },
+    "070": {
+      "level": 1,
+      "rawValue": 36.6,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "36,6% da energia total vem de fontes renováveis (2021)"
+    },
+    "072": {
+      "level": 2,
+      "rawValue": 27.4,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "27,4% da energia total vem de fontes renováveis (2021)"
+    },
+    "076": {
+      "level": 1,
+      "rawValue": 46.5,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "46,5% da energia total vem de fontes renováveis (2021)"
+    },
+    "096": {
+      "level": 4,
+      "rawValue": 0,
+      "metricType": "final_consumption",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0% da energia total vem de fontes renováveis (2021)"
+    },
+    "090": {
+      "level": 1,
+      "rawValue": 50.1,
+      "metricType": "final_consumption",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "50,1% da energia total vem de fontes renováveis (2022)"
+    }
+  }
+}

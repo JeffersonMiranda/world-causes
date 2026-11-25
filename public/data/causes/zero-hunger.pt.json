@@ -1,0 +1,1464 @@
+{
+  "causeId": "zero-hunger",
+  "source": "FAO / World Bank API",
+  "countries": {
+    "100": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "104": {
+      "level": 1,
+      "rawValue": 4.6,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "4,6% da população em subnutrição (2024)"
+    },
+    "108": {
+      "level": 4,
+      "rawValue": 70.8,
+      "metricType": "food_insecurity",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70,8% em insegurança alimentar moderada ou grave (2024)"
+    },
+    "112": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "116": {
+      "level": 1,
+      "rawValue": 4.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,7% da população em subnutrição (2024)"
+    },
+    "120": {
+      "level": 1,
+      "rawValue": 4.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4,9% da população em subnutrição (2024)"
+    },
+    "124": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "140": {
+      "level": 4,
+      "rawValue": 29.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "29,8% da população em subnutrição (2024)"
+    },
+    "144": {
+      "level": 1,
+      "rawValue": 4.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "4,9% da população em subnutrição (2024)"
+    },
+    "148": {
+      "level": 4,
+      "rawValue": 33.6,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "33,6% da população em subnutrição (2024)"
+    },
+    "152": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "156": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "170": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,1% da população em subnutrição (2024)"
+    },
+    "178": {
+      "level": 4,
+      "rawValue": 25,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "25% da população em subnutrição (2024)"
+    },
+    "180": {
+      "level": 4,
+      "rawValue": 39.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "39,5% da população em subnutrição (2024)"
+    },
+    "188": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "191": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "192": {
+      "level": 1,
+      "rawValue": 3.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "3,5% da população em subnutrição (2024)"
+    },
+    "196": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "203": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "204": {
+      "level": 2,
+      "rawValue": 11.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,1% da população em subnutrição (2024)"
+    },
+    "208": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "214": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "218": {
+      "level": 2,
+      "rawValue": 10.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "10,8% da população em subnutrição (2024)"
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 5.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5,3% da população em subnutrição (2024)"
+    },
+    "231": {
+      "level": 3,
+      "rawValue": 19.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "19,9% da população em subnutrição (2024)"
+    },
+    "233": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "242": {
+      "level": 2,
+      "rawValue": 7.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "7,2% da população em subnutrição (2024)"
+    },
+    "246": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "250": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "262": {
+      "level": 3,
+      "rawValue": 14.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "14,7% da população em subnutrição (2024)"
+    },
+    "266": {
+      "level": 4,
+      "rawValue": 23.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "23,3% da população em subnutrição (2024)"
+    },
+    "268": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "270": {
+      "level": 3,
+      "rawValue": 17.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,5% da população em subnutrição (2024)"
+    },
+    "275": {
+      "level": 2,
+      "rawValue": 27.4,
+      "metricType": "food_insecurity",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "27,4% em insegurança alimentar moderada ou grave (2022)"
+    },
+    "276": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "288": {
+      "level": 2,
+      "rawValue": 6.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,4% da população em subnutrição (2024)"
+    },
+    "300": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "320": {
+      "level": 3,
+      "rawValue": 12.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,7% da população em subnutrição (2024)"
+    },
+    "324": {
+      "level": 2,
+      "rawValue": 8.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8,7% da população em subnutrição (2024)"
+    },
+    "328": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "332": {
+      "level": 4,
+      "rawValue": 51.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "51,4% da população em subnutrição (2024)"
+    },
+    "340": {
+      "level": 3,
+      "rawValue": 14.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "14,3% da população em subnutrição (2024)"
+    },
+    "348": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "352": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 9.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9,8% da população em subnutrição (2024)"
+    },
+    "360": {
+      "level": 2,
+      "rawValue": 6.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,3% da população em subnutrição (2024)"
+    },
+    "364": {
+      "level": 2,
+      "rawValue": 6.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6,7% da população em subnutrição (2024)"
+    },
+    "368": {
+      "level": 3,
+      "rawValue": 13.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "13,4% da população em subnutrição (2024)"
+    },
+    "372": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "376": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "380": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "384": {
+      "level": 2,
+      "rawValue": 11.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "11,4% da população em subnutrição (2024)"
+    },
+    "388": {
+      "level": 2,
+      "rawValue": 8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "8% da população em subnutrição (2024)"
+    },
+    "392": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "398": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "400": {
+      "level": 3,
+      "rawValue": 12.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,2% da população em subnutrição (2024)"
+    },
+    "404": {
+      "level": 4,
+      "rawValue": 34.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "34,9% da população em subnutrição (2024)"
+    },
+    "410": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "414": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "417": {
+      "level": 1,
+      "rawValue": 4.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4,8% da população em subnutrição (2024)"
+    },
+    "418": {
+      "level": 2,
+      "rawValue": 10,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10% da população em subnutrição (2024)"
+    },
+    "422": {
+      "level": 2,
+      "rawValue": 11.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "11,1% da população em subnutrição (2024)"
+    },
+    "426": {
+      "level": 4,
+      "rawValue": 61.6,
+      "metricType": "food_insecurity",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "61,6% em insegurança alimentar moderada ou grave (2024)"
+    },
+    "428": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "430": {
+      "level": 4,
+      "rawValue": 37.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "37,3% da população em subnutrição (2024)"
+    },
+    "434": {
+      "level": 3,
+      "rawValue": 18.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "18,7% da população em subnutrição (2024)"
+    },
+    "440": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "442": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "450": {
+      "level": 4,
+      "rawValue": 41.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "41,8% da população em subnutrição (2024)"
+    },
+    "454": {
+      "level": 4,
+      "rawValue": 24.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "24,5% da população em subnutrição (2024)"
+    },
+    "458": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "466": {
+      "level": 3,
+      "rawValue": 12.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "12,1% da população em subnutrição (2024)"
+    },
+    "478": {
+      "level": 2,
+      "rawValue": 11,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "11% da população em subnutrição (2024)"
+    },
+    "484": {
+      "level": 1,
+      "rawValue": 3.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,1% da população em subnutrição (2024)"
+    },
+    "496": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "498": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "499": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "504": {
+      "level": 2,
+      "rawValue": 6.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "6,5% da população em subnutrição (2024)"
+    },
+    "508": {
+      "level": 4,
+      "rawValue": 22.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "22,3% da população em subnutrição (2024)"
+    },
+    "512": {
+      "level": 2,
+      "rawValue": 7.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "7,1% da população em subnutrição (2024)"
+    },
+    "516": {
+      "level": 3,
+      "rawValue": 20.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20,1% da população em subnutrição (2024)"
+    },
+    "524": {
+      "level": 2,
+      "rawValue": 5.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5,2% da população em subnutrição (2024)"
+    },
+    "528": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "540": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4,1% da população em subnutrição (2024)"
+    },
+    "548": {
+      "level": 2,
+      "rawValue": 5.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5,8% da população em subnutrição (2024)"
+    },
+    "554": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "558": {
+      "level": 3,
+      "rawValue": 17.3,
+      "metricType": "undernourishment",
+      "year": 2022,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "17,3% da população em subnutrição (2022)"
+    },
+    "562": {
+      "level": 3,
+      "rawValue": 12.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "12,9% da população em subnutrição (2024)"
+    },
+    "566": {
+      "level": 4,
+      "rawValue": 22.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "22,2% da população em subnutrição (2024)"
+    },
+    "578": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "586": {
+      "level": 3,
+      "rawValue": 16.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "16,1% da população em subnutrição (2024)"
+    },
+    "591": {
+      "level": 1,
+      "rawValue": 4.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,7% da população em subnutrição (2024)"
+    },
+    "598": {
+      "level": 4,
+      "rawValue": 30.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "30,5% da população em subnutrição (2024)"
+    },
+    "600": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "4,1% da população em subnutrição (2024)"
+    },
+    "604": {
+      "level": 2,
+      "rawValue": 5.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5,7% da população em subnutrição (2024)"
+    },
+    "608": {
+      "level": 1,
+      "rawValue": 3.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "3,4% da população em subnutrição (2024)"
+    },
+    "616": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "620": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "624": {
+      "level": 3,
+      "rawValue": 20,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "20% da população em subnutrição (2024)"
+    },
+    "626": {
+      "level": 3,
+      "rawValue": 16.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "16,9% da população em subnutrição (2024)"
+    },
+    "642": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "643": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "646": {
+      "level": 4,
+      "rawValue": 22.6,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "22,6% da população em subnutrição (2024)"
+    },
+    "682": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "686": {
+      "level": 2,
+      "rawValue": 5.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5,3% da população em subnutrição (2024)"
+    },
+    "688": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "694": {
+      "level": 4,
+      "rawValue": 25.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "25,3% da população em subnutrição (2024)"
+    },
+    "702": {
+      "level": 1,
+      "rawValue": 10.1,
+      "metricType": "food_insecurity",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "10,1% em insegurança alimentar moderada ou grave (2024)"
+    },
+    "703": {
+      "level": 0,
+      "rawValue": 7.3,
+      "metricType": "food_insecurity",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "7,3% em insegurança alimentar moderada ou grave (2024)"
+    },
+    "704": {
+      "level": 2,
+      "rawValue": 6.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,1% da população em subnutrição (2024)"
+    },
+    "705": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "706": {
+      "level": 4,
+      "rawValue": 56.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "56,5% da população em subnutrição (2024)"
+    },
+    "710": {
+      "level": 2,
+      "rawValue": 11.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "11,2% da população em subnutrição (2024)"
+    },
+    "716": {
+      "level": 3,
+      "rawValue": 18.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18,4% da população em subnutrição (2024)"
+    },
+    "724": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "728": {
+      "level": 3,
+      "rawValue": 19.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "19,1% da população em subnutrição (2024)"
+    },
+    "729": {
+      "level": 2,
+      "rawValue": 10.9,
+      "metricType": "undernourishment",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,9% da população em subnutrição (2021)"
+    },
+    "740": {
+      "level": 3,
+      "rawValue": 12.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "12,7% da população em subnutrição (2024)"
+    },
+    "748": {
+      "level": 3,
+      "rawValue": 15.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "15,1% da população em subnutrição (2024)"
+    },
+    "752": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "756": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "760": {
+      "level": 4,
+      "rawValue": 40.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "40,8% da população em subnutrição (2024)"
+    },
+    "762": {
+      "level": 2,
+      "rawValue": 8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8% da população em subnutrição (2024)"
+    },
+    "764": {
+      "level": 2,
+      "rawValue": 5.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5,4% da população em subnutrição (2024)"
+    },
+    "768": {
+      "level": 2,
+      "rawValue": 10.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "10,2% da população em subnutrição (2024)"
+    },
+    "780": {
+      "level": 2,
+      "rawValue": 10.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "10,4% da população em subnutrição (2024)"
+    },
+    "784": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "788": {
+      "level": 1,
+      "rawValue": 2.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2,8% da população em subnutrição (2024)"
+    },
+    "792": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "795": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,1% da população em subnutrição (2024)"
+    },
+    "800": {
+      "level": 3,
+      "rawValue": 20.9,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20,9% da população em subnutrição (2024)"
+    },
+    "804": {
+      "level": 2,
+      "rawValue": 10.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "10,8% da população em subnutrição (2024)"
+    },
+    "807": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "818": {
+      "level": 2,
+      "rawValue": 8.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "8,4% da população em subnutrição (2024)"
+    },
+    "826": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "834": {
+      "level": 3,
+      "rawValue": 19.1,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "19,1% da população em subnutrição (2024)"
+    },
+    "840": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "854": {
+      "level": 2,
+      "rawValue": 11.7,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11,7% da população em subnutrição (2024)"
+    },
+    "858": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "860": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 5.3,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5,3% da população em subnutrição (2024)"
+    },
+    "887": {
+      "level": 4,
+      "rawValue": 74.4,
+      "metricType": "food_insecurity",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "74,4% em insegurança alimentar moderada ou grave (2024)"
+    },
+    "894": {
+      "level": 4,
+      "rawValue": 41,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "41% da população em subnutrição (2024)"
+    },
+    "004": {
+      "level": 4,
+      "rawValue": 27.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "27,8% da população em subnutrição (2024)"
+    },
+    "008": {
+      "level": 2,
+      "rawValue": 5.6,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "5,6% da população em subnutrição (2024)"
+    },
+    "012": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "024": {
+      "level": 3,
+      "rawValue": 17.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,4% da população em subnutrição (2024)"
+    },
+    "032": {
+      "level": 1,
+      "rawValue": 2.8,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "2,8% da população em subnutrição (2024)"
+    },
+    "051": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "036": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "040": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "031": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "044": {
+      "level": 1,
+      "rawValue": 17.2,
+      "metricType": "food_insecurity",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,2% em insegurança alimentar moderada ou grave (2022)"
+    },
+    "050": {
+      "level": 2,
+      "rawValue": 8.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8,2% da população em subnutrição (2024)"
+    },
+    "056": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "084": {
+      "level": 1,
+      "rawValue": 4.4,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,4% da população em subnutrição (2024)"
+    },
+    "068": {
+      "level": 3,
+      "rawValue": 19.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "19,5% da população em subnutrição (2024)"
+    },
+    "070": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "072": {
+      "level": 3,
+      "rawValue": 18.2,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18,2% da população em subnutrição (2024)"
+    },
+    "076": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "<2,5% da população em subnutrição (2024)"
+    },
+    "090": {
+      "level": 4,
+      "rawValue": 27,
+      "metricType": "undernourishment",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "27% da população em subnutrição (2024)"
+    }
+  }
+}
