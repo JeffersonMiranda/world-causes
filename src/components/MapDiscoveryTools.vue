@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
 import type { GlobalCause } from "../constants/causesCatalog";
 import type { CountryQuickInsight } from "../utils/countryQuickInfo";
 import type { CountryFeature } from "../utils/mapGeometry";
@@ -15,6 +16,8 @@ const emit = defineEmits<{
   (e: "search-state-change", isOpen: boolean): void;
   (e: "overlay-state-change", isAnyOpen: boolean): void;
 }>();
+
+const { t } = useI18n();
 
 const isSearchOpen = ref(false);
 const isPanoramaOpen = ref(false);
@@ -139,12 +142,11 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <!-- Botões Compactos de Descoberta na Barra Inferior -->
   <div class="discovery-triggers">
     <button
       type="button"
       class="discovery-pill"
-      aria-label="Buscar país"
+      :aria-label="t('ui.search')"
       @click.stop="openSearch"
     >
       <svg
@@ -161,7 +163,7 @@ onUnmounted(() => {
         <circle cx="11" cy="11" r="8" />
         <path d="m21 21-4.3-4.3" />
       </svg>
-      <span>Buscar</span>
+      <span>{{ t("ui.search") }}</span>
       <kbd class="kbd-hint">⌘K</kbd>
     </button>
 
@@ -174,7 +176,7 @@ onUnmounted(() => {
           ? { backgroundColor: activeCause.accent, borderColor: activeCause.accent }
           : undefined
       "
-      aria-label="Ver panorama da causa"
+      :aria-label="t('ui.panorama')"
       @click.stop="togglePanorama"
     >
       <svg
@@ -191,13 +193,12 @@ onUnmounted(() => {
         <path d="M3 3v18h18" />
         <path d="m19 9-5 5-4-4-3 3" />
       </svg>
-      <span>Panorama</span>
+      <span>{{ t("ui.panorama") }}</span>
     </button>
   </div>
 
-  <!-- Teleport para body evita bloqueio de z-index e pointer-events -->
   <Teleport to="body">
-    <!-- Backdrop invisível para fechar o Panorama ao clicar fora (sem acionar o mapa) -->
+    <!-- Panorama / Destaques -->
     <div
       v-if="isPanoramaOpen"
       class="panorama-backdrop"
@@ -206,18 +207,24 @@ onUnmounted(() => {
       <section
         class="panorama-card"
         :style="{ '--accent': activeCause.accent }"
-        aria-label="Panorama da causa"
+        :aria-label="t('ui.panoramaTitle')"
         @click.stop
       >
         <div class="card-top">
           <div>
-            <span class="card-eyebrow">Panorama • {{ activeCause.label }}</span>
-            <h3>Destaques no Mapa</h3>
+            <span class="card-eyebrow">
+              {{
+                t("ui.panoramaEyebrow", {
+                  cause: t(`causes.${activeCause.id}.label`),
+                })
+              }}
+            </span>
+            <h3>{{ t("ui.panoramaTitle") }}</h3>
           </div>
           <button
             type="button"
             class="mini-close"
-            aria-label="Fechar panorama"
+            :aria-label="t('ui.closePanel')"
             @click.stop="closePanorama"
           >
             ✕
@@ -226,7 +233,7 @@ onUnmounted(() => {
 
         <template v-if="panoramaData.totalWithData > 0">
           <div class="rank-group">
-            <span class="rank-group-title">Maior Atenção</span>
+            <span class="rank-group-title">{{ t("ui.mostAttention") }}</span>
             <button
               v-for="item in panoramaData.criticalTop"
               :key="item.country.id"
@@ -249,7 +256,7 @@ onUnmounted(() => {
           </div>
 
           <div class="rank-group">
-            <span class="rank-group-title">Melhores Indicadores</span>
+            <span class="rank-group-title">{{ t("ui.bestIndicators") }}</span>
             <button
               v-for="item in panoramaData.bestTop"
               :key="item.country.id"
@@ -273,15 +280,16 @@ onUnmounted(() => {
         </template>
 
         <p v-else class="panorama-empty">
-          Ainda não há países ranqueados para
-          <strong>{{ activeCause.label }}</strong> nesta etapa. Selecione
-          <strong>Água Limpa</strong> para explorar os destaques da América do
-          Sul.
+          {{
+            t("ui.panoramaEmpty", {
+              cause: t(`causes.${activeCause.id}.label`),
+            })
+          }}
         </p>
       </section>
     </div>
 
-    <!-- Modal de Busca Rápida (sobrepõe toda a tela e fecha ao clicar no mapa/fundo) -->
+    <!-- Modal de Busca Rápida -->
     <Transition name="fade">
       <div
         v-if="isSearchOpen"
@@ -293,7 +301,7 @@ onUnmounted(() => {
           :style="{ '--accent': activeCause.accent }"
           role="dialog"
           aria-modal="true"
-          aria-label="Buscar país"
+          :aria-label="t('ui.search')"
           @click.stop
         >
           <div class="search-input-row">
@@ -315,13 +323,13 @@ onUnmounted(() => {
               v-model="searchQuery"
               type="text"
               class="search-input"
-              placeholder="Digite o nome de um país (ex: Brasil, Peru, Chile)..."
+              :placeholder="t('ui.searchPlaceholder')"
               @keydown.enter.prevent="handleEnterFirst"
             />
             <button
               type="button"
               class="mini-close"
-              aria-label="Fechar busca"
+              :aria-label="t('ui.closePanel')"
               @click.stop="closeSearch"
             >
               ✕
@@ -355,7 +363,7 @@ onUnmounted(() => {
             </button>
 
             <p v-if="filteredResults.length === 0" class="search-empty">
-              Nenhum país encontrado para "{{ searchQuery }}".
+              {{ t("ui.searchEmpty", { query: searchQuery }) }}
             </p>
           </div>
         </div>
@@ -412,7 +420,6 @@ onUnmounted(() => {
   border: 1px solid #cbd5e1;
 }
 
-/* Backdrop do Panorama: captura clique no mapa para fechar sem selecionar país */
 .panorama-backdrop {
   position: fixed;
   inset: 0;
@@ -556,7 +563,6 @@ onUnmounted(() => {
   color: #475569;
 }
 
-/* Modal de Busca Rápida */
 .search-backdrop {
   position: fixed;
   inset: 0;

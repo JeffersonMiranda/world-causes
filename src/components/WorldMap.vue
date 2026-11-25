@@ -4,8 +4,10 @@ import { select } from "d3-selection";
 import "d3-transition";
 import { type D3ZoomEvent, zoom, zoomIdentity } from "d3-zoom";
 import { computed, onMounted, onUnmounted, ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
+import type { SupportedLocale } from "../i18n";
 import {
   type CountryQuickInsight,
   getCountryCauseInsight,
@@ -23,6 +25,7 @@ import {
 import CausesMenu from "./CausesMenu.vue";
 import MapDiscoveryTools from "./MapDiscoveryTools.vue";
 
+const { t, locale } = useI18n();
 const scene = computed(() => buildMapScene());
 
 const hoveredCountry = ref<CountryFeature | null>(null);
@@ -35,23 +38,28 @@ const isPanning = ref(false);
 const isMobile = ref(false);
 const currentZoomK = ref(1);
 const showSemanticLabels = ref(false);
+const isSearchModalOpen = ref(false);
+const isOverlayBlockingMap = ref(false);
 
 const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
-const isSearchModalOpen = ref(false);
-const isOverlayBlockingMap = ref(false);
-
 let rafId = 0;
 
-// Mapa reativo de insights por ID de país para a causa ativa
+// Reage tanto à mudança da causa quanto à troca de idioma (PT / EN)
 const countryInsightsMap = computed(() => {
+  const currentLocale = locale.value as SupportedLocale;
   const map = new Map<string, CountryQuickInsight>();
   for (const country of scene.value.countries) {
     map.set(
       country.id,
-      getCountryCauseInsight(country.id, country.name, activeCause.value),
+      getCountryCauseInsight(
+        country.id,
+        country.name,
+        activeCause.value,
+        currentLocale,
+      ),
     );
   }
   return map;
@@ -60,7 +68,12 @@ const countryInsightsMap = computed(() => {
 function getInsight(country: CountryFeature): CountryQuickInsight {
   return (
     countryInsightsMap.value.get(country.id) ??
-    getCountryCauseInsight(country.id, country.name, activeCause.value)
+    getCountryCauseInsight(
+      country.id,
+      country.name,
+      activeCause.value,
+      locale.value as SupportedLocale,
+    )
   );
 }
 
@@ -287,7 +300,14 @@ function closeDrawer() {
 }
 
 function handleMouseMove(event: MouseEvent) {
-  if (!hoveredCountry.value || isPanning.value || isMobile.value) return;
+  if (
+    !hoveredCountry.value ||
+    isPanning.value ||
+    isMobile.value ||
+    isOverlayBlockingMap.value
+  ) {
+    return;
+  }
 
   const { clientX, clientY } = event;
   if (rafId) cancelAnimationFrame(rafId);
@@ -332,7 +352,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
-    <!-- Menu Moderno das 10 Causas -->
+    <!-- Menu Superior de Causas + Seletor de Idioma -->
     <CausesMenu
       v-show="!isSearchModalOpen"
       :active-cause="activeCause"
@@ -390,18 +410,18 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             class="peek-detail-btn"
             @click="openDrawerFromMobilePeek"
           >
-            Detalhes →
+            {{ t("ui.detailsBtn") }}
           </button>
         </div>
       </div>
     </Transition>
 
-    <!-- Barra Inferior de Regiões + Legenda Interativa -->
+    <!-- Barra Inferior: Regiões + Legenda + Busca & Panorama -->
     <div
       class="bottom-controls"
       :class="{ 'drawer-open': Boolean(selectedCountry) }"
     >
-      <nav class="region-bar" aria-label="Zoom por região">
+      <nav class="region-bar" aria-label="Zoom by region">
         <button
           v-for="region in REGION_PRESETS"
           :key="region.id"
@@ -410,16 +430,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           :class="{ active: activeRegionId === region.id }"
           @click="focusRegion(region)"
         >
-          {{ region.label }}
+          {{ t(`regions.${region.id}`) }}
         </button>
       </nav>
 
-      <div
-        class="legend-bar"
-        role="group"
-        aria-label="Filtrar países por intensidade"
-      >
-        <span class="legend-label">Melhor</span>
+      <div class="legend-bar" role="group">
+        <span class="legend-label">{{ t("ui.better") }}</span>
         <button
           v-for="(color, levelIndex) in activeCause.scale"
           :key="levelIndex"
@@ -427,16 +443,26 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           class="legend-swatch"
           :class="{ active: hoveredLevel === levelIndex }"
           :style="{ backgroundColor: color }"
-          :aria-label="`Nível ${levelIndex + 1} (${levelCounts[levelIndex]} países)`"
+          :aria-label="
+            t('ui.levelCount', {
+              level: levelIndex + 1,
+              count: levelCounts[levelIndex],
+            })
+          "
           @mouseenter="hoveredLevel = levelIndex"
           @mouseleave="hoveredLevel = null"
           @click="
             hoveredLevel = hoveredLevel === levelIndex ? null : levelIndex
           "
         />
-        <span class="legend-label">Crítico</span>
+        <span class="legend-label">{{ t("ui.critical") }}</span>
         <span v-if="hoveredLevel !== null" class="legend-count">
-          Nível {{ hoveredLevel + 1 }} • {{ levelCounts[hoveredLevel] }} países
+          {{
+            t("ui.levelCount", {
+              level: hoveredLevel + 1,
+              count: levelCounts[hoveredLevel],
+            })
+          }}
         </span>
       </div>
 
@@ -466,12 +492,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       class="zoom-controls"
       :class="{ 'drawer-open': Boolean(selectedCountry) }"
       role="group"
-      aria-label="Controles de zoom"
     >
       <button
         type="button"
         class="zoom-btn"
-        aria-label="Aumentar zoom"
+        :aria-label="t('ui.zoomIn')"
         @click="zoomByFactor(1.45)"
       >
         +
@@ -479,7 +504,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       <button
         type="button"
         class="zoom-btn"
-        aria-label="Diminuir zoom"
+        :aria-label="t('ui.zoomOut')"
         @click="zoomByFactor(0.68)"
       >
         −
@@ -487,8 +512,8 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       <button
         type="button"
         class="zoom-btn reset-btn"
-        aria-label="Resetar visão"
-        title="Voltar à visão inicial"
+        :aria-label="t('ui.resetView')"
+        :title="t('ui.resetView')"
         @click="resetView"
       >
         ⟲
@@ -503,7 +528,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       class="world-svg"
       :class="{ 'is-panning': isPanning }"
       role="img"
-      aria-label="Mapa-múndi interativo"
     >
       <g ref="mapGroupRef">
         <path :d="scene.graticulePath" class="graticule-lines" />
@@ -534,6 +558,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
               hoveredCountry?.id === country.id,
               hoveredLevel,
               activeCause.id,
+              locale,
             ]"
             :d="country.pathData"
             :style="{ fill: getCountryFill(country) }"
@@ -553,7 +578,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           />
         </g>
 
-        <!-- Rótulos Dinâmicos sem colisão -->
         <g
           class="labels-layer"
           :class="{ visible: showSemanticLabels && !isPanning }"
@@ -570,7 +594,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </text>
         </g>
 
-        <!-- Sinalizador no país selecionado -->
         <g
           v-if="selectedCountry || mobilePeekCountry"
           :transform="`translate(${(selectedCountry ?? mobilePeekCountry)!.centroid[0]}, ${(selectedCountry ?? mobilePeekCountry)!.centroid[1]})`"
@@ -584,7 +607,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
     <!-- Tooltip de Leitura Rápida (Desktop) -->
     <div
-      v-show="hoveredCountry && activeQuickInsight && !isPanning && !isMobile"
+      v-show="
+        hoveredCountry &&
+        activeQuickInsight &&
+        !isPanning &&
+        !isMobile &&
+        !isOverlayBlockingMap
+      "
       ref="tooltipRef"
       class="tooltip"
     >
@@ -594,11 +623,8 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
             <strong>{{ activeQuickInsight.displayName }}</strong>
           </span>
-          <span
-            v-if="activeQuickInsight.isTrending"
-            class="trending-pill"
-          >
-            ⚡ Em alta
+          <span v-if="activeQuickInsight.isTrending" class="trending-pill">
+            {{ t("ui.trending") }}
           </span>
         </div>
 
@@ -641,30 +667,32 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             <div>
               <h2>{{ selectedCountryInsight.displayName }}</h2>
               <span class="drawer-cause-subtitle">
-                {{ activeCause.label }}
+                {{ t(`causes.${activeCause.id}.label`) }}
               </span>
             </div>
           </div>
           <button
             type="button"
             class="close-btn"
-            aria-label="Fechar painel"
+            :aria-label="t('ui.closePanel')"
             @click="closeDrawer"
           >
             ✕
           </button>
         </div>
 
-        <!-- Conteúdo quando há dados reais cadastrados -->
-        <template v-if="selectedCountryInsight.detailRecord">
+        <template v-if="selectedCountryInsight.detailContent">
           <div class="drawer-status-row">
             <span
               class="drawer-status-pill"
               :style="{ backgroundColor: getCountryFill(selectedCountry) }"
             >
-              Situação: {{ selectedCountryInsight.levelLabel }} ({{
-                selectedCountryInsight.level + 1
-              }}/5)
+              {{
+                t("ui.situation", {
+                  label: selectedCountryInsight.levelLabel,
+                  level: selectedCountryInsight.level + 1,
+                })
+              }}
             </span>
             <span
               class="quick-trend"
@@ -679,15 +707,14 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </div>
 
           <p class="drawer-body">
-            {{ selectedCountryInsight.detailRecord.summary }}
+            {{ selectedCountryInsight.detailContent.summary }}
           </p>
 
-          <!-- Grade de Métricas Reais -->
           <section class="drawer-section">
-            <h3 class="section-title">Indicadores Principais</h3>
+            <h3 class="section-title">{{ t("ui.keyIndicators") }}</h3>
             <div class="metrics-grid">
               <div
-                v-for="metric in selectedCountryInsight.detailRecord.metrics"
+                v-for="metric in selectedCountryInsight.detailContent.metrics"
                 :key="metric.label"
                 class="metric-card"
               >
@@ -698,12 +725,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             </div>
           </section>
 
-          <!-- Organizações e Como Ajudar -->
           <section class="drawer-section">
-            <h3 class="section-title">Quem atua no local</h3>
+            <h3 class="section-title">{{ t("ui.localOrgs") }}</h3>
             <div class="orgs-list">
               <a
-                v-for="org in selectedCountryInsight.detailRecord.organizations"
+                v-for="org in selectedCountryInsight.detailContent.organizations"
                 :key="org.name"
                 :href="org.url"
                 target="_blank"
@@ -720,16 +746,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </section>
         </template>
 
-        <!-- Estado vazio para países/causas ainda não cadastrados na PoC -->
         <template v-else>
           <div class="empty-state-box">
-            <p class="empty-title">Ainda sem dados para esta combinação</p>
-            <p class="drawer-body">
-              Nesta etapa de testes, carregamos dados reais de
-              <strong>Água Limpa</strong> para os países da
-              <strong>América do Sul</strong>. Clique em países como Brasil,
-              Peru, Chile ou Venezuela para explorar o painel completo.
-            </p>
+            <p class="empty-title">{{ t("ui.emptyStateTitle") }}</p>
+            <p class="drawer-body">{{ t("ui.emptyStateBody") }}</p>
           </div>
         </template>
       </aside>
@@ -1207,7 +1227,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   opacity: 0;
 }
 
-/* Drawer / Bottom Sheet Populado */
 .country-drawer {
   position: fixed;
   top: 102px;
