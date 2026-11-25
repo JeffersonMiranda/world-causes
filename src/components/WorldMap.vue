@@ -4,11 +4,8 @@ import { select } from "d3-selection";
 import "d3-transition";
 import { type D3ZoomEvent, zoom, zoomIdentity } from "d3-zoom";
 import { computed, onMounted, onUnmounted, ref } from "vue";
-import {
-  COLOR_THEMES,
-  type ColorTheme,
-  MAP_SURFACE_PALETTE,
-} from "../constants/mapPalette";
+import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
+import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
 import {
   type CountryQuickInsight,
   buildCountryQuickInsight,
@@ -23,6 +20,7 @@ import {
   detectUserRegion,
   projectGeoPoint,
 } from "../utils/mapGeometry";
+import CausesMenu from "./CausesMenu.vue";
 
 const scene = computed(() => buildMapScene());
 
@@ -31,7 +29,7 @@ const mobilePeekCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
 const hoveredLevel = ref<number | null>(null);
 const activeRegionId = ref<string>("world");
-const activeTheme = ref<ColorTheme>(COLOR_THEMES[1] as ColorTheme);
+const activeCause = ref<GlobalCause>(GLOBAL_CAUSES[0] as GlobalCause);
 const isPanning = ref(false);
 const isMobile = ref(false);
 const currentZoomK = ref(1);
@@ -43,10 +41,19 @@ const tooltipRef = ref<HTMLDivElement | null>(null);
 
 let rafId = 0;
 
+function getCountryCauseLevel(country: CountryFeature): number {
+  let hash = 0;
+  const key = `${country.id}-${activeCause.value.id}`;
+  for (let i = 0; i < key.length; i++) {
+    hash = (hash * 31 + key.charCodeAt(i)) % 5;
+  }
+  return Math.abs(hash);
+}
+
 const levelCounts = computed(() => {
   const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0];
   for (const country of scene.value.countries) {
-    const idx = country.mockLevel as 0 | 1 | 2 | 3 | 4;
+    const idx = getCountryCauseLevel(country) as 0 | 1 | 2 | 3 | 4;
     counts[idx] += 1;
   }
   return counts;
@@ -61,13 +68,13 @@ const activeQuickInsight = computed<CountryQuickInsight | null>(() => {
   if (!target) return null;
   return buildCountryQuickInsight(
     target.id,
-    target.mockLevel,
-    activeTheme.value.id,
+    getCountryCauseLevel(target),
+    activeCause.value,
   );
 });
 
 const shellStyles = computed(() => ({
-  "--accent": activeTheme.value.accent,
+  "--accent": activeCause.value.accent,
   "--ocean-bg": MAP_SURFACE_PALETTE.oceanBg,
   "--graticule-stroke": MAP_SURFACE_PALETTE.graticuleStroke,
   "--country-stroke": MAP_SURFACE_PALETTE.countryStroke,
@@ -78,7 +85,6 @@ const shellStyles = computed(() => ({
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
   .clickDistance(4)
-  // Permite drag sempre no mobile, e no desktop/tablet apenas quando estiver com zoom > 1
   .filter((event: Event) => {
     if (event.type === "dblclick") return false;
     if (isMobile.value) return true;
@@ -146,7 +152,6 @@ function computeRegionTransform(region: RegionPreset) {
 }
 
 function getDefaultRegion(): RegionPreset {
-  // Mobile foca na região do usuário; Desktop/Tablet mostra o mundo inteiro
   return isMobile.value
     ? detectUserRegion()
     : (REGION_PRESETS[0] as RegionPreset);
@@ -289,15 +294,13 @@ function handleMouseMove(event: MouseEvent) {
 }
 
 function getCountryFill(country: CountryFeature): string {
-  return (
-    activeTheme.value.scale[country.mockLevel] ??
-    MAP_SURFACE_PALETTE.defaultLand
-  );
+  const level = getCountryCauseLevel(country);
+  return activeCause.value.scale[level] ?? MAP_SURFACE_PALETTE.defaultLand;
 }
 
 function isCountryHighlighted(country: CountryFeature): boolean {
   if (hoveredLevel.value !== null) {
-    return country.mockLevel === hoveredLevel.value;
+    return getCountryCauseLevel(country) === hoveredLevel.value;
   }
   return (
     hoveredCountry.value?.id === country.id ||
@@ -309,25 +312,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
-    <!-- Barra Superior de Temas -->
-    <header class="top-bar">
-      <div class="theme-pills" role="group" aria-label="Paletas de teste">
-        <button
-          v-for="theme in COLOR_THEMES"
-          :key="theme.id"
-          type="button"
-          class="pill-btn"
-          :class="{ active: activeTheme.id === theme.id }"
-          @click="activeTheme = theme"
-        >
-          <span
-            class="theme-dot"
-            :style="{ backgroundColor: theme.scale[2] }"
-          />
-          {{ theme.label }}
-        </button>
-      </div>
-    </header>
+    <!-- Novo Menu Moderno das 10 Causas -->
+    <CausesMenu
+      :active-cause="activeCause"
+      @select="activeCause = $event"
+    />
 
     <!-- Micro-card de Leitura Rápida no Mobile (1º toque) -->
     <Transition name="peek">
@@ -356,7 +345,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </span>
           <div class="mini-meter" aria-hidden="true">
             <span
-              v-for="(color, idx) in activeTheme.scale"
+              v-for="(color, idx) in activeCause.scale"
               :key="idx"
               class="meter-seg"
               :class="{ filled: idx <= activeQuickInsight.level }"
@@ -396,14 +385,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </nav>
 
       <div
-        v-if="activeTheme.id !== 'neutral'"
         class="legend-bar"
         role="group"
         aria-label="Filtrar países por intensidade"
       >
         <span class="legend-label">Menor</span>
         <button
-          v-for="(color, levelIndex) in activeTheme.scale"
+          v-for="(color, levelIndex) in activeCause.scale"
           :key="levelIndex"
           type="button"
           class="legend-swatch"
@@ -457,7 +445,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </button>
     </div>
 
-    <!-- Mapa Vetorial 2D Contínuo (Sem Esfera/Bordas) -->
+    <!-- Mapa Vetorial 2D Contínuo -->
     <svg
       ref="svgRef"
       :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
@@ -468,7 +456,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       aria-label="Mapa-múndi interativo"
     >
       <g ref="mapGroupRef">
-        <!-- Grade Cartográfica Contínua -->
         <path :d="scene.graticulePath" class="graticule-lines" />
 
         <g
@@ -494,7 +481,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
               mobilePeekCountry?.id === country.id,
               hoveredCountry?.id === country.id,
               hoveredLevel,
-              activeTheme.id,
+              activeCause.id,
             ]"
             :d="country.pathData"
             :style="{ fill: getCountryFill(country) }"
@@ -505,8 +492,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
                 mobilePeekCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               highlighted: isCountryHighlighted(country),
-              critical:
-                activeTheme.id !== 'neutral' && country.mockLevel === 4,
+              critical: getCountryCauseLevel(country) === 4,
             }"
             @mouseenter="hoveredCountry = country"
             @mouseleave="hoveredCountry = null"
@@ -556,7 +542,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             <strong>{{ hoveredCountry.name }}</strong>
           </span>
           <span
-            v-if="activeQuickInsight.isTrending && activeTheme.id !== 'neutral'"
+            v-if="activeQuickInsight.isTrending"
             class="trending-pill"
           >
             ⚡ Em alta
@@ -571,7 +557,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </span>
           <div class="mini-meter" aria-hidden="true">
             <span
-              v-for="(color, idx) in activeTheme.scale"
+              v-for="(color, idx) in activeCause.scale"
               :key="idx"
               class="meter-seg"
               :class="{ filled: idx <= activeQuickInsight.level }"
@@ -601,7 +587,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </button>
         </div>
         <span class="drawer-badge">
-          Nível simulado: {{ selectedCountry.mockLevel + 1 }} / 5
+          {{ activeCause.label }} • Nível {{ getCountryCauseLevel(selectedCountry) + 1 }} / 5
         </span>
         <p class="drawer-body">
           Câmera centralizada automaticamente nos limites geográficos do país.
@@ -614,7 +600,8 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 <style scoped>
 .map-shell {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100vw;
   height: 100dvh;
   background: var(--ocean-bg);
@@ -752,18 +739,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   }
 }
 
-.top-bar {
-  position: absolute;
-  top: 16px;
-  left: 0;
-  right: 0;
-  z-index: 10;
-  display: flex;
-  justify-content: center;
-  padding: 0 12px;
-  pointer-events: none;
-}
-
 .bottom-controls {
   position: absolute;
   bottom: 20px;
@@ -777,7 +752,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   pointer-events: none;
 }
 
-.theme-pills,
 .region-bar,
 .legend-bar {
   pointer-events: auto;
@@ -794,7 +768,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   scrollbar-width: none;
 }
 
-.theme-pills::-webkit-scrollbar,
 .region-bar::-webkit-scrollbar {
   display: none;
 }
@@ -913,13 +886,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   color: #ffffff;
 }
 
-.theme-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  border: 1.5px solid #ffffff;
-}
-
 .tooltip {
   position: fixed;
   top: 0;
@@ -1028,7 +994,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .mobile-peek-card {
   position: fixed;
-  top: 72px;
+  top: 94px;
   left: 12px;
   right: 12px;
   z-index: 22;
@@ -1077,11 +1043,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .country-drawer {
   position: fixed;
-  top: 84px;
+  top: 104px;
   right: 20px;
   bottom: 20px;
   width: min(360px, calc(100vw - 40px));
-  max-height: calc(100dvh - 104px);
+  max-height: calc(100dvh - 124px);
   box-sizing: border-box;
   overflow-y: auto;
   background: #ffffff;

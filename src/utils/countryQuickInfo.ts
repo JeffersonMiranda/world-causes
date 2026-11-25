@@ -1,3 +1,5 @@
+import type { GlobalCause } from "../constants/causesCatalog";
+
 export type TrendDirection = "worsening" | "stable" | "improving";
 
 export interface CountryQuickInsight {
@@ -94,10 +96,12 @@ export function getFlagEmoji(numericIsoId: string): string {
 export function buildCountryQuickInsight(
   id: string,
   level: number,
-  themeId: string,
+  cause: GlobalCause,
 ): CountryQuickInsight {
   const safeLevel = Math.min(4, Math.max(0, level));
-  const hash = id
+  // Hash varia levemente por causa para simular cenários diferentes ao trocar no menu
+  const seed = `${id}-${cause.id}`;
+  const hash = seed
     .split("")
     .reduce((acc, ch) => (acc * 17 + ch.charCodeAt(0)) % 10, 0);
 
@@ -115,15 +119,11 @@ export function buildCountryQuickInsight(
         ? "↘ Melhorando"
         : "→ Estável";
 
-  const metricPool = THEME_METRICS[themeId] ?? THEME_METRICS.neutral;
-  const headlineMetric =
-    metricPool?.[safeLevel] ?? "Indicador em monitoramento";
-
   return {
     flag: getFlagEmoji(id),
     level: safeLevel,
     levelLabel: LEVEL_LABELS[safeLevel] ?? "Moderado",
-    headlineMetric,
+    headlineMetric: cause.metricsPool[safeLevel],
     trend,
     trendLabel,
     isTrending: safeLevel === 4 && hash % 2 === 0,
