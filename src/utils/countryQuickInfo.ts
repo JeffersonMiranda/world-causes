@@ -1,9 +1,6 @@
 import type { GlobalCause } from "../constants/causesCatalog";
-import {
-  type LocalizedCountryContent,
-  SOUTH_AMERICA_WATER_DATA,
-} from "../data/southAmericaWaterData";
 import { i18n, type SupportedLocale } from "../i18n";
+import type { DynamicCountrySummary } from "../services/causesDataService";
 import { getLocalizedCountryName, NUMERIC_TO_ALPHA2 } from "./countryNames";
 
 export type TrendDirection = "worsening" | "stable" | "improving";
@@ -18,7 +15,6 @@ export interface CountryQuickInsight {
   trend: TrendDirection;
   trendLabel: string;
   isTrending: boolean;
-  detailContent: LocalizedCountryContent | null;
 }
 
 export function getFlagEmoji(numericIsoId: string): string {
@@ -35,8 +31,9 @@ export function getFlagEmoji(numericIsoId: string): string {
 export function getCountryCauseInsight(
   id: string,
   fallbackName: string,
-  cause: GlobalCause,
+  _cause: GlobalCause,
   locale: SupportedLocale,
+  dynamicRecord?: DynamicCountrySummary | null,
 ): CountryQuickInsight {
   const paddedId = id.padStart(3, "0");
   const t = i18n.global.t;
@@ -46,12 +43,7 @@ export function getCountryCauseInsight(
     locale,
   );
 
-  const realRecord =
-    cause.id === "clean-water"
-      ? (SOUTH_AMERICA_WATER_DATA[paddedId] ?? null)
-      : null;
-
-  if (!realRecord) {
+  if (!dynamicRecord) {
     return {
       hasData: false,
       displayName: localizedCountryName,
@@ -62,23 +54,20 @@ export function getCountryCauseInsight(
       trend: "stable",
       trendLabel: "—",
       isTrending: false,
-      detailContent: null,
     };
   }
 
-  const localized = realRecord.locales[locale] ?? realRecord.locales.en;
   const levels = i18n.global.tm("levels") as string[];
 
   return {
     hasData: true,
     displayName: localizedCountryName,
     flag: getFlagEmoji(paddedId),
-    level: realRecord.level,
-    levelLabel: levels[realRecord.level] ?? "",
-    headlineMetric: localized.headlineMetric,
-    trend: realRecord.trend,
-    trendLabel: t(`trends.${realRecord.trend}`),
-    isTrending: Boolean(realRecord.isTrending),
-    detailContent: localized,
+    level: dynamicRecord.level,
+    levelLabel: levels[dynamicRecord.level] ?? "",
+    headlineMetric: dynamicRecord.headlineMetric,
+    trend: dynamicRecord.trend,
+    trendLabel: t(`trends.${dynamicRecord.trend}`),
+    isTrending: Boolean(dynamicRecord.isTrending),
   };
 }

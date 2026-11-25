@@ -3,7 +3,7 @@ import { easeCubicInOut } from "d3-ease";
 import { select } from "d3-selection";
 import "d3-transition";
 import { type D3ZoomEvent, zoom, zoomIdentity } from "d3-zoom";
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onMounted, onUnmounted, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
@@ -25,6 +25,11 @@ import {
 import CausesMenu from "./CausesMenu.vue";
 import MapDiscoveryTools from "./MapDiscoveryTools.vue";
 import { getShortLocalizedLabel } from "../utils/countryNames";
+import {
+  type CauseSummaryPayload,
+  fetchCauseSummary,
+} from "../services/causesDataService";
+
 
 const { t, locale } = useI18n();
 const scene = computed(() => buildMapScene());
@@ -46,13 +51,17 @@ const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
+  
+
 let rafId = 0;
 
-// Reage tanto à mudança da causa quanto à troca de idioma (PT / EN)
 const countryInsightsMap = computed(() => {
   const currentLocale = locale.value as SupportedLocale;
+  const countriesRecord = activeCausePayload.value?.countries ?? {};
   const map = new Map<string, CountryQuickInsight>();
+
   for (const country of scene.value.countries) {
+    const paddedId = country.id.padStart(3, "0");
     map.set(
       country.id,
       getCountryCauseInsight(
@@ -60,6 +69,7 @@ const countryInsightsMap = computed(() => {
         country.name,
         activeCause.value,
         currentLocale,
+        countriesRecord[paddedId] ?? null,
       ),
     );
   }
@@ -74,6 +84,7 @@ function getInsight(country: CountryFeature): CountryQuickInsight {
       country.name,
       activeCause.value,
       locale.value as SupportedLocale,
+      null,
     )
   );
 }
@@ -111,6 +122,27 @@ const shellStyles = computed(() => ({
   "--country-hover-stroke": MAP_SURFACE_PALETTE.countryHoverStroke,
   "--country-selected-stroke": MAP_SURFACE_PALETTE.countrySelectedStroke,
 }));
+
+const activeCausePayload = ref<CauseSummaryPayload | null>(null);
+const isLoadingCauseData = ref(false);
+
+watchEffect((onCleanup) => {
+  let isCancelled = false;
+  const causeId = activeCause.value.id;
+  const currentLocale = locale.value as SupportedLocale;
+
+  isLoadingCauseData.value = true;
+
+  fetchCauseSummary(causeId, currentLocale).then((payload) => {
+    if (isCancelled) return;
+    activeCausePayload.value = payload;
+    isLoadingCauseData.value = false;
+  });
+
+  onCleanup(() => {
+    isCancelled = true;
+  });
+});
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
