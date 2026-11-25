@@ -6,42 +6,48 @@ export interface ColorTheme {
 }
 
 export const MAP_SURFACE_PALETTE = {
-  viewportBg: "radial-gradient(circle at 50% 45%, #0f294a 0%, #061326 100%)",
-  oceanStart: "#0284c7",
-  oceanMid: "#0369a1",
-  oceanEnd: "#1e3a8a",
+  // Fundo externo escuro-azulado profundo para fazer as cores neon saltarem
+  viewportBg: "radial-gradient(circle at 50% 45%, #0c2442 0%, #040d1a 100%)",
+  // Oceano azul cobalto/elétrico bem saturado
+  oceanStart: "#0084ff",
+  oceanMid: "#0062cc",
+  oceanEnd: "#172554",
   oceanStroke: "#38bdf8",
+  // Grade geográfica sutil para não competir com os países vibrantes
   graticuleStroke: "#7dd3fc",
-  // Fronteira escura nítida que destaca países claros sem sumir nos escuros
-  countryStroke: "#334155",
-  countryHoverStroke: "#facc15",
+  // Fronteira escura nítida para separar países vizinhos saturados
+  countryStroke: "#0f172a",
+  countryHoverStroke: "#ffffff",
   countrySelectedStroke: "#ffffff",
-  defaultLand: "#f1f5f9",
+  defaultLand: "#f8fafc",
 } as const;
 
 export const COLOR_THEMES: ColorTheme[] = [
   {
     id: "neutral",
     label: "Base Clean",
-    accent: "#0ea5e9",
-    scale: ["#f8fafc", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8"],
+    accent: "#0084ff",
+    scale: ["#ffffff", "#f1f5f9", "#e2e8f0", "#cbd5e1", "#94a3b8"],
   },
   {
     id: "solar",
     label: "Calor & Crise",
-    accent: "#f43f5e",
-    scale: ["#fef08a", "#facc15", "#fb923c", "#f43f5e", "#be123c"],
+    accent: "#ff1e56",
+    // Amarelo vivo -> Dourado -> Laranja elétrico -> Vermelho coral -> Magenta neon
+    scale: ["#fef08a", "#fde047", "#ff9f1c", "#ff3b30", "#e11d48"],
   },
   {
     id: "emerald",
     label: "Florestas & Vida",
-    accent: "#10b981",
-    scale: ["#d9f99d", "#4ade80", "#10b981", "#059669", "#047857"],
+    accent: "#00c853",
+    // Lima vibrante -> Verde menta vivo -> Verde esmeralda -> Verde bandeira -> Turquesa profundo
+    scale: ["#d9f99d", "#86efac", "#22c55e", "#00b86b", "#0d9488"],
   },
   {
     id: "electric",
     label: "Energia & Clima",
-    accent: "#a855f7",
-    scale: ["#fde047", "#f472b6", "#c084fc", "#9333ea", "#6b21a8"],
+    accent: "#9333ea",
+    // Amarelo solar -> Rosa choque -> Magenta -> Roxo elétrico -> Índigo vibrante
+    scale: ["#fde047", "#ff6bcb", "#e879f9", "#a855f7", "#6d28d9"],
   },
 ];

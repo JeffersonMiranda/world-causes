@@ -653,8 +653,8 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .country-path {
   stroke: var(--country-stroke);
-  stroke-width: 0.9px;
-  stroke-opacity: 0.65;
+  stroke-width: 1px;
+  stroke-opacity: 0.78;
   stroke-linejoin: round;
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
@@ -685,7 +685,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .country-path.hovered {
   stroke: var(--country-hover-stroke);
-  stroke-width: 1.8px;
+  stroke-width: 2.2px;
   stroke-opacity: 1;
 }
 
