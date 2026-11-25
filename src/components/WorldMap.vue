@@ -59,7 +59,11 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
       mapGroupRef.value.setAttribute("transform", event.transform.toString());
     }
 
-    // Semantic zoom: alterna boolean apenas quando cruza o limiar 2.1x
+    if (svgRef.value) {
+      const labelScale = (1 / Math.pow(event.transform.k, 0.55)).toFixed(3);
+      svgRef.value.style.setProperty("--label-scale", labelScale);
+    }
+
     const shouldShowLabels = event.transform.k >= 2.1;
     if (showSemanticLabels.value !== shouldShowLabels) {
       showSemanticLabels.value = shouldShowLabels;
@@ -70,8 +74,7 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
       hoveredCountry.value = null;
       activeRegionId.value = "";
     }
-  })
-  .on("end", () => {
+  }).on("end", () => {
     isPanning.value = false;
   });
 
@@ -562,12 +565,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 .country-label {
-  font-size: 4.5px;
+  font-size: calc(6.5px * var(--label-scale, 1));
   font-weight: 700;
   fill: #0f172a;
   paint-order: stroke;
   stroke: rgba(255, 255, 255, 0.92);
-  stroke-width: 1.4px;
+  stroke-width: calc(1.8px * var(--label-scale, 1));
   stroke-linejoin: round;
   text-anchor: middle;
   dominant-baseline: central;

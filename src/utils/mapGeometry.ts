@@ -22,6 +22,13 @@ export interface RegionPreset {
   mobileScale: number;
 }
 
+interface LabelBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
 export const MAP_WIDTH = 960;
 export const MAP_HEIGHT = 500;
 
@@ -74,6 +81,11 @@ const mapProjection = geoNaturalEarth1()
   .scale(175)
   .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 15]);
 
+
+  function boxesOverlap(a: LabelBox, b: LabelBox): boolean {
+    return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+  }
+
 export function projectGeoPoint(coords: [number, number]): [number, number] {
   return mapProjection(coords) ?? [MAP_WIDTH / 2, MAP_HEIGHT / 2];
 }
@@ -96,6 +108,47 @@ export function detectUserRegion(): RegionPreset {
   return REGION_PRESETS[1] as RegionPreset;
 }
 
+function filterNonOverlappingLabels(
+  countries: CountryFeature[],
+): CountryFeature[] {
+  // Prioriza países maiores para manter seus nomes visíveis
+  const candidates = countries
+    .filter(
+      (c) =>
+        c.area > 165 &&
+        c.shortLabel.length <= 13 &&
+        c.centroid[0] > 0 &&
+        c.centroid[1] > 0,
+    )
+    .sort((a, b) => b.area - a.area);
+
+  const placedBoxes: LabelBox[] = [];
+  const accepted: CountryFeature[] = [];
+
+  for (const country of candidates) {
+    const [cx, cy] = country.centroid;
+    const halfW = (country.shortLabel.length * 2.05) / 2 + 1.5;
+    const halfH = 2.4;
+
+    const box: LabelBox = {
+      x0: cx - halfW,
+      y0: cy - halfH,
+      x1: cx + halfW,
+      y1: cy + halfH,
+    };
+
+    const hasCollision = placedBoxes.some((existing) =>
+      boxesOverlap(box, existing),
+    );
+    if (!hasCollision) {
+      placedBoxes.push(box);
+      accepted.push(country);
+    }
+  }
+
+  return accepted;
+}
+
 interface CountryProperties {
   name?: string;
 }
@@ -109,12 +162,21 @@ function hashCountryLevel(id: string): number {
 }
 
 function formatShortLabel(name: string): string {
-  if (name === "United States of America") return "USA";
-  if (name === "Democratic Republic of the Congo") return "DR Congo";
-  if (name === "Central African Republic") return "CAR";
-  if (name === "United Kingdom") return "UK";
-  if (name === "Russian Federation") return "Russia";
-  return name.length > 14 ? `${name.slice(0, 12)}…` : name;
+  const aliases: Record<string, string> = {
+    "United States of America": "USA",
+    "Democratic Republic of the Congo": "DRC",
+    "Central African Republic": "CAR",
+    "Republic of the Congo": "Congo",
+    "United Kingdom": "UK",
+    "Russian Federation": "Russia",
+    "South Sudan": "S. Sudan",
+    "Côte d'Ivoire": "Ivory Coast",
+    "Bosnia and Herz.": "Bosnia",
+    "Dominican Rep.": "Dom. Rep.",
+    "Solomon Is.": "Solomon Is.",
+    "Eq. Guinea": "Eq. Guinea",
+  };
+  return aliases[name] ?? name;
 }
 
 export function buildMapScene() {
@@ -143,18 +205,12 @@ export function buildMapScene() {
     })
     .filter((country) => country.pathData.length > 0);
 
-  // Filtra apenas países com área visual suficiente para exibir rótulos no zoom
-  const labelableCountries = countries.filter(
-    (country) =>
-      country.area > 110 &&
-      country.centroid[0] > 0 &&
-      country.centroid[1] > 0,
-  );
+
 
   return {
     spherePath,
     graticulePath,
     countries,
-    labelableCountries,
+    labelableCountries: filterNonOverlappingLabels(countries),
   };
 }
