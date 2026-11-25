@@ -21,10 +21,12 @@ const hoveredCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
 const activeRegionId = ref<string>("world");
 const activeTheme = ref<ColorTheme>(COLOR_THEMES[1]);
-const cursorPos = ref({ x: 0, y: 0 });
 
 const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
+const tooltipRef = ref<HTMLDivElement | null>(null);
+
+let rafId = 0;
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
@@ -56,6 +58,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener("keydown", handleKeyDown);
+  if (rafId) cancelAnimationFrame(rafId);
 });
 
 function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
@@ -63,7 +66,7 @@ function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
   select(svgRef.value)
     .interrupt()
     .transition()
-    .duration(750)
+    .duration(650)
     .ease(easeCubicInOut)
     .call(zoomBehavior.transform, transform);
 }
@@ -81,8 +84,10 @@ function focusCountry(country: CountryFeature) {
   const cx = (x0 + x1) / 2;
   const cy = (y0 + y1) / 2;
 
-  const scale = Math.min(4.2, Math.max(1.6, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)));
-  // Desloca levemente para a esquerda para não ficar atrás do drawer direito
+  const scale = Math.min(
+    4.2,
+    Math.max(1.6, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
+  );
   const tx = MAP_WIDTH * 0.42 - scale * cx;
   const ty = MAP_HEIGHT * 0.5 - scale * cy;
 
@@ -109,17 +114,21 @@ function closeDrawer() {
 }
 
 function handleMouseMove(event: MouseEvent) {
-  const padding = 180;
-  const x =
-    event.clientX + padding > window.innerWidth
-      ? event.clientX - 165
-      : event.clientX + 16;
-  const y =
-    event.clientY + 70 > window.innerHeight
-      ? event.clientY - 56
-      : event.clientY + 16;
+  if (!hoveredCountry.value) return;
 
-  cursorPos.value = { x, y };
+  const { clientX, clientY } = event;
+  if (rafId) cancelAnimationFrame(rafId);
+
+  rafId = requestAnimationFrame(() => {
+    if (!tooltipRef.value) return;
+    const padding = 180;
+    const x =
+      clientX + padding > window.innerWidth ? clientX - 165 : clientX + 16;
+    const y =
+      clientY + 70 > window.innerHeight ? clientY - 56 : clientY + 16;
+
+    tooltipRef.value.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+  });
 }
 
 function getCountryFill(country: CountryFeature): string {
@@ -128,137 +137,73 @@ function getCountryFill(country: CountryFeature): string {
 </script>
 
 <template>
-  <div
-    class="map-shell"
-    :style="{ '--accent': activeTheme.accent }"
-    @mousemove="handleMouseMove"
-  >
-    <!-- Seletor superior de paletas visuais (PoC de cores) -->
+  <div class="map-shell" :style="{ '--accent': activeTheme.accent }" @mousemove="handleMouseMove">
     <header class="top-bar">
       <div class="theme-pills" role="group" aria-label="Paletas de teste">
-        <button
-          v-for="theme in COLOR_THEMES"
-          :key="theme.id"
-          type="button"
-          class="pill-btn"
-          :class="{ active: activeTheme.id === theme.id }"
-          @click="activeTheme = theme"
-        >
-          <span
-            class="theme-dot"
-            :style="{ backgroundColor: theme.scale[2] }"
-          />
+        <button v-for="theme in COLOR_THEMES" :key="theme.id" type="button" class="pill-btn"
+          :class="{ active: activeTheme.id === theme.id }" @click="activeTheme = theme">
+          <span class="theme-dot" :style="{ backgroundColor: theme.scale[2] }" />
           {{ theme.label }}
         </button>
       </div>
     </header>
 
-    <!-- Controles rápidos de região -->
     <nav class="region-bar" aria-label="Zoom por região">
-      <button
-        v-for="region in REGION_PRESETS"
-        :key="region.id"
-        type="button"
-        class="pill-btn"
-        :class="{ active: activeRegionId === region.id }"
-        @click="focusRegion(region)"
-      >
+      <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
+        :class="{ active: activeRegionId === region.id }" @click="focusRegion(region)">
         {{ region.label }}
       </button>
     </nav>
 
-    <!-- Mapa Vetorial 2D Editorial -->
-    <svg
-      ref="svgRef"
-      :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-      class="world-svg"
-      role="img"
-      aria-label="Mapa-múndi interativo"
-    >
+    <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`" class="world-svg" role="img"
+      aria-label="Mapa-múndi interativo">
       <defs>
         <radialGradient id="ocean-gradient" cx="50%" cy="45%" r="60%">
           <stop offset="0%" stop-color="#ffffff" />
-          <stop offset="100%" stop-color="#dbeafe" />
+          <stop offset="100%" stop-color="#e0f2fe" />
         </radialGradient>
-
-        <filter id="land-shadow" x="-5%" y="-5%" width="110%" height="110%">
-          <feDropShadow
-            dx="0"
-            dy="3"
-            stdDeviation="3"
-            flood-color="#0f172a"
-            flood-opacity="0.12"
-          />
-        </filter>
       </defs>
 
       <g ref="mapGroupRef">
-        <!-- Esfera do Oceano -->
         <path :d="scene.spherePath" class="ocean-sphere" />
-
-        <!-- Grade de Latitude / Longitude -->
         <path :d="scene.graticulePath" class="graticule-lines" />
 
-        <!-- Continentes e Países -->
-        <g
-          class="countries-layer"
-          :class="{ 'has-focus': Boolean(hoveredCountry || selectedCountry) }"
-          filter="url(#land-shadow)"
-        >
-          <path
-            v-for="country in scene.countries"
-            :key="country.id"
-            v-memo="[
-              getCountryFill(country),
-              selectedCountry?.id === country.id,
-              hoveredCountry?.id === country.id,
-            ]"
-            :d="country.pathData"
-            :style="{ fill: getCountryFill(country) }"
-            class="country-path"
-            :class="{
+        <g class="countries-layer" :class="{ 'has-focus': Boolean(hoveredCountry || selectedCountry) }">
+          <path v-for="country in scene.countries" :key="country.id" v-memo="[
+            getCountryFill(country),
+            selectedCountry?.id === country.id,
+            hoveredCountry?.id === country.id,
+            activeTheme.id,
+          ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
               selected: selectedCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
-            }"
-            @mouseenter="hoveredCountry = country"
-            @mouseleave="hoveredCountry = null"
-            @click="toggleSelectCountry(country)"
-          />
+              critical:
+                activeTheme.id !== 'neutral' && country.mockLevel === 4,
+            }" @mouseenter="hoveredCountry = country" @mouseleave="hoveredCountry = null"
+            @click="toggleSelectCountry(country)" />
+        </g>
+
+        <g v-if="selectedCountry"
+          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`" class="radar-marker">
+          <circle r="4" class="radar-ring" />
+          <circle r="2.2" class="radar-core" />
         </g>
       </g>
     </svg>
 
-    <!-- Tooltip flutuante -->
-    <Transition name="fade">
-      <div
-        v-if="hoveredCountry"
-        class="tooltip"
-        :style="{
-          transform: `translate(${cursorPos.x}px, ${cursorPos.y}px)`,
-        }"
-      >
-        <div class="tooltip-title">
-          <span
-            class="tooltip-swatch"
-            :style="{ backgroundColor: getCountryFill(hoveredCountry) }"
-          />
-          <strong>{{ hoveredCountry.name }}</strong>
-        </div>
-        <span class="tooltip-hint">Clique para aproximar</span>
+    <div v-show="hoveredCountry" ref="tooltipRef" class="tooltip">
+      <div v-if="hoveredCountry" class="tooltip-title">
+        <span class="tooltip-swatch" :style="{ backgroundColor: getCountryFill(hoveredCountry) }" />
+        <strong>{{ hoveredCountry.name }}</strong>
       </div>
-    </Transition>
+      <span class="tooltip-hint">Clique para aproximar</span>
+    </div>
 
-    <!-- Drawer lateral -->
     <Transition name="drawer">
       <aside v-if="selectedCountry" class="country-drawer">
         <div class="drawer-header">
           <h2>{{ selectedCountry.name }}</h2>
-          <button
-            type="button"
-            class="close-btn"
-            aria-label="Fechar painel"
-            @click="closeDrawer"
-          >
+          <button type="button" class="close-btn" aria-label="Fechar painel" @click="closeDrawer">
             ✕
           </button>
         </div>
@@ -279,19 +224,16 @@ function getCountryFill(country: CountryFeature): string {
   position: relative;
   width: 100vw;
   height: 100vh;
-  background: radial-gradient(circle at 50% 40%, #f8fafc 0%, #e2e8f0 100%);
+  background: #eef4fa;
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
+  cursor: default;
 }
 
 .world-svg {
   width: 100%;
   height: 100%;
-  cursor: grab;
-}
-
-.world-svg:active {
-  cursor: grabbing;
+  cursor: default;
 }
 
 .ocean-sphere {
@@ -302,9 +244,9 @@ function getCountryFill(country: CountryFeature): string {
 
 .graticule-lines {
   fill: none;
-  stroke: #94a3b8;
+  stroke: #0284c7;
   stroke-width: 0.35px;
-  stroke-opacity: 0.35;
+  stroke-opacity: 0.25;
   pointer-events: none;
 }
 
@@ -314,13 +256,27 @@ function getCountryFill(country: CountryFeature): string {
 
 .country-path {
   stroke: #ffffff;
-  stroke-width: 0.5px;
+  stroke-width: 0.55px;
   stroke-linejoin: round;
   transition:
-    fill 380ms ease,
-    opacity 200ms ease,
-    stroke-width 150ms ease;
+    fill 300ms ease,
+    opacity 160ms ease;
   cursor: pointer;
+}
+
+.country-path.critical {
+  animation: critical-pulse 3s ease-in-out infinite;
+}
+
+@keyframes critical-pulse {
+  0%,
+  100% {
+    fill-opacity: 1;
+  }
+
+  50% {
+    fill-opacity: 0.72;
+  }
 }
 
 .countries-layer.has-focus .country-path.hovered,
@@ -338,6 +294,36 @@ function getCountryFill(country: CountryFeature): string {
   stroke-width: 1.3px;
 }
 
+.radar-marker {
+  pointer-events: none;
+}
+
+.radar-core {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 1px;
+}
+
+.radar-ring {
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 1.4px;
+  transform-origin: center;
+  animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+@keyframes radar-ping {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.95;
+  }
+
+  100% {
+    transform: scale(3.4);
+    opacity: 0;
+  }
+}
+
 .top-bar {
   position: absolute;
   top: 20px;
@@ -350,12 +336,11 @@ function getCountryFill(country: CountryFeature): string {
 .region-bar {
   display: flex;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
+  background: rgba(255, 255, 255, 0.94);
   padding: 6px;
   border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
 }
 
 .region-bar {
@@ -377,7 +362,9 @@ function getCountryFill(country: CountryFeature): string {
   font-weight: 600;
   color: #334155;
   cursor: pointer;
-  transition: all 180ms ease;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
   white-space: nowrap;
 }
 
@@ -388,7 +375,6 @@ function getCountryFill(country: CountryFeature): string {
 .pill-btn.active {
   background: var(--accent);
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.15);
 }
 
 .theme-dot {
@@ -404,8 +390,7 @@ function getCountryFill(country: CountryFeature): string {
   left: 0;
   pointer-events: none;
   z-index: 20;
-  background: rgba(15, 23, 42, 0.94);
-  backdrop-filter: blur(6px);
+  background: #0f172a;
   color: #f8fafc;
   padding: 9px 13px;
   border-radius: 10px;
@@ -413,7 +398,8 @@ function getCountryFill(country: CountryFeature): string {
   display: flex;
   flex-direction: column;
   gap: 3px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  will-change: transform;
 }
 
 .tooltip-title {
@@ -440,11 +426,11 @@ function getCountryFill(country: CountryFeature): string {
   right: 24px;
   bottom: 24px;
   width: 340px;
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(12px);
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 20px;
   padding: 24px;
-  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.12);
   z-index: 15;
   display: flex;
   flex-direction: column;
@@ -472,7 +458,7 @@ function getCountryFill(country: CountryFeature): string {
   cursor: pointer;
   font-weight: bold;
   color: #475569;
-  transition: background 150ms ease;
+  transition: background-color 150ms ease;
 }
 
 .close-btn:hover {
@@ -499,23 +485,13 @@ function getCountryFill(country: CountryFeature): string {
 .drawer-enter-active,
 .drawer-leave-active {
   transition:
-    transform 300ms cubic-bezier(0.16, 1, 0.3, 1),
-    opacity 220ms ease;
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 200ms ease;
 }
 
 .drawer-enter-from,
 .drawer-leave-to {
-  transform: translateX(28px);
-  opacity: 0;
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 120ms ease;
-}
-
-.fade-enter-from,
-.fade-leave-to {
+  transform: translateX(24px);
   opacity: 0;
 }
 </style>
