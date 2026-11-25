@@ -27,7 +27,9 @@ import MapDiscoveryTools from "./MapDiscoveryTools.vue";
 import { getShortLocalizedLabel } from "../utils/countryNames";
 import {
   type CauseSummaryPayload,
+  type CountryBasicProfile,
   fetchCauseSummary,
+  fetchCountriesProfiles,
 } from "../services/causesDataService";
 
 
@@ -51,7 +53,8 @@ const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
-  
+
+const countryProfiles = ref<Record<string, CountryBasicProfile>>({});
 
 let rafId = 0;
 
@@ -219,7 +222,7 @@ function getDefaultRegion(): RegionPreset {
     : (REGION_PRESETS[0] as RegionPreset);
 }
 
-onMounted(() => {
+onMounted(async () => {
   isMobile.value = window.innerWidth < 768;
   window.addEventListener("resize", updateViewportFlag);
   window.addEventListener("keydown", handleKeyDown);
@@ -235,6 +238,8 @@ onMounted(() => {
       computeRegionTransform(initialRegion),
     );
   }
+
+  countryProfiles.value = await fetchCountriesProfiles();
 });
 
 onUnmounted(() => {
@@ -242,6 +247,37 @@ onUnmounted(() => {
   window.removeEventListener("keydown", handleKeyDown);
   if (rafId) cancelAnimationFrame(rafId);
 });
+
+const selectedCountryProfile = computed<CountryBasicProfile | null>(() => {
+  if (!selectedCountry.value) return null;
+  const padded = selectedCountry.value.id.padStart(3, "0");
+  return countryProfiles.value[padded] ?? null;
+});
+
+function formatPopulation(pop: number | null | undefined): string {
+  if (!pop) return "—";
+  const isPt = locale.value === "pt";
+  if (pop >= 1_000_000_000) {
+    const val = (pop / 1_000_000_000).toFixed(2);
+    return isPt ? `${val.replace(".", ",")} bi` : `${val}B`;
+  }
+  if (pop >= 1_000_000) {
+    const val = (pop / 1_000_000).toFixed(1);
+    return isPt ? `${val.replace(".", ",")} mi` : `${val}M`;
+  }
+  const val = Math.round(pop / 1_000);
+  return isPt ? `${val} mil` : `${val}K`;
+}
+
+function formatGdp(gdp: number | null | undefined): string {
+  if (!gdp) return "—";
+  const isPt = locale.value === "pt";
+  if (gdp >= 1_000) {
+    const val = (gdp / 1_000).toFixed(1);
+    return isPt ? `US$ ${val.replace(".", ",")} mil` : `$${val}k`;
+  }
+  return isPt ? `US$ ${gdp}` : `$${gdp}`;
+}
 
 function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
   if (!svgRef.value) return;
@@ -386,32 +422,22 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
     <!-- Menu Superior de Causas + Seletor de Idioma -->
-    <CausesMenu
-      v-show="!isSearchModalOpen"
-      :active-cause="activeCause"
-      @select="activeCause = $event"
-    />
+    <CausesMenu v-show="!isSearchModalOpen" :active-cause="activeCause" @select="activeCause = $event" />
 
     <!-- Micro-card de Leitura Rápida no Mobile (1º toque) -->
     <Transition name="peek">
-      <div
-        v-if="isMobile && mobilePeekCountry && activeQuickInsight"
-        class="mobile-peek-card"
-      >
+      <div v-if="isMobile && mobilePeekCountry && activeQuickInsight" class="mobile-peek-card">
         <div class="quick-header">
           <span class="quick-country">
             <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
             <strong>{{ activeQuickInsight.displayName }}</strong>
           </span>
-          <span
-            class="quick-level-badge"
-            :style="{
-              backgroundColor: activeQuickInsight.hasData
-                ? getCountryFill(mobilePeekCountry)
-                : '#475569',
-              color: activeQuickInsight.hasData ? '#0f172a' : '#f8fafc',
-            }"
-          >
+          <span class="quick-level-badge" :style="{
+            backgroundColor: activeQuickInsight.hasData
+              ? getCountryFill(mobilePeekCountry)
+              : '#475569',
+            color: activeQuickInsight.hasData ? '#0f172a' : '#f8fafc',
+          }">
             {{ activeQuickInsight.levelLabel }}
           </span>
         </div>
@@ -422,27 +448,14 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           <span class="quick-trend" :class="activeQuickInsight.trend">
             {{ activeQuickInsight.trendLabel }}
           </span>
-          <div
-            v-if="activeQuickInsight.hasData"
-            class="mini-meter"
-            aria-hidden="true"
-          >
-            <span
-              v-for="(color, idx) in activeCause.scale"
-              :key="idx"
-              class="meter-seg"
-              :class="{ filled: idx <= activeQuickInsight.level }"
-              :style="{
+          <div v-if="activeQuickInsight.hasData" class="mini-meter" aria-hidden="true">
+            <span v-for="(color, idx) in activeCause.scale" :key="idx" class="meter-seg"
+              :class="{ filled: idx <= activeQuickInsight.level }" :style="{
                 backgroundColor:
                   idx <= activeQuickInsight.level ? color : undefined,
-              }"
-            />
+              }" />
           </div>
-          <button
-            type="button"
-            class="peek-detail-btn"
-            @click="openDrawerFromMobilePeek"
-          >
+          <button type="button" class="peek-detail-btn" @click="openDrawerFromMobilePeek">
             {{ t("ui.detailsBtn") }}
           </button>
         </div>
@@ -450,44 +463,24 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     </Transition>
 
     <!-- Barra Inferior: Regiões + Legenda + Busca & Panorama -->
-    <div
-      class="bottom-controls"
-      :class="{ 'drawer-open': Boolean(selectedCountry) }"
-    >
+    <div class="bottom-controls" :class="{ 'drawer-open': Boolean(selectedCountry) }">
       <nav class="region-bar" aria-label="Zoom by region">
-        <button
-          v-for="region in REGION_PRESETS"
-          :key="region.id"
-          type="button"
-          class="pill-btn"
-          :class="{ active: activeRegionId === region.id }"
-          @click="focusRegion(region)"
-        >
+        <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
+          :class="{ active: activeRegionId === region.id }" @click="focusRegion(region)">
           {{ t(`regions.${region.id}`) }}
         </button>
       </nav>
 
       <div class="legend-bar" role="group">
         <span class="legend-label">{{ t("ui.better") }}</span>
-        <button
-          v-for="(color, levelIndex) in activeCause.scale"
-          :key="levelIndex"
-          type="button"
-          class="legend-swatch"
-          :class="{ active: hoveredLevel === levelIndex }"
-          :style="{ backgroundColor: color }"
-          :aria-label="
-            t('ui.levelCount', {
-              level: levelIndex + 1,
-              count: levelCounts[levelIndex],
-            })
-          "
-          @mouseenter="hoveredLevel = levelIndex"
-          @mouseleave="hoveredLevel = null"
-          @click="
-            hoveredLevel = hoveredLevel === levelIndex ? null : levelIndex
-          "
-        />
+        <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button" class="legend-swatch"
+          :class="{ active: hoveredLevel === levelIndex }" :style="{ backgroundColor: color }" :aria-label="t('ui.levelCount', {
+            level: levelIndex + 1,
+            count: levelCounts[levelIndex],
+          })
+            " @mouseenter="hoveredLevel = levelIndex" @mouseleave="hoveredLevel = null" @click="
+              hoveredLevel = hoveredLevel === levelIndex ? null : levelIndex
+              " />
         <span class="legend-label">{{ t("ui.critical") }}</span>
         <span v-if="hoveredLevel !== null" class="legend-count">
           {{
@@ -499,129 +492,78 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         </span>
       </div>
 
-      <MapDiscoveryTools
-        :countries="scene.countries"
-        :insights-map="countryInsightsMap"
-        :active-cause="activeCause"
-        @search-state-change="isSearchModalOpen = $event"
-        @overlay-state-change="
+      <MapDiscoveryTools :countries="scene.countries" :insights-map="countryInsightsMap" :active-cause="activeCause"
+        @search-state-change="isSearchModalOpen = $event" @overlay-state-change="
           (open) => {
             isOverlayBlockingMap = open;
             if (open) hoveredCountry = null;
           }
-        "
-        @select-country="
+        " @select-country="
           (country) => {
             mobilePeekCountry = null;
             selectedCountry = country;
             focusCountry(country);
           }
-        "
-      />
+        " />
     </div>
 
     <!-- Controles Manuais de Zoom -->
-    <div
-      class="zoom-controls"
-      :class="{ 'drawer-open': Boolean(selectedCountry) }"
-      role="group"
-    >
-      <button
-        type="button"
-        class="zoom-btn"
-        :aria-label="t('ui.zoomIn')"
-        @click="zoomByFactor(1.45)"
-      >
+    <div class="zoom-controls" :class="{ 'drawer-open': Boolean(selectedCountry) }" role="group">
+      <button type="button" class="zoom-btn" :aria-label="t('ui.zoomIn')" @click="zoomByFactor(1.45)">
         +
       </button>
-      <button
-        type="button"
-        class="zoom-btn"
-        :aria-label="t('ui.zoomOut')"
-        @click="zoomByFactor(0.68)"
-      >
+      <button type="button" class="zoom-btn" :aria-label="t('ui.zoomOut')" @click="zoomByFactor(0.68)">
         −
       </button>
-      <button
-        type="button"
-        class="zoom-btn reset-btn"
-        :aria-label="t('ui.resetView')"
-        :title="t('ui.resetView')"
-        @click="resetView"
-      >
+      <button type="button" class="zoom-btn reset-btn" :aria-label="t('ui.resetView')" :title="t('ui.resetView')"
+        @click="resetView">
         ⟲
       </button>
     </div>
 
     <!-- Mapa Vetorial 2D Contínuo -->
-    <svg
-      ref="svgRef"
-      :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'"
-      class="world-svg"
-      :class="{ 'is-panning': isPanning }"
-      role="img"
-    >
+    <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
+      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'" class="world-svg"
+      :class="{ 'is-panning': isPanning }" role="img">
       <g ref="mapGroupRef">
         <path :d="scene.graticulePath" class="graticule-lines" />
 
-        <g
-          class="countries-layer"
-          :class="{
-            'blocked-by-overlay': isOverlayBlockingMap,
-            'has-focus':
-              !isPanning &&
-              !isOverlayBlockingMap &&
-              Boolean(
-                hoveredCountry ||
-                  mobilePeekCountry ||
-                  selectedCountry ||
-                  hoveredLevel !== null,
-              ),
-            'level-filter': hoveredLevel !== null,
-          }"
-        >
-          <path
-            v-for="country in scene.countries"
-            :key="country.id"
-            v-memo="[
-              getCountryFill(country),
-              selectedCountry?.id === country.id,
+        <g class="countries-layer" :class="{
+          'blocked-by-overlay': isOverlayBlockingMap,
+          'has-focus':
+            !isPanning &&
+            !isOverlayBlockingMap &&
+            Boolean(
+              hoveredCountry ||
+              mobilePeekCountry ||
+              selectedCountry ||
+              hoveredLevel !== null,
+            ),
+          'level-filter': hoveredLevel !== null,
+        }">
+          <path v-for="country in scene.countries" :key="country.id" v-memo="[
+            getCountryFill(country),
+            selectedCountry?.id === country.id,
+            mobilePeekCountry?.id === country.id,
+            hoveredCountry?.id === country.id,
+            hoveredLevel,
+            activeCause.id,
+            locale,
+          ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
+            'no-data': !getInsight(country).hasData,
+            selected:
+              selectedCountry?.id === country.id ||
               mobilePeekCountry?.id === country.id,
-              hoveredCountry?.id === country.id,
-              hoveredLevel,
-              activeCause.id,
-              locale,
-            ]"
-            :d="country.pathData"
-            :style="{ fill: getCountryFill(country) }"
-            class="country-path"
-            :class="{
-              'no-data': !getInsight(country).hasData,
-              selected:
-                selectedCountry?.id === country.id ||
-                mobilePeekCountry?.id === country.id,
-              hovered: hoveredCountry?.id === country.id,
-              highlighted: isCountryHighlighted(country),
-              critical: getInsight(country).level === 4,
-            }"
-            @mouseenter="hoveredCountry = country"
-            @mouseleave="hoveredCountry = null"
-            @click="handleCountryClick(country)"
-          />
+            hovered: hoveredCountry?.id === country.id,
+            highlighted: isCountryHighlighted(country),
+            critical: getInsight(country).level === 4,
+          }" @mouseenter="hoveredCountry = country" @mouseleave="hoveredCountry = null"
+            @click="handleCountryClick(country)" />
         </g>
 
-        <g
-          class="labels-layer"
-          :class="{ visible: showSemanticLabels && !isPanning }"
-        >
-          <text
-            v-for="country in scene.labelableCountries"
-            :key="`label-${country.id}`"
-            :x="country.centroid[0]"
-            :y="country.centroid[1]"
-            class="country-label"
-          >
+        <g class="labels-layer" :class="{ visible: showSemanticLabels && !isPanning }">
+          <text v-for="country in scene.labelableCountries" :key="`label-${country.id}`" :x="country.centroid[0]"
+            :y="country.centroid[1]" class="country-label">
             {{
               getShortLocalizedLabel(
                 country.id,
@@ -632,11 +574,9 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           </text>
         </g>
 
-        <g
-          v-if="selectedCountry || mobilePeekCountry"
+        <g v-if="selectedCountry || mobilePeekCountry"
           :transform="`translate(${(selectedCountry ?? mobilePeekCountry)!.centroid[0]}, ${(selectedCountry ?? mobilePeekCountry)!.centroid[1]})`"
-          class="radar-marker"
-        >
+          class="radar-marker">
           <circle r="4" class="radar-ring" />
           <circle r="2.2" class="radar-core" />
         </g>
@@ -644,17 +584,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     </svg>
 
     <!-- Tooltip de Leitura Rápida (Desktop) -->
-    <div
-      v-show="
-        hoveredCountry &&
-        activeQuickInsight &&
-        !isPanning &&
-        !isMobile &&
-        !isOverlayBlockingMap
-      "
-      ref="tooltipRef"
-      class="tooltip"
-    >
+    <div v-show="hoveredCountry &&
+      activeQuickInsight &&
+      !isPanning &&
+      !isMobile &&
+      !isOverlayBlockingMap
+      " ref="tooltipRef" class="tooltip">
       <template v-if="hoveredCountry && activeQuickInsight">
         <div class="quick-header">
           <span class="quick-country">
@@ -672,21 +607,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           <span class="quick-trend" :class="activeQuickInsight.trend">
             {{ activeQuickInsight.trendLabel }}
           </span>
-          <div
-            v-if="activeQuickInsight.hasData"
-            class="mini-meter"
-            aria-hidden="true"
-          >
-            <span
-              v-for="(color, idx) in activeCause.scale"
-              :key="idx"
-              class="meter-seg"
-              :class="{ filled: idx <= activeQuickInsight.level }"
-              :style="{
+          <div v-if="activeQuickInsight.hasData" class="mini-meter" aria-hidden="true">
+            <span v-for="(color, idx) in activeCause.scale" :key="idx" class="meter-seg"
+              :class="{ filled: idx <= activeQuickInsight.level }" :style="{
                 backgroundColor:
                   idx <= activeQuickInsight.level ? color : undefined,
-              }"
-            />
+              }" />
           </div>
           <span class="level-tag">{{ activeQuickInsight.levelLabel }}</span>
         </div>
@@ -695,10 +621,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
     <!-- Drawer lateral / Bottom Sheet Populado -->
     <Transition name="drawer">
-      <aside
-        v-if="selectedCountry && selectedCountryInsight"
-        class="country-drawer"
-      >
+      <aside v-if="selectedCountry && selectedCountryInsight" class="country-drawer">
         <div class="drawer-header">
           <div class="drawer-title-group">
             <span class="drawer-flag">{{ selectedCountryInsight.flag }}</span>
@@ -709,79 +632,77 @@ function isCountryHighlighted(country: CountryFeature): boolean {
               </span>
             </div>
           </div>
-          <button
-            type="button"
-            class="close-btn"
-            :aria-label="t('ui.closePanel')"
-            @click="closeDrawer"
-          >
+          <button type="button" class="close-btn" :aria-label="t('ui.closePanel')" @click="closeDrawer">
             ✕
           </button>
         </div>
 
-        <template v-if="selectedCountryInsight.detailContent">
-          <div class="drawer-status-row">
-            <span
-              class="drawer-status-pill"
-              :style="{ backgroundColor: getCountryFill(selectedCountry) }"
-            >
+        <!-- 1. Faixa de Dados Básicos do País (sempre visível se existir no profile) -->
+        <div v-if="selectedCountryProfile" class="country-facts-strip">
+          <div class="fact-cell">
+            <span class="fact-label">{{ t("ui.population") }}</span>
+            <strong class="fact-value">
+              {{ formatPopulation(selectedCountryProfile.population) }}
+            </strong>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">{{ t("ui.urbanPop") }}</span>
+            <strong class="fact-value">
               {{
-                t("ui.situation", {
-                  label: selectedCountryInsight.levelLabel,
-                  level: selectedCountryInsight.level + 1,
-                })
+                selectedCountryProfile.urbanPct !== null
+                  ? `${selectedCountryProfile.urbanPct}%`
+                  : "—"
               }}
-            </span>
-            <span
-              class="quick-trend"
-              :class="selectedCountryInsight.trend"
-            >
-              {{ selectedCountryInsight.trendLabel }}
-            </span>
+            </strong>
+          </div>
+          <div class="fact-cell">
+            <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
+            <strong class="fact-value">
+              {{ formatGdp(selectedCountryProfile.gdpPerCapita) }}
+            </strong>
+          </div>
+        </div>
+
+        <!-- 2. Card de Nível + Tendência (usa hasData em vez de detailContent) -->
+        <template v-if="selectedCountryInsight.hasData">
+          <div class="status-scale-card">
+            <div class="status-scale-header">
+              <div class="status-main">
+                <span class="status-caption">{{ t("ui.currentSituation") }}</span>
+                <div class="status-badge-row">
+                  <span class="status-dot-lg" :style="{ backgroundColor: getCountryFill(selectedCountry) }" />
+                  <strong class="status-title">
+                    {{ selectedCountryInsight.levelLabel }}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="trend-box">
+                <span class="status-caption">{{ t("ui.recentDirection") }}</span>
+                <span class="trend-pill" :class="selectedCountryInsight.trend">
+                  {{ selectedCountryInsight.trendLabel }}
+                </span>
+              </div>
+            </div>
+
+            <!-- Barra visual de 5 degraus da escala -->
+            <div class="scale-steps" aria-hidden="true">
+              <div v-for="(color, idx) in activeCause.scale" :key="idx" class="scale-step"
+                :class="{ current: idx === selectedCountryInsight.level }" :style="{
+                  backgroundColor: color,
+                  opacity: idx === selectedCountryInsight.level ? 1 : 0.28,
+                }" />
+            </div>
+
+            <div class="scale-extremes">
+              <span>{{ t("ui.better") }}</span>
+              <span>{{ t("ui.critical") }}</span>
+            </div>
           </div>
 
           <div class="drawer-highlight-box">
             <strong>{{ selectedCountryInsight.headlineMetric }}</strong>
           </div>
-
-          <p class="drawer-body">
-            {{ selectedCountryInsight.detailContent.summary }}
-          </p>
-
-          <section class="drawer-section">
-            <h3 class="section-title">{{ t("ui.keyIndicators") }}</h3>
-            <div class="metrics-grid">
-              <div
-                v-for="metric in selectedCountryInsight.detailContent.metrics"
-                :key="metric.label"
-                class="metric-card"
-              >
-                <span class="metric-value">{{ metric.value }}</span>
-                <span class="metric-label">{{ metric.label }}</span>
-                <span class="metric-source">{{ metric.source }}</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="drawer-section">
-            <h3 class="section-title">{{ t("ui.localOrgs") }}</h3>
-            <div class="orgs-list">
-              <a
-                v-for="org in selectedCountryInsight.detailContent.organizations"
-                :key="org.name"
-                :href="org.url"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="org-card"
-              >
-                <div class="org-card-top">
-                  <strong>{{ org.name }}</strong>
-                  <span class="org-link-arrow">↗</span>
-                </div>
-                <p>{{ org.focus }}</p>
-              </a>
-            </div>
-          </section>
         </template>
 
         <template v-else>
@@ -796,6 +717,147 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 </template>
 
 <style scoped>
+/* Faixa de dados básicos do país */
+.country-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 10px 12px;
+}
+
+.fact-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fact-label {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.fact-value {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+/* Novo card de Situação Atual + Tendência */
+.status-scale-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.status-scale-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.status-main,
+.trend-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trend-box {
+  align-items: flex-end;
+}
+
+.status-caption {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+.status-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.status-dot-lg {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.25);
+  flex-shrink: 0;
+}
+
+.status-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.trend-pill {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.trend-pill.improving {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.trend-pill.worsening {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.trend-pill.stable {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.scale-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  align-items: center;
+  height: 12px;
+}
+
+.scale-step {
+  height: 7px;
+  border-radius: 999px;
+  transition: all 200ms ease;
+}
+
+.scale-step.current {
+  height: 11px;
+  box-shadow: 0 0 0 2px #0f172a;
+}
+
+.scale-extremes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  color: #94a3b8;
+}
+
 .map-shell {
   position: fixed;
   inset: 0;
@@ -870,10 +932,12 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 @keyframes critical-pulse {
+
   0%,
   100% {
     fill-opacity: 1;
   }
+
   50% {
     fill-opacity: 0.75;
   }
@@ -943,6 +1007,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     transform: scale(0.6);
     opacity: 0.95;
   }
+
   100% {
     transform: scale(3.4);
     opacity: 0;
@@ -1495,11 +1560,9 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(56, 189, 248, 0.22) 0%,
-    transparent 65%
-  );
+  background: radial-gradient(circle at 50% 42%,
+      rgba(56, 189, 248, 0.22) 0%,
+      transparent 65%);
   pointer-events: none;
   animation: ocean-breathe 10s ease-in-out infinite alternate;
 }
@@ -1508,6 +1571,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   0% {
     opacity: 0.35;
   }
+
   100% {
     opacity: 0.95;
   }
@@ -1539,6 +1603,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 /* Acessibilidade: desativa animações constantes se o usuário preferir */
 @media (prefers-reduced-motion: reduce) {
+
   .map-shell::before,
   .graticule-lines,
   .country-path.selected,
@@ -1594,6 +1659,4 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     opacity: 0;
   }
 }
-
-
 </style>
