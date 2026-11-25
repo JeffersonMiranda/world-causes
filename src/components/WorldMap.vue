@@ -1458,6 +1458,64 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   opacity: 0;
 }
 
+/* 1. Respiração atmosférica no oceano (GPU-only via opacity) */
+.map-shell::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(56, 189, 248, 0.22) 0%,
+    transparent 65%
+  );
+  pointer-events: none;
+  animation: ocean-breathe 10s ease-in-out infinite alternate;
+}
+
+@keyframes ocean-breathe {
+  0% {
+    opacity: 0.35;
+  }
+  100% {
+    opacity: 0.95;
+  }
+}
+
+/* 2. Deriva sutil nas linhas de latitude/longitude */
+.graticule-lines {
+  stroke-dasharray: 4 4;
+  animation: graticule-drift 28s linear infinite;
+}
+
+@keyframes graticule-drift {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+/* 3. Contorno vivo no país selecionado */
+.country-path.selected {
+  stroke-dasharray: 5 3;
+  animation: selected-outline-flow 14s linear infinite;
+}
+
+@keyframes selected-outline-flow {
+  to {
+    stroke-dashoffset: -48;
+  }
+}
+
+/* Acessibilidade: desativa animações constantes se o usuário preferir */
+@media (prefers-reduced-motion: reduce) {
+  .map-shell::before,
+  .graticule-lines,
+  .country-path.selected,
+  .country-path.critical,
+  .radar-ring {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 767px) {
   .bottom-controls {
     left: 12px;
@@ -1504,4 +1562,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     opacity: 0;
   }
 }
+
+
 </style>
