@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { useI18n } from "vue-i18n";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
+import { setAppLocale, type SupportedLocale } from "../i18n";
 
 const props = defineProps<{
   activeCause: GlobalCause;
@@ -10,6 +12,7 @@ const emit = defineEmits<{
   (e: "select", cause: GlobalCause): void;
 }>();
 
+const { t, locale } = useI18n();
 const scrollContainerRef = ref<HTMLDivElement | null>(null);
 
 function handleSelectCause(cause: GlobalCause, event: MouseEvent) {
@@ -30,6 +33,10 @@ function scrollMenu(direction: -1 | 1) {
     behavior: "smooth",
   });
 }
+
+function toggleLocale(next: SupportedLocale) {
+  setAppLocale(next);
+}
 </script>
 
 <template>
@@ -38,7 +45,7 @@ function scrollMenu(direction: -1 | 1) {
       <button
         type="button"
         class="nav-arrow left"
-        aria-label="Rolar causas para a esquerda"
+        aria-label="Scroll left"
         @click="scrollMenu(-1)"
       >
         ‹
@@ -48,7 +55,6 @@ function scrollMenu(direction: -1 | 1) {
         ref="scrollContainerRef"
         class="causes-track"
         role="tablist"
-        aria-label="Escolha uma causa global"
       >
         <button
           v-for="cause in GLOBAL_CAUSES"
@@ -80,27 +86,49 @@ function scrollMenu(direction: -1 | 1) {
               />
             </svg>
           </span>
-          <span class="cause-label">{{ cause.label }}</span>
+          <span class="cause-label">{{ t(`causes.${cause.id}.label`) }}</span>
         </button>
       </div>
 
       <button
         type="button"
         class="nav-arrow right"
-        aria-label="Rolar causas para a direita"
+        aria-label="Scroll right"
         @click="scrollMenu(1)"
       >
         ›
       </button>
+
+      <div
+        class="lang-switcher"
+        role="group"
+        :aria-label="t('ui.switchLanguage')"
+      >
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ active: locale === 'pt' }"
+          @click="toggleLocale('pt')"
+        >
+          PT
+        </button>
+        <button
+          type="button"
+          class="lang-btn"
+          :class="{ active: locale === 'en' }"
+          @click="toggleLocale('en')"
+        >
+          EN
+        </button>
+      </div>
     </div>
 
-    <!-- Pílula explicativa acessível para o público geral -->
     <div class="cause-subtitle-pill">
       <span
         class="subtitle-dot"
         :style="{ backgroundColor: props.activeCause.accent }"
       />
-      <span>{{ props.activeCause.tagline }}</span>
+      <span>{{ t(`causes.${props.activeCause.id}.tagline`) }}</span>
     </div>
   </header>
 </template>
@@ -118,6 +146,7 @@ function scrollMenu(direction: -1 | 1) {
   gap: 8px;
   padding: 0 14px;
   pointer-events: none;
+  font-family: system-ui, -apple-system, sans-serif;
 }
 
 .causes-dock {
@@ -125,11 +154,11 @@ function scrollMenu(direction: -1 | 1) {
   position: relative;
   display: flex;
   align-items: center;
-  max-width: min(1120px, 100%);
+  max-width: min(1160px, 100%);
   background: rgba(15, 23, 42, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 999px;
-  padding: 5px 6px;
+  padding: 5px 8px;
   box-shadow: 0 12px 32px rgba(2, 6, 23, 0.45);
 }
 
@@ -218,6 +247,40 @@ function scrollMenu(direction: -1 | 1) {
 
 .nav-arrow:hover {
   background: rgba(255, 255, 255, 0.22);
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  padding: 2px;
+  margin-left: 8px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 5px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.lang-btn:hover {
+  color: #ffffff;
+}
+
+.lang-btn.active {
+  background: #ffffff;
+  color: #0f172a;
 }
 
 .cause-subtitle-pill {

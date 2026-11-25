@@ -41,7 +41,7 @@
     "asia": "Asia",
     "oceania": "Oceania"
   },
-  "causes": {
+ "causes": {
     "clean-water": {
       "label": "Clean Water",
       "tagline": "Access to safe drinking water and basic sanitation"
@@ -81,6 +81,10 @@
     "peace-freedom": {
       "label": "Peace & Freedom",
       "tagline": "Everyday safety, peace, and freedom of expression"
+    },
+    "safe-shelter": {
+      "label": "Safe Housing",
+      "tagline": "Safe shelter, sanitation, and inclusive cities"
     }
   }
 }

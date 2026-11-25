@@ -81,6 +81,10 @@
     "peace-freedom": {
       "label": "Paz & Liberdade",
       "tagline": "Segurança no dia a dia, paz e liberdade de expressão"
+    },
+    "safe-shelter": {
+      "label": "Moradia Digna",
+      "tagline": "Abrigo seguro, saneamento e cidades inclusivas"
     }
   }
 }
