@@ -8,7 +8,7 @@ import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
 import {
   type CountryQuickInsight,
-  buildCountryQuickInsight,
+  getCountryCauseInsight,
 } from "../utils/countryQuickInfo";
 import {
   type CountryFeature,
@@ -41,20 +41,32 @@ const tooltipRef = ref<HTMLDivElement | null>(null);
 
 let rafId = 0;
 
-function getCountryCauseLevel(country: CountryFeature): number {
-  let hash = 0;
-  const key = `${country.id}-${activeCause.value.id}`;
-  for (let i = 0; i < key.length; i++) {
-    hash = (hash * 31 + key.charCodeAt(i)) % 5;
+// Mapa reativo de insights por ID de país para a causa ativa
+const countryInsightsMap = computed(() => {
+  const map = new Map<string, CountryQuickInsight>();
+  for (const country of scene.value.countries) {
+    map.set(
+      country.id,
+      getCountryCauseInsight(country.id, country.name, activeCause.value),
+    );
   }
-  return Math.abs(hash);
+  return map;
+});
+
+function getInsight(country: CountryFeature): CountryQuickInsight {
+  return (
+    countryInsightsMap.value.get(country.id) ??
+    getCountryCauseInsight(country.id, country.name, activeCause.value)
+  );
 }
 
 const levelCounts = computed(() => {
   const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0];
-  for (const country of scene.value.countries) {
-    const idx = getCountryCauseLevel(country) as 0 | 1 | 2 | 3 | 4;
-    counts[idx] += 1;
+  for (const insight of countryInsightsMap.value.values()) {
+    if (insight.hasData && insight.level >= 0 && insight.level <= 4) {
+      const idx = insight.level as 0 | 1 | 2 | 3 | 4;
+      counts[idx] += 1;
+    }
   }
   return counts;
 });
@@ -65,12 +77,12 @@ const activeQuickCountry = computed<CountryFeature | null>(() =>
 
 const activeQuickInsight = computed<CountryQuickInsight | null>(() => {
   const target = activeQuickCountry.value;
-  if (!target) return null;
-  return buildCountryQuickInsight(
-    target.id,
-    getCountryCauseLevel(target),
-    activeCause.value,
-  );
+  return target ? getInsight(target) : null;
+});
+
+const selectedCountryInsight = computed<CountryQuickInsight | null>(() => {
+  const target = selectedCountry.value;
+  return target ? getInsight(target) : null;
 });
 
 const shellStyles = computed(() => ({
@@ -229,8 +241,8 @@ function focusCountry(country: CountryFeature) {
     Math.max(1.8, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
   );
 
-  const targetX = isMobile.value ? MAP_WIDTH * 0.5 : MAP_WIDTH * 0.42;
-  const targetY = isMobile.value ? MAP_HEIGHT * 0.36 : MAP_HEIGHT * 0.5;
+  const targetX = isMobile.value ? MAP_WIDTH * 0.5 : MAP_WIDTH * 0.4;
+  const targetY = isMobile.value ? MAP_HEIGHT * 0.32 : MAP_HEIGHT * 0.5;
 
   activeRegionId.value = "";
   animateTransform(
@@ -278,8 +290,8 @@ function handleMouseMove(event: MouseEvent) {
 
   rafId = requestAnimationFrame(() => {
     if (!tooltipRef.value) return;
-    const cardWidth = 248;
-    const cardHeight = 118;
+    const cardWidth = 256;
+    const cardHeight = 124;
     const x =
       clientX + cardWidth + 20 > window.innerWidth
         ? clientX - cardWidth - 14
@@ -294,13 +306,17 @@ function handleMouseMove(event: MouseEvent) {
 }
 
 function getCountryFill(country: CountryFeature): string {
-  const level = getCountryCauseLevel(country);
-  return activeCause.value.scale[level] ?? MAP_SURFACE_PALETTE.defaultLand;
+  const insight = getInsight(country);
+  if (!insight.hasData) {
+    return MAP_SURFACE_PALETTE.noDataLand;
+  }
+  return activeCause.value.scale[insight.level] ?? MAP_SURFACE_PALETTE.defaultLand;
 }
 
 function isCountryHighlighted(country: CountryFeature): boolean {
+  const insight = getInsight(country);
   if (hoveredLevel.value !== null) {
-    return getCountryCauseLevel(country) === hoveredLevel.value;
+    return insight.hasData && insight.level === hoveredLevel.value;
   }
   return (
     hoveredCountry.value?.id === country.id ||
@@ -312,7 +328,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
-    <!-- Novo Menu Moderno das 10 Causas -->
+    <!-- Menu Moderno das 10 Causas -->
     <CausesMenu
       :active-cause="activeCause"
       @select="activeCause = $event"
@@ -327,11 +343,16 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         <div class="quick-header">
           <span class="quick-country">
             <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
-            <strong>{{ mobilePeekCountry.name }}</strong>
+            <strong>{{ activeQuickInsight.displayName }}</strong>
           </span>
           <span
             class="quick-level-badge"
-            :style="{ backgroundColor: getCountryFill(mobilePeekCountry) }"
+            :style="{
+              backgroundColor: activeQuickInsight.hasData
+                ? getCountryFill(mobilePeekCountry)
+                : '#475569',
+              color: activeQuickInsight.hasData ? '#0f172a' : '#f8fafc',
+            }"
           >
             {{ activeQuickInsight.levelLabel }}
           </span>
@@ -343,7 +364,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           <span class="quick-trend" :class="activeQuickInsight.trend">
             {{ activeQuickInsight.trendLabel }}
           </span>
-          <div class="mini-meter" aria-hidden="true">
+          <div
+            v-if="activeQuickInsight.hasData"
+            class="mini-meter"
+            aria-hidden="true"
+          >
             <span
               v-for="(color, idx) in activeCause.scale"
               :key="idx"
@@ -389,7 +414,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         role="group"
         aria-label="Filtrar países por intensidade"
       >
-        <span class="legend-label">Menor</span>
+        <span class="legend-label">Melhor</span>
         <button
           v-for="(color, levelIndex) in activeCause.scale"
           :key="levelIndex"
@@ -404,7 +429,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             hoveredLevel = hoveredLevel === levelIndex ? null : levelIndex
           "
         />
-        <span class="legend-label">Maior</span>
+        <span class="legend-label">Crítico</span>
         <span v-if="hoveredLevel !== null" class="legend-count">
           Nível {{ hoveredLevel + 1 }} • {{ levelCounts[hoveredLevel] }} países
         </span>
@@ -487,12 +512,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             :style="{ fill: getCountryFill(country) }"
             class="country-path"
             :class="{
+              'no-data': !getInsight(country).hasData,
               selected:
                 selectedCountry?.id === country.id ||
                 mobilePeekCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               highlighted: isCountryHighlighted(country),
-              critical: getCountryCauseLevel(country) === 4,
+              critical: getInsight(country).level === 4,
             }"
             @mouseenter="hoveredCountry = country"
             @mouseleave="hoveredCountry = null"
@@ -539,7 +565,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         <div class="quick-header">
           <span class="quick-country">
             <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
-            <strong>{{ hoveredCountry.name }}</strong>
+            <strong>{{ activeQuickInsight.displayName }}</strong>
           </span>
           <span
             v-if="activeQuickInsight.isTrending"
@@ -555,7 +581,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           <span class="quick-trend" :class="activeQuickInsight.trend">
             {{ activeQuickInsight.trendLabel }}
           </span>
-          <div class="mini-meter" aria-hidden="true">
+          <div
+            v-if="activeQuickInsight.hasData"
+            class="mini-meter"
+            aria-hidden="true"
+          >
             <span
               v-for="(color, idx) in activeCause.scale"
               :key="idx"
@@ -572,11 +602,22 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </template>
     </div>
 
-    <!-- Drawer lateral / Bottom Sheet -->
+    <!-- Drawer lateral / Bottom Sheet Populado -->
     <Transition name="drawer">
-      <aside v-if="selectedCountry" class="country-drawer">
+      <aside
+        v-if="selectedCountry && selectedCountryInsight"
+        class="country-drawer"
+      >
         <div class="drawer-header">
-          <h2>{{ selectedCountry.name }}</h2>
+          <div class="drawer-title-group">
+            <span class="drawer-flag">{{ selectedCountryInsight.flag }}</span>
+            <div>
+              <h2>{{ selectedCountryInsight.displayName }}</h2>
+              <span class="drawer-cause-subtitle">
+                {{ activeCause.label }}
+              </span>
+            </div>
+          </div>
           <button
             type="button"
             class="close-btn"
@@ -586,13 +627,84 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             ✕
           </button>
         </div>
-        <span class="drawer-badge">
-          {{ activeCause.label }} • Nível {{ getCountryCauseLevel(selectedCountry) + 1 }} / 5
-        </span>
-        <p class="drawer-body">
-          Câmera centralizada automaticamente nos limites geográficos do país.
-          Pressione <strong>ESC</strong> ou toque no ✕ para voltar.
-        </p>
+
+        <!-- Conteúdo quando há dados reais cadastrados -->
+        <template v-if="selectedCountryInsight.detailRecord">
+          <div class="drawer-status-row">
+            <span
+              class="drawer-status-pill"
+              :style="{ backgroundColor: getCountryFill(selectedCountry) }"
+            >
+              Situação: {{ selectedCountryInsight.levelLabel }} ({{
+                selectedCountryInsight.level + 1
+              }}/5)
+            </span>
+            <span
+              class="quick-trend"
+              :class="selectedCountryInsight.trend"
+            >
+              {{ selectedCountryInsight.trendLabel }}
+            </span>
+          </div>
+
+          <div class="drawer-highlight-box">
+            <strong>{{ selectedCountryInsight.headlineMetric }}</strong>
+          </div>
+
+          <p class="drawer-body">
+            {{ selectedCountryInsight.detailRecord.summary }}
+          </p>
+
+          <!-- Grade de Métricas Reais -->
+          <section class="drawer-section">
+            <h3 class="section-title">Indicadores Principais</h3>
+            <div class="metrics-grid">
+              <div
+                v-for="metric in selectedCountryInsight.detailRecord.metrics"
+                :key="metric.label"
+                class="metric-card"
+              >
+                <span class="metric-value">{{ metric.value }}</span>
+                <span class="metric-label">{{ metric.label }}</span>
+                <span class="metric-source">{{ metric.source }}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Organizações e Como Ajudar -->
+          <section class="drawer-section">
+            <h3 class="section-title">Quem atua no local</h3>
+            <div class="orgs-list">
+              <a
+                v-for="org in selectedCountryInsight.detailRecord.organizations"
+                :key="org.name"
+                :href="org.url"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="org-card"
+              >
+                <div class="org-card-top">
+                  <strong>{{ org.name }}</strong>
+                  <span class="org-link-arrow">↗</span>
+                </div>
+                <p>{{ org.focus }}</p>
+              </a>
+            </div>
+          </section>
+        </template>
+
+        <!-- Estado vazio para países/causas ainda não cadastrados na PoC -->
+        <template v-else>
+          <div class="empty-state-box">
+            <p class="empty-title">Ainda sem dados para esta combinação</p>
+            <p class="drawer-body">
+              Nesta etapa de testes, carregamos dados reais de
+              <strong>Água Limpa</strong> para os países da
+              <strong>América do Sul</strong>. Clique em países como Brasil,
+              Peru, Chile ou Venezuela para explorar o painel completo.
+            </p>
+          </div>
+        </template>
       </aside>
     </Transition>
   </div>
@@ -653,6 +765,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     fill 280ms ease,
     opacity 180ms ease;
   cursor: pointer;
+}
+
+.country-path.no-data {
+  fill-opacity: 0.62;
 }
 
 .country-path.critical {
@@ -829,7 +945,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 .zoom-controls.drawer-open {
-  transform: translateX(-376px);
+  transform: translateX(-416px);
 }
 
 .zoom-btn {
@@ -890,7 +1006,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   position: fixed;
   top: 0;
   left: 0;
-  width: 248px;
+  width: 256px;
   pointer-events: none;
   z-index: 20;
   background: rgba(15, 23, 42, 0.96);
@@ -961,14 +1077,29 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 .quick-trend.worsening {
-  color: #fb7185;
+  color: #e11d48;
 }
 
 .quick-trend.improving {
-  color: #34d399;
+  color: #059669;
 }
 
 .quick-trend.stable {
+  color: #64748b;
+}
+
+.tooltip .quick-trend.worsening,
+.mobile-peek-card .quick-trend.worsening {
+  color: #fb7185;
+}
+
+.tooltip .quick-trend.improving,
+.mobile-peek-card .quick-trend.improving {
+  color: #34d399;
+}
+
+.tooltip .quick-trend.stable,
+.mobile-peek-card .quick-trend.stable {
   color: #94a3b8;
 }
 
@@ -1010,7 +1141,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 .quick-level-badge {
-  color: #0f172a;
   font-size: 11px;
   font-weight: 800;
   padding: 2px 8px;
@@ -1041,24 +1171,25 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   opacity: 0;
 }
 
+/* Drawer / Bottom Sheet Populado */
 .country-drawer {
   position: fixed;
-  top: 104px;
+  top: 102px;
   right: 20px;
   bottom: 20px;
-  width: min(360px, calc(100vw - 40px));
-  max-height: calc(100dvh - 124px);
+  width: min(400px, calc(100vw - 40px));
+  max-height: calc(100dvh - 122px);
   box-sizing: border-box;
   overflow-y: auto;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 20px;
+  border-radius: 22px;
   padding: 22px;
   box-shadow: 0 20px 44px rgba(2, 6, 23, 0.42);
   z-index: 30;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 16px;
 }
 
 .drawer-header {
@@ -1068,12 +1199,28 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   gap: 12px;
 }
 
+.drawer-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.drawer-flag {
+  font-size: 28px;
+  line-height: 1;
+}
+
 .drawer-header h2 {
   margin: 0;
   font-size: 20px;
-  line-height: 1.25;
+  line-height: 1.2;
   color: #0f172a;
-  word-break: break-word;
+}
+
+.drawer-cause-subtitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .close-btn {
@@ -1093,21 +1240,148 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   background: #e2e8f0;
 }
 
-.drawer-badge {
-  align-self: flex-start;
-  background: #f1f5f9;
-  color: #334155;
-  padding: 4px 10px;
+.drawer-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.drawer-status-pill {
+  color: #0f172a;
+  padding: 4px 12px;
   border-radius: 999px;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 800;
+}
+
+.drawer-highlight-box {
+  background: #f8fafc;
+  border-left: 4px solid var(--accent);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #0f172a;
 }
 
 .drawer-body {
   margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.6;
   color: #475569;
+}
+
+.drawer-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #64748b;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.metric-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.metric-value {
+  font-size: 14px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.metric-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.25;
+}
+
+.metric-source {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: auto;
+}
+
+.orgs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.org-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  text-decoration: none;
+  color: inherit;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.org-card:hover {
+  background: #f1f5f9;
+  border-color: var(--accent);
+}
+
+.org-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13.5px;
+  color: #0f172a;
+}
+
+.org-link-arrow {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.org-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #475569;
+}
+
+.empty-state-box {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 16px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.empty-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
 }
 
 .drawer-enter-active,
@@ -1154,9 +1428,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
     right: 12px;
     bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    max-height: 48dvh;
+    max-height: 58dvh;
     border-radius: 20px;
-    padding: 20px;
+    padding: 18px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: 1fr;
   }
 
   .drawer-enter-from,

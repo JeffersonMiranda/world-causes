@@ -6,13 +6,15 @@ export interface ColorTheme {
 }
 
 export const MAP_SURFACE_PALETTE = {
-  // Oceano azul cobalto/elétrico contínuo cobrindo 100% da tela
-  oceanBg: "radial-gradient(circle at 50% 45%, #0084ff 0%, #005bb5 58%, #0a1f44 100%)",
+  oceanBg:
+    "radial-gradient(circle at 50% 45%, #0084ff 0%, #005bb5 58%, #0a1f44 100%)",
   graticuleStroke: "#7dd3fc",
   countryStroke: "#0f172a",
   countryHoverStroke: "#ffffff",
   countrySelectedStroke: "#ffffff",
   defaultLand: "#f8fafc",
+  // Cor discreta para países sem dados na PoC atual
+  noDataLand: "#334155",
 } as const;
 
 export const COLOR_THEMES: ColorTheme[] = [
