@@ -21,6 +21,7 @@ import {
   projectGeoPoint,
 } from "../utils/mapGeometry";
 import CausesMenu from "./CausesMenu.vue";
+import MapDiscoveryTools from "./MapDiscoveryTools.vue";
 
 const scene = computed(() => buildMapScene());
 
@@ -434,6 +435,19 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           Nível {{ hoveredLevel + 1 }} • {{ levelCounts[hoveredLevel] }} países
         </span>
       </div>
+
+      <MapDiscoveryTools
+        :countries="scene.countries"
+        :insights-map="countryInsightsMap"
+        :active-cause="activeCause"
+        @select-country="
+          (country) => {
+            mobilePeekCountry = null;
+            selectedCountry = country;
+            focusCountry(country);
+          }
+        "
+      />
     </div>
 
     <!-- Controles Manuais de Zoom -->
@@ -730,8 +744,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   touch-action: none;
 }
 
+.countries-layer {
+  filter: drop-shadow(0 6px 14px rgba(2, 6, 23, 0.42));
+}
+
 .world-svg.is-panning .countries-layer {
   pointer-events: none;
+  filter: none;
 }
 
 .world-svg.is-panning .country-path.critical {

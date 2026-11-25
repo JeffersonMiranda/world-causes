@@ -13,8 +13,9 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     id: "clean-water",
     label: "Água Limpa",
     tagline: "Acesso à água potável e saneamento básico",
-    accent: "#0284c7",
-    scale: ["#bae6fd", "#38bdf8", "#0284c7", "#1d4ed8", "#1e3a8a"],
+    accent: "#06b6d4",
+    // Ciano luminoso -> Turquesa -> Índigo -> Violeta -> Magenta crítico (alto contraste sobre o mar)
+    scale: ["#a5f3fc", "#22d3ee", "#6366f1", "#9333ea", "#e11d48"],
     iconPaths: [
       "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z",
     ],
