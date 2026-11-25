@@ -30,10 +30,11 @@ const hoveredCountry = ref<CountryFeature | null>(null);
 const mobilePeekCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
 const hoveredLevel = ref<number | null>(null);
-const activeRegionId = ref<string>("");
+const activeRegionId = ref<string>("world");
 const activeTheme = ref<ColorTheme>(COLOR_THEMES[1] as ColorTheme);
 const isPanning = ref(false);
 const isMobile = ref(false);
+const currentZoomK = ref(1);
 const showSemanticLabels = ref(false);
 
 const svgRef = ref<SVGSVGElement | null>(null);
@@ -42,7 +43,6 @@ const tooltipRef = ref<HTMLDivElement | null>(null);
 
 let rafId = 0;
 
-// Contagem de países por nível (0 a 4) calculada uma única vez
 const levelCounts = computed(() => {
   const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0];
   for (const country of scene.value.countries) {
@@ -68,8 +68,7 @@ const activeQuickInsight = computed<CountryQuickInsight | null>(() => {
 
 const shellStyles = computed(() => ({
   "--accent": activeTheme.value.accent,
-  "--viewport-bg": MAP_SURFACE_PALETTE.viewportBg,
-  "--ocean-stroke": MAP_SURFACE_PALETTE.oceanStroke,
+  "--ocean-bg": MAP_SURFACE_PALETTE.oceanBg,
   "--graticule-stroke": MAP_SURFACE_PALETTE.graticuleStroke,
   "--country-stroke": MAP_SURFACE_PALETTE.countryStroke,
   "--country-hover-stroke": MAP_SURFACE_PALETTE.countryHoverStroke,
@@ -79,11 +78,19 @@ const shellStyles = computed(() => ({
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
   .clickDistance(4)
+  // Permite drag sempre no mobile, e no desktop/tablet apenas quando estiver com zoom > 1
+  .filter((event: Event) => {
+    if (event.type === "dblclick") return false;
+    if (isMobile.value) return true;
+    return currentZoomK.value > 1.02;
+  })
   .translateExtent([
     [-120, -60],
     [MAP_WIDTH + 120, MAP_HEIGHT + 60],
   ])
   .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+    currentZoomK.value = event.transform.k;
+
     if (mapGroupRef.value) {
       mapGroupRef.value.setAttribute("transform", event.transform.toString());
     }
@@ -109,7 +116,12 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
   });
 
 function updateViewportFlag() {
+  const wasMobile = isMobile.value;
   isMobile.value = window.innerWidth < 768;
+
+  if (wasMobile !== isMobile.value && svgRef.value) {
+    resetView();
+  }
 }
 
 function handleKeyDown(event: KeyboardEvent) {
@@ -133,8 +145,15 @@ function computeRegionTransform(region: RegionPreset) {
   return zoomIdentity.translate(tx, ty).scale(scale);
 }
 
+function getDefaultRegion(): RegionPreset {
+  // Mobile foca na região do usuário; Desktop/Tablet mostra o mundo inteiro
+  return isMobile.value
+    ? detectUserRegion()
+    : (REGION_PRESETS[0] as RegionPreset);
+}
+
 onMounted(() => {
-  updateViewportFlag();
+  isMobile.value = window.innerWidth < 768;
   window.addEventListener("resize", updateViewportFlag);
   window.addEventListener("keydown", handleKeyDown);
 
@@ -142,7 +161,7 @@ onMounted(() => {
     const selection = select(svgRef.value);
     selection.call(zoomBehavior);
 
-    const initialRegion = detectUserRegion();
+    const initialRegion = getDefaultRegion();
     activeRegionId.value = initialRegion.id;
     selection.call(
       zoomBehavior.transform,
@@ -181,9 +200,9 @@ function zoomByFactor(factor: number) {
 function resetView() {
   selectedCountry.value = null;
   mobilePeekCountry.value = null;
-  const fallbackRegion = detectUserRegion();
-  activeRegionId.value = fallbackRegion.id;
-  animateTransform(computeRegionTransform(fallbackRegion));
+  const defaultRegion = getDefaultRegion();
+  activeRegionId.value = defaultRegion.id;
+  animateTransform(computeRegionTransform(defaultRegion));
 }
 
 function focusRegion(region: RegionPreset) {
@@ -217,7 +236,6 @@ function focusCountry(country: CountryFeature) {
 }
 
 function handleCountryClick(country: CountryFeature) {
-  // No mobile: 1º toque mostra o card de leitura rápida; 2º toque (ou botão) abre o drawer
   if (isMobile.value && mobilePeekCountry.value?.id !== country.id) {
     mobilePeekCountry.value = country;
     selectedCountry.value = null;
@@ -359,7 +377,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </div>
     </Transition>
 
-    <!-- Barra Inferior de Regiões + Legenda Interativa com Contagem -->
+    <!-- Barra Inferior de Regiões + Legenda Interativa -->
     <div
       class="bottom-controls"
       :class="{ 'drawer-open': Boolean(selectedCountry) }"
@@ -431,34 +449,26 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       <button
         type="button"
         class="zoom-btn reset-btn"
-        aria-label="Centralizar região"
-        title="Voltar à sua região"
+        aria-label="Resetar visão"
+        title="Voltar à visão inicial"
         @click="resetView"
       >
         ⟲
       </button>
     </div>
 
-    <!-- Mapa Vetorial 2D -->
+    <!-- Mapa Vetorial 2D Contínuo (Sem Esfera/Bordas) -->
     <svg
       ref="svgRef"
       :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-      preserveAspectRatio="xMidYMid slice"
+      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'"
       class="world-svg"
       :class="{ 'is-panning': isPanning }"
       role="img"
       aria-label="Mapa-múndi interativo"
     >
-      <defs>
-        <radialGradient id="ocean-gradient" cx="50%" cy="45%" r="62%">
-          <stop offset="0%" :stop-color="MAP_SURFACE_PALETTE.oceanStart" />
-          <stop offset="60%" :stop-color="MAP_SURFACE_PALETTE.oceanMid" />
-          <stop offset="100%" :stop-color="MAP_SURFACE_PALETTE.oceanEnd" />
-        </radialGradient>
-      </defs>
-
       <g ref="mapGroupRef">
-        <path :d="scene.spherePath" class="ocean-sphere" />
+        <!-- Grade Cartográfica Contínua -->
         <path :d="scene.graticulePath" class="graticule-lines" />
 
         <g
@@ -595,7 +605,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         </span>
         <p class="drawer-body">
           Câmera centralizada automaticamente nos limites geográficos do país.
-          Pressione <strong>ESC</strong> ou toque no ✕ para voltar à sua região.
+          Pressione <strong>ESC</strong> ou toque no ✕ para voltar.
         </p>
       </aside>
     </Transition>
@@ -607,7 +617,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   position: relative;
   width: 100vw;
   height: 100dvh;
-  background: var(--viewport-bg);
+  background: var(--ocean-bg);
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
   cursor: default;
@@ -629,17 +639,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   animation: none;
 }
 
-.ocean-sphere {
-  fill: url(#ocean-gradient);
-  stroke: var(--ocean-stroke);
-  stroke-width: 1.2px;
-}
-
 .graticule-lines {
   fill: none;
   stroke: var(--graticule-stroke);
-  stroke-width: 0.4px;
-  stroke-opacity: 0.2;
+  stroke-width: 0.45px;
+  stroke-opacity: 0.16;
   pointer-events: none;
 }
 
@@ -691,7 +695,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
 .country-path.selected {
   stroke: var(--country-selected-stroke);
-  stroke-width: 2.2px;
+  stroke-width: 2.4px;
   stroke-opacity: 1;
 }
 
@@ -916,7 +920,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   border: 1.5px solid #ffffff;
 }
 
-/* Tooltip de Leitura Rápida (3 segundos) */
 .tooltip {
   position: fixed;
   top: 0;
@@ -1023,7 +1026,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   color: #cbd5e1;
 }
 
-/* Mobile Peek Card (1º toque no celular) */
 .mobile-peek-card {
   position: fixed;
   top: 72px;
@@ -1073,7 +1075,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   opacity: 0;
 }
 
-/* Drawer / Bottom Sheet */
 .country-drawer {
   position: fixed;
   top: 84px;

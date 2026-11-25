@@ -1,4 +1,4 @@
-import { geoGraticule10, geoNaturalEarth1, geoPath } from "d3-geo";
+import { geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
 import type { Feature, Geometry } from "geojson";
 import { feature } from "topojson-client";
 import worldData from "world-atlas/countries-110m.json";
@@ -22,69 +22,58 @@ export interface RegionPreset {
   mobileScale: number;
 }
 
-interface LabelBox {
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
-}
-
 export const MAP_WIDTH = 960;
-export const MAP_HEIGHT = 500;
+export const MAP_HEIGHT = 480;
 
 export const REGION_PRESETS: RegionPreset[] = [
   {
     id: "world",
     label: "Mundo",
-    center: [10, 12],
+    center: [10, 14],
     desktopScale: 1,
-    mobileScale: 1.5,
+    mobileScale: 1.7,
   },
   {
     id: "americas",
     label: "Américas",
-    center: [-62, -12],
+    center: [-62, -10],
     desktopScale: 2.0,
-    mobileScale: 2.6,
+    mobileScale: 2.7,
   },
   {
     id: "europe",
     label: "Europa",
     center: [14, 50],
     desktopScale: 2.8,
-    mobileScale: 3.4,
+    mobileScale: 3.5,
   },
   {
     id: "africa",
     label: "África",
     center: [20, 2],
     desktopScale: 2.3,
-    mobileScale: 2.8,
+    mobileScale: 2.9,
   },
   {
     id: "asia",
     label: "Ásia",
     center: [92, 28],
     desktopScale: 2.1,
-    mobileScale: 2.6,
+    mobileScale: 2.7,
   },
   {
     id: "oceania",
     label: "Oceania",
     center: [138, -24],
     desktopScale: 2.6,
-    mobileScale: 3.1,
+    mobileScale: 3.2,
   },
 ];
 
-const mapProjection = geoNaturalEarth1()
-  .scale(175)
-  .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 15]);
-
-
-  function boxesOverlap(a: LabelBox, b: LabelBox): boolean {
-    return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
-  }
+// Projeção retangular contínua (sem borda oval de globo)
+const mapProjection = geoEquirectangular()
+  .scale(152)
+  .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 24]);
 
 export function projectGeoPoint(coords: [number, number]): [number, number] {
   return mapProjection(coords) ?? [MAP_WIDTH / 2, MAP_HEIGHT / 2];
@@ -108,10 +97,50 @@ export function detectUserRegion(): RegionPreset {
   return REGION_PRESETS[1] as RegionPreset;
 }
 
+interface CountryProperties {
+  name?: string;
+}
+
+function hashCountryLevel(id: string): number {
+  let hash = 0;
+  for (let i = 0; i < id.length; i++) {
+    hash = (hash * 31 + id.charCodeAt(i)) % 5;
+  }
+  return Math.abs(hash);
+}
+
+function formatShortLabel(name: string): string {
+  const aliases: Record<string, string> = {
+    "United States of America": "USA",
+    "Democratic Republic of the Congo": "DRC",
+    "Central African Republic": "CAR",
+    "Republic of the Congo": "Congo",
+    "United Kingdom": "UK",
+    "Russian Federation": "Russia",
+    "South Sudan": "S. Sudan",
+    "Côte d'Ivoire": "Ivory Coast",
+    "Bosnia and Herz.": "Bosnia",
+    "Dominican Rep.": "Dom. Rep.",
+    "Solomon Is.": "Solomon Is.",
+    "Eq. Guinea": "Eq. Guinea",
+  };
+  return aliases[name] ?? name;
+}
+
+interface LabelBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
+function boxesOverlap(a: LabelBox, b: LabelBox): boolean {
+  return a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+}
+
 function filterNonOverlappingLabels(
   countries: CountryFeature[],
 ): CountryFeature[] {
-  // Prioriza países maiores para manter seus nomes visíveis
   const candidates = countries
     .filter(
       (c) =>
@@ -149,41 +178,10 @@ function filterNonOverlappingLabels(
   return accepted;
 }
 
-interface CountryProperties {
-  name?: string;
-}
-
-function hashCountryLevel(id: string): number {
-  let hash = 0;
-  for (let i = 0; i < id.length; i++) {
-    hash = (hash * 31 + id.charCodeAt(i)) % 5;
-  }
-  return Math.abs(hash);
-}
-
-function formatShortLabel(name: string): string {
-  const aliases: Record<string, string> = {
-    "United States of America": "USA",
-    "Democratic Republic of the Congo": "DRC",
-    "Central African Republic": "CAR",
-    "Republic of the Congo": "Congo",
-    "United Kingdom": "UK",
-    "Russian Federation": "Russia",
-    "South Sudan": "S. Sudan",
-    "Côte d'Ivoire": "Ivory Coast",
-    "Bosnia and Herz.": "Bosnia",
-    "Dominican Rep.": "Dom. Rep.",
-    "Solomon Is.": "Solomon Is.",
-    "Eq. Guinea": "Eq. Guinea",
-  };
-  return aliases[name] ?? name;
-}
-
 export function buildMapScene() {
   const geoJson = feature(worldData, worldData.objects.countries);
   const pathGenerator = geoPath().projection(mapProjection);
 
-  const spherePath = pathGenerator({ type: "Sphere" }) ?? "";
   const graticulePath = pathGenerator(geoGraticule10()) ?? "";
 
   const countries: CountryFeature[] = geoJson.features
@@ -205,10 +203,7 @@ export function buildMapScene() {
     })
     .filter((country) => country.pathData.length > 0);
 
-
-
   return {
-    spherePath,
     graticulePath,
     countries,
     labelableCountries: filterNonOverlappingLabels(countries),
