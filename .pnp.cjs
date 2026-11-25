@@ -51,6 +51,7 @@ const RAW_RUNTIME_STATE =
           ["vite", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:8.3.8"],\
           ["vitest", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:5.1.1"],\
           ["vue", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.5.46"],\
+          ["vue-i18n", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:11.4.23"],\
           ["vue-tsc", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.3.14"],\
           ["world-atlas", "npm:2.0.2"],\
           ["world-causes-poc", "workspace:."]\
@@ -255,6 +256,49 @@ const RAW_RUNTIME_STATE =
         "packagePeers": [\
           "@noble/hashes",\
           "@types/noble__hashes"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@intlify/core-base", [\
+      ["npm:11.4.23", {\
+        "packageLocation": "../../../.yarn/berry/cache/@intlify-core-base-npm-11.4.23-54e4c40917-10c0.zip/node_modules/@intlify/core-base/",\
+        "packageDependencies": [\
+          ["@intlify/core-base", "npm:11.4.23"],\
+          ["@intlify/devtools-types", "npm:11.4.23"],\
+          ["@intlify/message-compiler", "npm:11.4.23"],\
+          ["@intlify/shared", "npm:11.4.23"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@intlify/devtools-types", [\
+      ["npm:11.4.23", {\
+        "packageLocation": "../../../.yarn/berry/cache/@intlify-devtools-types-npm-11.4.23-b8077df454-10c0.zip/node_modules/@intlify/devtools-types/",\
+        "packageDependencies": [\
+          ["@intlify/core-base", "npm:11.4.23"],\
+          ["@intlify/devtools-types", "npm:11.4.23"],\
+          ["@intlify/shared", "npm:11.4.23"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@intlify/message-compiler", [\
+      ["npm:11.4.23", {\
+        "packageLocation": "../../../.yarn/berry/cache/@intlify-message-compiler-npm-11.4.23-9790721c4e-10c0.zip/node_modules/@intlify/message-compiler/",\
+        "packageDependencies": [\
+          ["@intlify/message-compiler", "npm:11.4.23"],\
+          ["@intlify/shared", "npm:11.4.23"],\
+          ["source-map-js", "npm:1.2.4"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@intlify/shared", [\
+      ["npm:11.4.23", {\
+        "packageLocation": "../../../.yarn/berry/cache/@intlify-shared-npm-11.4.23-874168c0ec-10c0.zip/node_modules/@intlify/shared/",\
+        "packageDependencies": [\
+          ["@intlify/shared", "npm:11.4.23"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -833,6 +877,15 @@ const RAW_RUNTIME_STATE =
           ["@vue/compiler-dom", "npm:3.5.46"],\
           ["@vue/compiler-ssr", "npm:3.5.46"],\
           ["@vue/shared", "npm:3.5.46"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["@vue/devtools-api", [\
+      ["npm:6.6.4", {\
+        "packageLocation": "../../../.yarn/berry/cache/@vue-devtools-api-npm-6.6.4-495c1fc100-10c0.zip/node_modules/@vue/devtools-api/",\
+        "packageDependencies": [\
+          ["@vue/devtools-api", "npm:6.6.4"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -2285,6 +2338,32 @@ const RAW_RUNTIME_STATE =
         "linkType": "HARD"\
       }]\
     ]],\
+    ["vue-i18n", [\
+      ["npm:11.4.23", {\
+        "packageLocation": "../../../.yarn/berry/cache/vue-i18n-npm-11.4.23-abedb74037-10c0.zip/node_modules/vue-i18n/",\
+        "packageDependencies": [\
+          ["vue-i18n", "npm:11.4.23"]\
+        ],\
+        "linkType": "SOFT"\
+      }],\
+      ["virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:11.4.23", {\
+        "packageLocation": "./.yarn/__virtual__/vue-i18n-virtual-5161ed2e5b/4/.yarn/berry/cache/vue-i18n-npm-11.4.23-abedb74037-10c0.zip/node_modules/vue-i18n/",\
+        "packageDependencies": [\
+          ["@intlify/core-base", "npm:11.4.23"],\
+          ["@intlify/devtools-types", "npm:11.4.23"],\
+          ["@intlify/shared", "npm:11.4.23"],\
+          ["@types/vue", null],\
+          ["@vue/devtools-api", "npm:6.6.4"],\
+          ["vue", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.5.46"],\
+          ["vue-i18n", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:11.4.23"]\
+        ],\
+        "packagePeers": [\
+          "@types/vue",\
+          "vue"\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
     ["vue-tsc", [\
       ["npm:3.3.14", {\
         "packageLocation": "../../../.yarn/berry/cache/vue-tsc-npm-3.3.14-d5ac71ee1a-10c0.zip/node_modules/vue-tsc/",\
@@ -2404,6 +2483,7 @@ const RAW_RUNTIME_STATE =
           ["vite", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:8.3.8"],\
           ["vitest", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:5.1.1"],\
           ["vue", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.5.46"],\
+          ["vue-i18n", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:11.4.23"],\
           ["vue-tsc", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.3.14"],\
           ["world-atlas", "npm:2.0.2"],\
           ["world-causes-poc", "workspace:."]\
