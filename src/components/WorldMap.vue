@@ -47,21 +47,18 @@ const shellStyles = computed(() => ({
 
 const zoomBehavior = zoom<SVGSVGElement, unknown>()
   .scaleExtent([1, 5])
+  .clickDistance(4) // Ignora micro-arrastes de até 4px para não engolir o clique
   .translateExtent([
     [-120, -60],
     [MAP_WIDTH + 120, MAP_HEIGHT + 60],
   ])
-  .on("start", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
-    if (event.sourceEvent) {
-      isPanning.value = true;
-      hoveredCountry.value = null;
-    }
-  })
   .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
     if (mapGroupRef.value) {
       mapGroupRef.value.setAttribute("transform", event.transform.toString());
     }
     if (event.sourceEvent) {
+      isPanning.value = true;
+      hoveredCountry.value = null;
       activeRegionId.value = "";
     }
   })
@@ -216,7 +213,9 @@ function getCountryFill(country: CountryFeature): string {
       </div>
     </header>
 
-    <nav class="region-bar" aria-label="Zoom por região">
+    <nav class="region-bar" 
+    :class="{ 'drawer-open': Boolean(selectedCountry) }"    
+    aria-label="Zoom por região">
       <button
         v-for="region in REGION_PRESETS"
         :key="region.id"
@@ -560,18 +559,21 @@ function getCountryFill(country: CountryFeature): string {
   font-size: 11px;
   color: #94a3b8;
 }
-
 .country-drawer {
-  position: absolute;
-  top: 24px;
-  right: 24px;
-  bottom: 24px;
-  width: 340px;
+  position: fixed;
+  top: 84px; /* Abaixo da barra superior para nunca sobrepor nem cortar */
+  right: 20px;
+  bottom: 20px;
+  width: min(360px, calc(100vw - 40px));
+  max-height: calc(100dvh - 104px);
+  box-sizing: border-box;
+  overflow-y: auto;
   background: #ffffff;
+  border: 1px solid #e2e8f0;
   border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 16px 40px rgba(2, 6, 23, 0.35);
-  z-index: 15;
+  padding: 22px;
+  box-shadow: 0 20px 44px rgba(2, 6, 23, 0.42);
+  z-index: 30;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -580,16 +582,20 @@ function getCountryFill(country: CountryFeature): string {
 .drawer-header {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 12px;
 }
 
 .drawer-header h2 {
   margin: 0;
   font-size: 20px;
+  line-height: 1.25;
   color: #0f172a;
+  word-break: break-word;
 }
 
 .close-btn {
+  flex-shrink: 0;
   border: none;
   background: #f1f5f9;
   width: 32px;
@@ -635,25 +641,30 @@ function getCountryFill(country: CountryFeature): string {
   opacity: 0;
 }
 
-/* Responsividade Mobile: Bottom Sheet e barras deslizáveis */
+/* Responsividade Mobile: Bottom Sheet 100% dentro da viewport */
 @media (max-width: 767px) {
   .region-bar {
     left: 12px;
     right: 12px;
-    bottom: 14px;
+    bottom: max(14px, env(safe-area-inset-bottom));
     max-width: none;
+    transition: opacity 180ms ease;
+  }
+
+  .region-bar.drawer-open {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .country-drawer {
     top: auto;
     left: 12px;
     right: 12px;
-    bottom: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
     width: auto;
-    max-height: 46dvh;
+    max-height: 48dvh;
     border-radius: 20px;
     padding: 20px;
-    z-index: 25;
   }
 
   .drawer-enter-from,
