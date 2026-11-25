@@ -10,6 +10,10 @@ import {
   MAP_SURFACE_PALETTE,
 } from "../constants/mapPalette";
 import {
+  type CountryQuickInsight,
+  buildCountryQuickInsight,
+} from "../utils/countryQuickInfo";
+import {
   type CountryFeature,
   MAP_HEIGHT,
   MAP_WIDTH,
@@ -23,6 +27,7 @@ import {
 const scene = computed(() => buildMapScene());
 
 const hoveredCountry = ref<CountryFeature | null>(null);
+const mobilePeekCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
 const hoveredLevel = ref<number | null>(null);
 const activeRegionId = ref<string>("");
@@ -36,6 +41,30 @@ const mapGroupRef = ref<SVGGElement | null>(null);
 const tooltipRef = ref<HTMLDivElement | null>(null);
 
 let rafId = 0;
+
+// Contagem de países por nível (0 a 4) calculada uma única vez
+const levelCounts = computed(() => {
+  const counts: [number, number, number, number, number] = [0, 0, 0, 0, 0];
+  for (const country of scene.value.countries) {
+    const idx = country.mockLevel as 0 | 1 | 2 | 3 | 4;
+    counts[idx] += 1;
+  }
+  return counts;
+});
+
+const activeQuickCountry = computed<CountryFeature | null>(() =>
+  isMobile.value ? mobilePeekCountry.value : hoveredCountry.value,
+);
+
+const activeQuickInsight = computed<CountryQuickInsight | null>(() => {
+  const target = activeQuickCountry.value;
+  if (!target) return null;
+  return buildCountryQuickInsight(
+    target.id,
+    target.mockLevel,
+    activeTheme.value.id,
+  );
+});
 
 const shellStyles = computed(() => ({
   "--accent": activeTheme.value.accent,
@@ -74,7 +103,8 @@ const zoomBehavior = zoom<SVGSVGElement, unknown>()
       hoveredCountry.value = null;
       activeRegionId.value = "";
     }
-  }).on("end", () => {
+  })
+  .on("end", () => {
     isPanning.value = false;
   });
 
@@ -83,8 +113,12 @@ function updateViewportFlag() {
 }
 
 function handleKeyDown(event: KeyboardEvent) {
-  if (event.key === "Escape" && selectedCountry.value) {
-    closeDrawer();
+  if (event.key === "Escape") {
+    if (selectedCountry.value) {
+      closeDrawer();
+    } else if (mobilePeekCountry.value) {
+      mobilePeekCountry.value = null;
+    }
   }
 }
 
@@ -146,6 +180,7 @@ function zoomByFactor(factor: number) {
 
 function resetView() {
   selectedCountry.value = null;
+  mobilePeekCountry.value = null;
   const fallbackRegion = detectUserRegion();
   activeRegionId.value = fallbackRegion.id;
   animateTransform(computeRegionTransform(fallbackRegion));
@@ -154,6 +189,7 @@ function resetView() {
 function focusRegion(region: RegionPreset) {
   activeRegionId.value = region.id;
   selectedCountry.value = null;
+  mobilePeekCountry.value = null;
   animateTransform(computeRegionTransform(region));
 }
 
@@ -180,13 +216,30 @@ function focusCountry(country: CountryFeature) {
   );
 }
 
-function toggleSelectCountry(country: CountryFeature) {
+function handleCountryClick(country: CountryFeature) {
+  // No mobile: 1º toque mostra o card de leitura rápida; 2º toque (ou botão) abre o drawer
+  if (isMobile.value && mobilePeekCountry.value?.id !== country.id) {
+    mobilePeekCountry.value = country;
+    selectedCountry.value = null;
+    return;
+  }
+
   if (selectedCountry.value?.id === country.id) {
     closeDrawer();
     return;
   }
+
+  mobilePeekCountry.value = null;
   selectedCountry.value = country;
   focusCountry(country);
+}
+
+function openDrawerFromMobilePeek() {
+  if (!mobilePeekCountry.value) return;
+  const target = mobilePeekCountry.value;
+  mobilePeekCountry.value = null;
+  selectedCountry.value = target;
+  focusCountry(target);
 }
 
 function closeDrawer() {
@@ -202,11 +255,16 @@ function handleMouseMove(event: MouseEvent) {
 
   rafId = requestAnimationFrame(() => {
     if (!tooltipRef.value) return;
-    const padding = 180;
+    const cardWidth = 248;
+    const cardHeight = 118;
     const x =
-      clientX + padding > window.innerWidth ? clientX - 165 : clientX + 16;
+      clientX + cardWidth + 20 > window.innerWidth
+        ? clientX - cardWidth - 14
+        : clientX + 16;
     const y =
-      clientY + 70 > window.innerHeight ? clientY - 56 : clientY + 16;
+      clientY + cardHeight + 20 > window.innerHeight
+        ? clientY - cardHeight - 12
+        : clientY + 16;
 
     tooltipRef.value.style.transform = `translate3d(${x}px, ${y}px, 0)`;
   });
@@ -225,6 +283,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   }
   return (
     hoveredCountry.value?.id === country.id ||
+    mobilePeekCountry.value?.id === country.id ||
     selectedCountry.value?.id === country.id
   );
 }
@@ -252,7 +311,55 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </div>
     </header>
 
-    <!-- Barra Inferior de Regiões + Legenda Interativa -->
+    <!-- Micro-card de Leitura Rápida no Mobile (1º toque) -->
+    <Transition name="peek">
+      <div
+        v-if="isMobile && mobilePeekCountry && activeQuickInsight"
+        class="mobile-peek-card"
+      >
+        <div class="quick-header">
+          <span class="quick-country">
+            <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
+            <strong>{{ mobilePeekCountry.name }}</strong>
+          </span>
+          <span
+            class="quick-level-badge"
+            :style="{ backgroundColor: getCountryFill(mobilePeekCountry) }"
+          >
+            {{ activeQuickInsight.levelLabel }}
+          </span>
+        </div>
+
+        <p class="quick-metric">{{ activeQuickInsight.headlineMetric }}</p>
+
+        <div class="quick-footer">
+          <span class="quick-trend" :class="activeQuickInsight.trend">
+            {{ activeQuickInsight.trendLabel }}
+          </span>
+          <div class="mini-meter" aria-hidden="true">
+            <span
+              v-for="(color, idx) in activeTheme.scale"
+              :key="idx"
+              class="meter-seg"
+              :class="{ filled: idx <= activeQuickInsight.level }"
+              :style="{
+                backgroundColor:
+                  idx <= activeQuickInsight.level ? color : undefined,
+              }"
+            />
+          </div>
+          <button
+            type="button"
+            class="peek-detail-btn"
+            @click="openDrawerFromMobilePeek"
+          >
+            Detalhes →
+          </button>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- Barra Inferior de Regiões + Legenda Interativa com Contagem -->
     <div
       class="bottom-controls"
       :class="{ 'drawer-open': Boolean(selectedCountry) }"
@@ -270,7 +377,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
         </button>
       </nav>
 
-      <!-- Item 1: Legenda Interativa por Nível -->
       <div
         v-if="activeTheme.id !== 'neutral'"
         class="legend-bar"
@@ -285,7 +391,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           class="legend-swatch"
           :class="{ active: hoveredLevel === levelIndex }"
           :style="{ backgroundColor: color }"
-          :aria-label="`Nível ${levelIndex + 1}`"
+          :aria-label="`Nível ${levelIndex + 1} (${levelCounts[levelIndex]} países)`"
           @mouseenter="hoveredLevel = levelIndex"
           @mouseleave="hoveredLevel = null"
           @click="
@@ -293,10 +399,13 @@ function isCountryHighlighted(country: CountryFeature): boolean {
           "
         />
         <span class="legend-label">Maior</span>
+        <span v-if="hoveredLevel !== null" class="legend-count">
+          Nível {{ hoveredLevel + 1 }} • {{ levelCounts[hoveredLevel] }} países
+        </span>
       </div>
     </div>
 
-    <!-- Item 3: Controles Manuais de Zoom -->
+    <!-- Controles Manuais de Zoom -->
     <div
       class="zoom-controls"
       :class="{ 'drawer-open': Boolean(selectedCountry) }"
@@ -358,7 +467,10 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             'has-focus':
               !isPanning &&
               Boolean(
-                hoveredCountry || selectedCountry || hoveredLevel !== null,
+                hoveredCountry ||
+                  mobilePeekCountry ||
+                  selectedCountry ||
+                  hoveredLevel !== null,
               ),
             'level-filter': hoveredLevel !== null,
           }"
@@ -369,6 +481,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             v-memo="[
               getCountryFill(country),
               selectedCountry?.id === country.id,
+              mobilePeekCountry?.id === country.id,
               hoveredCountry?.id === country.id,
               hoveredLevel,
               activeTheme.id,
@@ -377,7 +490,9 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             :style="{ fill: getCountryFill(country) }"
             class="country-path"
             :class="{
-              selected: selectedCountry?.id === country.id,
+              selected:
+                selectedCountry?.id === country.id ||
+                mobilePeekCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               highlighted: isCountryHighlighted(country),
               critical:
@@ -385,11 +500,11 @@ function isCountryHighlighted(country: CountryFeature): boolean {
             }"
             @mouseenter="hoveredCountry = country"
             @mouseleave="hoveredCountry = null"
-            @click="toggleSelectCountry(country)"
+            @click="handleCountryClick(country)"
           />
         </g>
 
-        <!-- Item 4: Rótulos Dinâmicos (Semantic Zoom k >= 2.1) -->
+        <!-- Rótulos Dinâmicos sem colisão -->
         <g
           class="labels-layer"
           :class="{ visible: showSemanticLabels && !isPanning }"
@@ -408,8 +523,8 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 
         <!-- Sinalizador no país selecionado -->
         <g
-          v-if="selectedCountry"
-          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`"
+          v-if="selectedCountry || mobilePeekCountry"
+          :transform="`translate(${(selectedCountry ?? mobilePeekCountry)!.centroid[0]}, ${(selectedCountry ?? mobilePeekCountry)!.centroid[1]})`"
           class="radar-marker"
         >
           <circle r="4" class="radar-ring" />
@@ -418,23 +533,50 @@ function isCountryHighlighted(country: CountryFeature): boolean {
       </g>
     </svg>
 
-    <!-- Tooltip flutuante -->
+    <!-- Tooltip de Leitura Rápida (Desktop) -->
     <div
-      v-show="hoveredCountry && !isPanning && !isMobile"
+      v-show="hoveredCountry && activeQuickInsight && !isPanning && !isMobile"
       ref="tooltipRef"
       class="tooltip"
     >
-      <div v-if="hoveredCountry" class="tooltip-title">
-        <span
-          class="tooltip-swatch"
-          :style="{ backgroundColor: getCountryFill(hoveredCountry) }"
-        />
-        <strong>{{ hoveredCountry.name }}</strong>
-      </div>
-      <span class="tooltip-hint">Clique para aproximar</span>
+      <template v-if="hoveredCountry && activeQuickInsight">
+        <div class="quick-header">
+          <span class="quick-country">
+            <span class="quick-flag">{{ activeQuickInsight.flag }}</span>
+            <strong>{{ hoveredCountry.name }}</strong>
+          </span>
+          <span
+            v-if="activeQuickInsight.isTrending && activeTheme.id !== 'neutral'"
+            class="trending-pill"
+          >
+            ⚡ Em alta
+          </span>
+        </div>
+
+        <p class="quick-metric">{{ activeQuickInsight.headlineMetric }}</p>
+
+        <div class="quick-footer">
+          <span class="quick-trend" :class="activeQuickInsight.trend">
+            {{ activeQuickInsight.trendLabel }}
+          </span>
+          <div class="mini-meter" aria-hidden="true">
+            <span
+              v-for="(color, idx) in activeTheme.scale"
+              :key="idx"
+              class="meter-seg"
+              :class="{ filled: idx <= activeQuickInsight.level }"
+              :style="{
+                backgroundColor:
+                  idx <= activeQuickInsight.level ? color : undefined,
+              }"
+            />
+          </div>
+          <span class="level-tag">{{ activeQuickInsight.levelLabel }}</span>
+        </div>
+      </template>
     </div>
 
-    <!-- Drawer / Bottom Sheet -->
+    <!-- Drawer lateral / Bottom Sheet -->
     <Transition name="drawer">
       <aside v-if="selectedCountry" class="country-drawer">
         <div class="drawer-header">
@@ -506,7 +648,7 @@ function isCountryHighlighted(country: CountryFeature): boolean {
 }
 
 .countries-layer.level-filter .country-path {
-  opacity: 0.24;
+  opacity: 0.22;
 }
 
 .country-path {
@@ -553,7 +695,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   stroke-opacity: 1;
 }
 
-/* Item 4: Rótulos Dinâmicos (Semantic Zoom) */
 .labels-layer {
   opacity: 0;
   pointer-events: none;
@@ -654,7 +795,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   display: none;
 }
 
-/* Item 1: Legenda Interativa */
 .legend-bar {
   padding: 7px 14px;
   gap: 6px;
@@ -666,6 +806,16 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.4px;
+}
+
+.legend-count {
+  margin-left: 4px;
+  padding-left: 8px;
+  border-left: 1px solid #cbd5e1;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f172a;
+  white-space: nowrap;
 }
 
 .legend-swatch {
@@ -686,7 +836,6 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
 }
 
-/* Item 3: Controles Manuais de Zoom */
 .zoom-controls {
   position: absolute;
   right: 20px;
@@ -767,43 +916,164 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   border: 1.5px solid #ffffff;
 }
 
+/* Tooltip de Leitura Rápida (3 segundos) */
 .tooltip {
   position: fixed;
   top: 0;
   left: 0;
+  width: 248px;
   pointer-events: none;
   z-index: 20;
-  background: #0f172a;
+  background: rgba(15, 23, 42, 0.96);
   color: #f8fafc;
-  padding: 9px 13px;
-  border-radius: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
   font-size: 13px;
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  border: 1px solid #334155;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  gap: 8px;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
   will-change: transform;
 }
 
-.tooltip-title {
+.quick-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.quick-country {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.2;
 }
 
-.tooltip-swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
-  flex-shrink: 0;
+.quick-flag {
+  font-size: 16px;
+  line-height: 1;
 }
 
-.tooltip-hint {
+.trending-pill {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border: 1px solid rgba(250, 204, 21, 0.4);
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quick-metric {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  line-height: 1.35;
+}
+
+.quick-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.quick-trend {
   font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quick-trend.worsening {
+  color: #fb7185;
+}
+
+.quick-trend.improving {
+  color: #34d399;
+}
+
+.quick-trend.stable {
   color: #94a3b8;
 }
 
+.mini-meter {
+  display: flex;
+  gap: 3px;
+  flex: 1;
+  max-width: 72px;
+}
+
+.meter-seg {
+  height: 5px;
+  flex: 1;
+  border-radius: 2px;
+  background: rgba(148, 163, 184, 0.25);
+}
+
+.level-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+/* Mobile Peek Card (1º toque no celular) */
+.mobile-peek-card {
+  position: fixed;
+  top: 72px;
+  left: 12px;
+  right: 12px;
+  z-index: 22;
+  background: rgba(15, 23, 42, 0.96);
+  color: #f8fafc;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  box-shadow: 0 12px 28px rgba(2, 6, 23, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.quick-level-badge {
+  color: #0f172a;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.peek-detail-btn {
+  border: none;
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.peek-enter-active,
+.peek-leave-active {
+  transition:
+    transform 200ms ease,
+    opacity 180ms ease;
+}
+
+.peek-enter-from,
+.peek-leave-to {
+  transform: translateY(-10px);
+  opacity: 0;
+}
+
+/* Drawer / Bottom Sheet */
 .country-drawer {
   position: fixed;
   top: 84px;
