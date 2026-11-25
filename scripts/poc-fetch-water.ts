@@ -141,7 +141,9 @@ async function runWaterFetch() {
   await sleep(650);
   const urbanMap = await fetchIndicatorSeries("SH.H2O.BASW.UR.ZS");
   await sleep(650);
-  const sanitationMap = await fetchIndicatorSeries("SH.STA.BASS.ZS");
+  const sanitationSafeMap = await fetchIndicatorSeries("SH.STA.SMSS.ZS"); // Com tratamento
+  await sleep(650);
+  const sanitationBasicMap = await fetchIndicatorSeries("SH.STA.BASS.ZS"); // Fallback básico
   await sleep(650);
   const stressMap = await fetchIndicatorSeries("ER.H2O.FWST.ZS");
 
@@ -174,60 +176,64 @@ async function runWaterFetch() {
     const year = Number(latest.date);
 
     // Extrai valores mais recentes dos 3 indicadores complementares
-    const ruralLatest = ruralMap.get(iso3)?.[0];
-    const urbanLatest = urbanMap.get(iso3)?.[0];
-    const sanitationLatest = sanitationMap.get(iso3)?.[0];
-    const stressLatest = stressMap.get(iso3)?.[0];
+   // Extrai valores mais recentes dos 3 indicadores complementares
+   const ruralLatest = ruralMap.get(iso3)?.[0];
+   const urbanLatest = urbanMap.get(iso3)?.[0];
+   const sanitationSafeLatest = sanitationSafeMap.get(iso3)?.[0];
+   const sanitationBasicLatest = sanitationBasicMap.get(iso3)?.[0];
+   const sanitationLatest = sanitationSafeLatest ?? sanitationBasicLatest;
+   const isSanitationSafe = Boolean(sanitationSafeLatest);
+   const stressLatest = stressMap.get(iso3)?.[0];
 
-    const ruralUrbanPt =
-      ruralLatest && urbanLatest
-        ? `${formatPctPt(ruralLatest.value!)} / ${formatPctPt(urbanLatest.value!)}`
-        : ruralLatest
-          ? `${formatPctPt(ruralLatest.value!)} (rural)`
-          : "—";
+   const ruralUrbanPt =
+     ruralLatest && urbanLatest
+       ? `${formatPctPt(ruralLatest.value!)} / ${formatPctPt(urbanLatest.value!)}`
+       : ruralLatest
+         ? `${formatPctPt(ruralLatest.value!)} (rural)`
+         : "—";
 
-    const ruralUrbanEn =
-      ruralLatest && urbanLatest
-        ? `${formatPctEn(ruralLatest.value!)} / ${formatPctEn(urbanLatest.value!)}`
-        : ruralLatest
-          ? `${formatPctEn(ruralLatest.value!)} (rural)`
-          : "—";
+   const ruralUrbanEn =
+     ruralLatest && urbanLatest
+       ? `${formatPctEn(ruralLatest.value!)} / ${formatPctEn(urbanLatest.value!)}`
+       : ruralLatest
+         ? `${formatPctEn(ruralLatest.value!)} (rural)`
+         : "—";
 
-    const metricsPt = [
-      {
-        label: "Rural vs. Urbana",
-        value: ruralUrbanPt,
-        source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
-      },
-      {
-        label: "Saneamento básico",
-        value: sanitationLatest ? formatPctPt(sanitationLatest.value!) : "—",
-        source: `JMP (${sanitationLatest?.date ?? year})`,
-      },
-      {
-        label: "Estresse hídrico",
-        value: stressLatest ? formatPctPt(stressLatest.value!) : "—",
-        source: `FAO (${stressLatest?.date ?? year})`,
-      },
-    ];
+   const metricsPt = [
+     {
+       label: "Rural vs. Urbana",
+       value: ruralUrbanPt,
+       source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
+     },
+     {
+       label: isSanitationSafe ? "Saneamento seguro" : "Saneamento básico",
+       value: sanitationLatest ? formatPctPt(sanitationLatest.value!) : "—",
+       source: `JMP (${sanitationLatest?.date ?? year})`,
+     },
+     {
+       label: "Estresse hídrico",
+       value: stressLatest ? formatPctPt(stressLatest.value!) : "—",
+       source: `FAO (${stressLatest?.date ?? year})`,
+     },
+   ];
 
-    const metricsEn = [
-      {
-        label: "Rural vs. Urban",
-        value: ruralUrbanEn,
-        source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
-      },
-      {
-        label: "Basic sanitation",
-        value: sanitationLatest ? formatPctEn(sanitationLatest.value!) : "—",
-        source: `JMP (${sanitationLatest?.date ?? year})`,
-      },
-      {
-        label: "Water stress",
-        value: stressLatest ? formatPctEn(stressLatest.value!) : "—",
-        source: `FAO (${stressLatest?.date ?? year})`,
-      },
-    ];
+   const metricsEn = [
+     {
+       label: "Rural vs. Urban",
+       value: ruralUrbanEn,
+       source: `JMP (${ruralLatest?.date ?? urbanLatest?.date ?? year})`,
+     },
+     {
+       label: isSanitationSafe ? "Safe sanitation" : "Basic sanitation",
+       value: sanitationLatest ? formatPctEn(sanitationLatest.value!) : "—",
+       source: `JMP (${sanitationLatest?.date ?? year})`,
+     },
+     {
+       label: "Water stress",
+       value: stressLatest ? formatPctEn(stressLatest.value!) : "—",
+       source: `FAO (${stressLatest?.date ?? year})`,
+     },
+   ];
 
     const headlinePt =
       metricType === "safely_managed"
