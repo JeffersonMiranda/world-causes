@@ -12,7 +12,7 @@ const emit = defineEmits<{
   (e: "select", cause: GlobalCause): void;
 }>();
 
-const { t, locale } = useI18n();
+const { t } = useI18n();
 const scrollContainerRef = ref<HTMLDivElement | null>(null);
 
 function handleSelectCause(cause: GlobalCause, event: MouseEvent) {
@@ -42,92 +42,32 @@ function toggleLocale(next: SupportedLocale) {
 <template>
   <header class="causes-dock-wrapper">
     <div class="causes-dock">
-      <button
-        type="button"
-        class="nav-arrow left"
-        aria-label="Scroll left"
-        @click="scrollMenu(-1)"
-      >
+      <button type="button" class="nav-arrow left" aria-label="Scroll left" @click="scrollMenu(-1)">
         ‹
       </button>
 
-      <div
-        ref="scrollContainerRef"
-        class="causes-track"
-        role="tablist"
-      >
-        <button
-          v-for="cause in GLOBAL_CAUSES"
-          :key="cause.id"
-          type="button"
-          role="tab"
-          :aria-selected="props.activeCause.id === cause.id"
-          class="cause-chip"
-          :class="{ active: props.activeCause.id === cause.id }"
-          :style="{ '--chip-accent': cause.accent }"
-          @click="handleSelectCause(cause, $event)"
-        >
+      <div ref="scrollContainerRef" class="causes-track" role="tablist">
+        <button v-for="cause in GLOBAL_CAUSES" :key="cause.id" type="button" role="tab"
+          :aria-selected="props.activeCause.id === cause.id" class="cause-chip"
+          :class="{ active: props.activeCause.id === cause.id }" :style="{ '--chip-accent': cause.accent }"
+          @click="handleSelectCause(cause, $event)">
           <span class="icon-badge">
-            <svg
-              viewBox="0 0 24 24"
-              width="16"
-              height="16"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.1"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-            >
-              <path
-                v-for="(d, idx) in cause.iconPaths"
-                :key="idx"
-                :d="d"
-              />
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path v-for="(d, idx) in cause.iconPaths" :key="idx" :d="d" />
             </svg>
           </span>
           <span class="cause-label">{{ t(`causes.${cause.id}.label`) }}</span>
         </button>
       </div>
 
-      <button
-        type="button"
-        class="nav-arrow right"
-        aria-label="Scroll right"
-        @click="scrollMenu(1)"
-      >
+      <button type="button" class="nav-arrow right" aria-label="Scroll right" @click="scrollMenu(1)">
         ›
       </button>
-
-      <div
-        class="lang-switcher"
-        role="group"
-        :aria-label="t('ui.switchLanguage')"
-      >
-        <button
-          type="button"
-          class="lang-btn"
-          :class="{ active: locale === 'pt' }"
-          @click="toggleLocale('pt')"
-        >
-          PT
-        </button>
-        <button
-          type="button"
-          class="lang-btn"
-          :class="{ active: locale === 'en' }"
-          @click="toggleLocale('en')"
-        >
-          EN
-        </button>
-      </div>
     </div>
 
     <div class="cause-subtitle-pill">
-      <span
-        class="subtitle-dot"
-        :style="{ backgroundColor: props.activeCause.accent }"
-      />
+      <span class="subtitle-dot" :style="{ backgroundColor: props.activeCause.accent }" />
       <span>{{ t(`causes.${props.activeCause.id}.tagline`) }}</span>
     </div>
   </header>

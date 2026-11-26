@@ -31,7 +31,11 @@ const emit = defineEmits<{
   resetView: [];
 }>();
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
+
+function setLocale(nextLocale: "pt" | "en") {
+  locale.value = nextLocale;
+}
 </script>
 
 <template>
@@ -66,6 +70,17 @@ const { t } = useI18n();
     <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
       @search-state-change="emit('searchStateChange', $event)"
       @overlay-state-change="emit('overlayStateChange', $event)" @select-country="emit('selectCountry', $event)" />
+
+    <div class="locale-bar" role="group" aria-label="Language selector">
+      <button type="button" class="locale-btn" :class="{ active: locale === 'pt' }" :aria-pressed="locale === 'pt'"
+        @click="setLocale('pt')">
+        PT
+      </button>
+      <button type="button" class="locale-btn" :class="{ active: locale === 'en' }" :aria-pressed="locale === 'en'"
+        @click="setLocale('en')">
+        EN
+      </button>
+    </div>
   </div>
 
   <div class="zoom-controls" :class="{ 'drawer-open': isDrawerOpen }" role="group">
@@ -97,7 +112,8 @@ const { t } = useI18n();
 }
 
 .region-bar,
-.legend-bar {
+.legend-bar,
+.locale-bar {
   pointer-events: auto;
   display: flex;
   align-items: center;
@@ -112,8 +128,42 @@ const { t } = useI18n();
   scrollbar-width: none;
 }
 
-.region-bar::-webkit-scrollbar {
+.region-bar::-webkit-scrollbar,
+.legend-bar::-webkit-scrollbar,
+.locale-bar::-webkit-scrollbar {
   display: none;
+}
+
+.locale-bar {
+  gap: 2px;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.locale-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #475569;
+  cursor: pointer;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+  line-height: 1;
+}
+
+.locale-btn:hover:not(.active) {
+  background: rgba(148, 163, 184, 0.2);
+  color: #0f172a;
+}
+
+.locale-btn.active {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .legend-bar {
