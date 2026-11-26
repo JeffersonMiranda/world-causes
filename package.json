@@ -12,13 +12,13 @@
 		"lint": "biome lint .",
 		"format": "biome format --write .",
 		"check": "biome check --write .",
-    "fetch-hunger": "npx tsx scripts/poc-fetch-hunger",
-    "fetch-energy": "npx tsx scripts/poc-fetch-energy",
-    "fetch-water": "npx tsx scripts/poc-fetch-water",
-    "fetch-forests": "npx tsx scripts/poc-fetch-forests",
-    "fetch-climate": "npx tsx scripts/poc-fetch-climate",
-    "fetch-education": "npx tsx scripts/poc-fetch-education",
-    "fetch-health": "npx tsx scripts/poc-fetch-health"
+		"fetch-hunger": "npx tsx scripts/poc-fetch-hunger",
+		"fetch-energy": "npx tsx scripts/poc-fetch-energy",
+		"fetch-water": "npx tsx scripts/poc-fetch-water",
+		"fetch-forests": "npx tsx scripts/poc-fetch-forests",
+		"fetch-climate": "npx tsx scripts/poc-fetch-climate",
+		"fetch-education": "npx tsx scripts/poc-fetch-education",
+		"fetch-health": "npx tsx scripts/poc-fetch-health"
 	},
 	"dependencies": {
 		"d3-ease": "^3.0.2",
