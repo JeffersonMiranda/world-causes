@@ -242,6 +242,22 @@ function handleMouseMove(event: MouseEvent) {
   if (isMobile.value) return;
   tooltipComponentRef.value?.updatePosition(event.clientX, event.clientY);
 }
+
+function selectRandomCountry() {
+  const candidates = scene.value.countries.filter((c) => {
+    const id = c.id.padStart(3, "0");
+    return (
+      countryInsightsMap.value.get(c.id)?.hasData &&
+      c.id !== selectedCountry.value?.id
+    );
+  });
+  const pool = candidates.length > 0 ? candidates : scene.value.countries;
+  if (pool.length === 0) return;
+
+  const next = pool[Math.floor(Math.random() * pool.length)]!;
+  selectAndFocusCountry(next);
+}
+
 </script>
 
 <template>
@@ -259,11 +275,11 @@ function handleMouseMove(event: MouseEvent) {
       @toggle-level="
         hoveredLevel = hoveredLevel === $event ? null : $event
         " @search-state-change="isSearchModalOpen = $event" @overlay-state-change="
-        (open) => {
-          isOverlayBlockingMap = open;
-          if (open) hoveredCountry = null;
-        }
-      " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
+          (open) => {
+            isOverlayBlockingMap = open;
+            if (open) hoveredCountry = null;
+          }
+        " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
       @reset-view="resetView" />
 
     <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
@@ -292,12 +308,12 @@ function handleMouseMove(event: MouseEvent) {
             activeCause.id,
             locale,
           ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
-              'no-data': !getInsight(country).hasData,
-              selected: selectedCountry?.id === country.id,
-              hovered: hoveredCountry?.id === country.id,
-              highlighted: isCountryHighlighted(country),
-              critical: getInsight(country).level === 4,
-            }" @mouseenter="!isMobile && (hoveredCountry = country)" @mouseleave="!isMobile && (hoveredCountry = null)"
+            'no-data': !getInsight(country).hasData,
+            selected: selectedCountry?.id === country.id,
+            hovered: hoveredCountry?.id === country.id,
+            highlighted: isCountryHighlighted(country),
+            critical: getInsight(country).level === 4,
+          }" @mouseenter="!isMobile && (hoveredCountry = country)" @mouseleave="!isMobile && (hoveredCountry = null)"
             @click="handleCountryClick(country)" />
         </g>
 
@@ -324,7 +340,8 @@ function handleMouseMove(event: MouseEvent) {
 
     <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
       :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
-        " @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
+        " @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @random-country="selectRandomCountry"
+      @close="closeDrawer" />
   </div>
 </template>
 

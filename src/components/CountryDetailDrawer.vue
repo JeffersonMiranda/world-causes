@@ -17,6 +17,7 @@ const emit = defineEmits<{
   close: [];
   prevCountry: [];
   nextCountry: [];
+  randomCountry: [];
 }>();
 
 const { t, locale, tm } = useI18n();
@@ -44,7 +45,6 @@ watch(
   { immediate: true },
 );
 
-// Ao trocar de país pelas setas ‹ ›, volta ao topo do scroll sem fechar o modo atual
 watch(
   () => props.insight?.displayName,
   () => {
@@ -66,7 +66,6 @@ function handleTouchStart(event: TouchEvent) {
   const touch = event.touches[0];
   if (!touch) return;
 
-  // Só inicia o gesto de arraste vertical se o scroll interno estiver no topo
   const scrollTop = drawerRef.value?.scrollTop ?? 0;
   if (scrollTop > 4) return;
 
@@ -84,12 +83,10 @@ function handleTouchMove(event: TouchEvent) {
   const deltaY = touch.clientY - touchStartY;
   const deltaX = touch.clientX - touchStartX;
 
-  // Ignora se for um gesto predominantemente horizontal
   if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(dragOffsetY.value) < 6) {
     return;
   }
 
-  // Limita o arraste para cima para evitar esticar além do necessário
   dragOffsetY.value = Math.max(-120, deltaY);
 }
 
@@ -100,10 +97,8 @@ function handleTouchEnd() {
   dragOffsetY.value = 0;
 
   if (delta <= -45) {
-    // Arrastou para cima -> expande
     sheetState.value = "full";
   } else if (delta >= 55) {
-    // Arrastou para baixo -> recolhe se estiver full, ou fecha se já estiver peek
     if (sheetState.value === "full") {
       sheetState.value = "peek";
       if (drawerRef.value) drawerRef.value.scrollTop = 0;
@@ -313,17 +308,17 @@ onUnmounted(() => {
       @touchend="handleTouchEnd">
       <!-- Alça de arraste visível apenas no mobile -->
       <button type="button" class="mobile-drag-handle" :aria-label="sheetState === 'peek'
-          ? locale === 'pt'
-            ? 'Expandir detalhes'
-            : 'Expand details'
-          : locale === 'pt'
-            ? 'Recolher detalhes'
-            : 'Collapse details'
+        ? locale === 'pt'
+          ? 'Expandir detalhes'
+          : 'Expand details'
+        : locale === 'pt'
+          ? 'Recolher detalhes'
+          : 'Collapse details'
         " @click="toggleSheetExpand">
         <span class="drag-pill" />
       </button>
 
-      <!-- Cabeçalho com navegação lateral no mobile e botão de fechar -->
+      <!-- Cabeçalho alinhado à esquerda com bandeira maior -->
       <header class="drawer-header">
         <div class="drawer-title-group">
           <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-lg" />
@@ -399,7 +394,7 @@ onUnmounted(() => {
           </div>
         </section>
 
-        <!-- Blocos expandidos (no Desktop sempre visíveis; no Mobile aparecem ao expandir) -->
+        <!-- Blocos expandidos (Estado 3 no mobile / sempre visível no desktop) -->
         <div class="expandable-content">
           <!-- Subcards de Indicadores Complementares -->
           <section v-if="insight.metrics?.length" class="metrics-section">
@@ -468,14 +463,19 @@ onUnmounted(() => {
                   <span class="metric-source">{{ metric.source }}</span>
                 </div>
 
-                <strong class="metric-value">{{ metric.value }}</strong>
-                <span class="metric-label">{{ metric.label }}</span>
+                <div class="metric-body">
+                  <span class="metric-label">{{ metric.label }}</span>
+                  <span class="metric-source-inline">{{ metric.source }}</span>
+                </div>
 
-                <div v-if="extractSinglePct(metric.value) !== null" class="metric-mini-bar" aria-hidden="true">
-                  <div class="metric-mini-fill" :style="{
-                    width: `${extractSinglePct(metric.value)}%`,
-                    backgroundColor: activeCause.accent,
-                  }" />
+                <div class="metric-right">
+                  <strong class="metric-value">{{ metric.value }}</strong>
+                  <div v-if="extractSinglePct(metric.value) !== null" class="metric-mini-bar" aria-hidden="true">
+                    <div class="metric-mini-fill" :style="{
+                      width: `${extractSinglePct(metric.value)}%`,
+                      backgroundColor: activeCause.accent,
+                    }" />
+                  </div>
                 </div>
               </article>
             </div>
@@ -487,7 +487,7 @@ onUnmounted(() => {
               <div class="status-main">
                 <span class="status-caption">{{
                   t("ui.currentSituation")
-                  }}</span>
+                }}</span>
                 <div class="status-badge-row">
                   <span class="status-dot-lg" :style="{
                     backgroundColor:
@@ -504,7 +504,7 @@ onUnmounted(() => {
               <div class="trend-box">
                 <span class="status-caption">{{
                   t("ui.recentDirection")
-                  }}</span>
+                }}</span>
                 <span class="trend-pill" :class="insight.trend">
                   <svg v-if="insight.trend === 'improving'" viewBox="0 0 24 24" width="12" height="12" fill="none"
                     stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
@@ -528,10 +528,10 @@ onUnmounted(() => {
                 current: idx === insight.level,
                 previewing: previewStepIndex === idx,
               }" :title="levelLabels[idx]" :style="{
-                  backgroundColor: color,
-                  opacity:
-                    idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
-                }" @mouseenter="previewStepIndex = idx" @mouseleave="previewStepIndex = null" @click="
+                backgroundColor: color,
+                opacity:
+                  idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
+              }" @mouseenter="previewStepIndex = idx" @mouseleave="previewStepIndex = null" @click="
                   previewStepIndex = previewStepIndex === idx ? null : idx
                   " />
             </div>
@@ -592,6 +592,19 @@ onUnmounted(() => {
               </strong>
             </div>
           </section>
+
+          <!-- Rodapé Fixo de Exploração Rápida no Mobile (Estado 3) -->
+          <footer class="mobile-sheet-footer">
+            <button type="button" class="sheet-nav-pill" @click="emit('prevCountry')">
+              ‹ {{ locale === "pt" ? "Anterior" : "Previous" }}
+            </button>
+            <button type="button" class="sheet-nav-pill random" @click="emit('randomCountry')">
+              🎲 {{ locale === "pt" ? "Aleatório" : "Random" }}
+            </button>
+            <button type="button" class="sheet-nav-pill" @click="emit('nextCountry')">
+              {{ locale === "pt" ? "Próximo" : "Next" }} ›
+            </button>
+          </footer>
         </div>
       </template>
 
@@ -639,7 +652,9 @@ onUnmounted(() => {
 .mobile-drag-handle,
 .mobile-only-flex,
 .mobile-peek-badge,
-.mobile-peek-footer {
+.mobile-peek-footer,
+.mobile-sheet-footer,
+.metric-source-inline {
   display: none;
 }
 
@@ -660,15 +675,16 @@ onUnmounted(() => {
 .drawer-title-group {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   min-width: 0;
+  flex: 1;
 }
 
 .rect-flag-lg {
-  width: 46px;
-  height: 32px;
+  width: 54px;
+  height: 38px;
   object-fit: cover;
-  border-radius: 6px;
+  border-radius: 7px;
   box-shadow:
     0 3px 8px rgba(15, 23, 42, 0.16),
     0 0 0 1px rgba(15, 23, 42, 0.14);
@@ -677,7 +693,7 @@ onUnmounted(() => {
 }
 
 .drawer-flag {
-  font-size: 32px;
+  font-size: 38px;
   line-height: 1;
   flex-shrink: 0;
 }
@@ -685,13 +701,18 @@ onUnmounted(() => {
 .drawer-title-text {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  gap: 3px;
+  text-align: left;
+  gap: 4px;
   min-width: 0;
+  flex: 1;
 }
 
 .drawer-header h2 {
   margin: 0;
+  width: 100%;
+  text-align: left;
   font-size: 20px;
   font-weight: 800;
   line-height: 1.15;
@@ -869,6 +890,7 @@ onUnmounted(() => {
   font-weight: 800;
   line-height: 1.35;
   color: #0f172a;
+  text-align: left;
 }
 
 /* Subcard de Situação Atual + Degraus Interativos */
@@ -999,7 +1021,7 @@ onUnmounted(() => {
   color: #64748b;
 }
 
-/* Subcards de Indicadores Complementares */
+/* Subcards de Indicadores Complementares (Desktop: 3 colunas) */
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1034,6 +1056,14 @@ onUnmounted(() => {
   gap: 4px;
 }
 
+.metric-body {
+  display: contents;
+}
+
+.metric-right {
+  display: contents;
+}
+
 .metric-icon-badge {
   width: 24px;
   height: 24px;
@@ -1043,6 +1073,7 @@ onUnmounted(() => {
   justify-content: center;
   background: #f1f5f9;
   color: #334155;
+  flex-shrink: 0;
 }
 
 .metric-icon-badge.food {
@@ -1180,7 +1211,7 @@ onUnmounted(() => {
     bottom: max(10px, env(safe-area-inset-bottom));
     width: auto;
     border-radius: 24px;
-    padding: 8px 16px 16px;
+    padding: 8px 16px 14px;
     gap: 10px;
     transition:
       max-height 280ms cubic-bezier(0.16, 1, 0.3, 1),
@@ -1280,6 +1311,104 @@ onUnmounted(() => {
 
   .country-drawer.sheet-peek .expandable-content {
     display: none;
+  }
+
+  /* Estado 3 Mobile: Lista horizontal compacta para os 3 subcards */
+  .metrics-grid {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .metric-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+  }
+
+  .metric-card-top .metric-source {
+    display: none;
+  }
+
+  .metric-icon-badge {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+  }
+
+  .metric-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+    gap: 2px;
+    min-width: 0;
+    flex: 1;
+  }
+
+  .metric-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+  }
+
+  .metric-source-inline {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: #64748b;
+  }
+
+  .metric-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+    min-width: 72px;
+  }
+
+  .metric-value {
+    margin-top: 0;
+    font-size: 14px;
+    text-align: right;
+  }
+
+  .metric-mini-bar {
+    width: 64px;
+    margin-top: 0;
+  }
+
+  /* Rodapé fixo de navegação rápida dentro do Full Sheet */
+  .mobile-sheet-footer {
+    position: sticky;
+    bottom: -14px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    padding: 10px 0 4px;
+    margin-top: 2px;
+    background: linear-gradient(to top,
+        #f1f5f9 78%,
+        rgba(241, 245, 249, 0) 100%);
+  }
+
+  .sheet-nav-pill {
+    border: 1px solid #cbd5e1;
+    background: #ffffff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 9px 6px;
+    border-radius: 12px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+
+  .sheet-nav-pill.random {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #ffffff;
   }
 
   .drawer-enter-from,
