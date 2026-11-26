@@ -103,6 +103,7 @@ function getMetricIconType(
   | "energy"
   | "nature"
   | "education"
+  | "health"
   | "default" {
   const lower = label.toLowerCase();
 
@@ -127,9 +128,20 @@ function getMetricIconType(
     lower.includes("poluído") ||
     lower.includes("polluted") ||
     lower.includes("fora da escola") ||
-    lower.includes("out of school")
+    lower.includes("out of school") ||
+    lower.includes("mortalidade") ||
+    lower.includes("mortality")
   ) {
     return "stress";
+  }
+
+  if (
+    lower.includes("vacina") ||
+    lower.includes("immunization") ||
+    lower.includes("médico") ||
+    lower.includes("physician")
+  ) {
+    return "health";
   }
 
   if (
@@ -407,6 +419,14 @@ onUnmounted(() => {
                       d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
                     <path d="M10 2c1 .5 2 2 2 5" />
                   </svg>
+
+                  <svg v-else-if="getMetricIconType(metric.label) === 'health'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path
+                      d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                  </svg>
+
                   <svg v-else-if="getMetricIconType(metric.label) === 'energy'" viewBox="0 0 24 24" width="13"
                     height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                     stroke-linejoin="round">
@@ -876,6 +896,11 @@ onUnmounted(() => {
 .metric-icon-badge.energy {
   background: #fef9c3;
   color: #a16207;
+}
+
+.metric-icon-badge.health {
+  background: #ffe4e6;
+  color: #e11d48;
 }
 
 .metric-icon-badge.rural {

@@ -126,7 +126,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     ],
   },
   {
-    id: "health-care",
+    id: "basic-health",
     label: "Saúde Básica",
     tagline: "Hospitais, vacinas e atendimento médico essencial",
     accent: "#ec4899",

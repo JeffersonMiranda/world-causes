@@ -1,0 +1,4426 @@
+{
+  "causeId": "basic-health",
+  "source": "WHO / UNICEF (World Bank API)",
+  "countries": {
+    "100": {
+      "level": 1,
+      "rawValue": 75.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "75.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "104": {
+      "level": 3,
+      "rawValue": 67.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "67.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "32.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "71.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.8 / 1k pop.",
+          "source": "WHO (2019)"
+        }
+      ]
+    },
+    "108": {
+      "level": 3,
+      "rawValue": 63.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "63.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "30.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "112": {
+      "level": 2,
+      "rawValue": 74.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.7 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "116": {
+      "level": 2,
+      "rawValue": 70.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "16.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "83.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2019)"
+        }
+      ]
+    },
+    "120": {
+      "level": 3,
+      "rawValue": 64,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "40.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "77.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "124": {
+      "level": 0,
+      "rawValue": 82.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.8 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "140": {
+      "level": 4,
+      "rawValue": 57.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "58.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "42.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "144": {
+      "level": 1,
+      "rawValue": 77.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "5.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "148": {
+      "level": 4,
+      "rawValue": 55.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "55.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "56.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "68.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "152": {
+      "level": 0,
+      "rawValue": 81.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "81.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "5.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "156": {
+      "level": 1,
+      "rawValue": 78,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "170": {
+      "level": 1,
+      "rawValue": 77.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "10.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.5 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "178": {
+      "level": 3,
+      "rawValue": 66,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "27.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "78.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "180": {
+      "level": 3,
+      "rawValue": 62.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "56.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "65.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "188": {
+      "level": 0,
+      "rawValue": 81,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "9.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.7 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "191": {
+      "level": 1,
+      "rawValue": 78.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "192": {
+      "level": 1,
+      "rawValue": 78.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "6.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "9.5 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "196": {
+      "level": 0,
+      "rawValue": 81.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "203": {
+      "level": 0,
+      "rawValue": 80,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.4 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "204": {
+      "level": 3,
+      "rawValue": 61,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "45.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "63.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "208": {
+      "level": 0,
+      "rawValue": 82.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "82.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.5 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "214": {
+      "level": 2,
+      "rawValue": 73.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "73.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "27.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "87.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "218": {
+      "level": 1,
+      "rawValue": 77.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "77.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "10.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "70.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.3 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 72.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "72.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.6 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "226": {
+      "level": 3,
+      "rawValue": 63.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "63.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "47.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "68.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "231": {
+      "level": 3,
+      "rawValue": 67.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "34.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "73.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "232": {
+      "level": 2,
+      "rawValue": 68.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "24.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "233": {
+      "level": 1,
+      "rawValue": 79.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "79.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "81.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "242": {
+      "level": 3,
+      "rawValue": 67.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "67.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "23.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "246": {
+      "level": 0,
+      "rawValue": 82.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.6 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "250": {
+      "level": 0,
+      "rawValue": 83,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "262": {
+      "level": 3,
+      "rawValue": 66.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "43.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "77.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "266": {
+      "level": 2,
+      "rawValue": 68.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "25.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "61.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "268": {
+      "level": 2,
+      "rawValue": 74.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.6 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "270": {
+      "level": 3,
+      "rawValue": 66.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "32.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "80.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "275": {
+      "level": 2,
+      "rawValue": 69.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "69.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "17.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "88.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.2 / 1k pop.",
+          "source": "WHO (2018)"
+        }
+      ]
+    },
+    "276": {
+      "level": 0,
+      "rawValue": 80.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "288": {
+      "level": 3,
+      "rawValue": 65.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "65.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "27.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "300": {
+      "level": 0,
+      "rawValue": 81.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "6.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "304": {
+      "level": 2,
+      "rawValue": 70.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "70.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "—",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "320": {
+      "level": 2,
+      "rawValue": 72.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "17.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "81.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.3 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "324": {
+      "level": 3,
+      "rawValue": 60.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "60.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "59.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "63.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "328": {
+      "level": 2,
+      "rawValue": 70.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "70.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "23.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.4 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "332": {
+      "level": 3,
+      "rawValue": 65.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "65.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "39.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "60.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "340": {
+      "level": 2,
+      "rawValue": 73,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "75.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.5 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "348": {
+      "level": 1,
+      "rawValue": 76.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "352": {
+      "level": 0,
+      "rawValue": 82.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 72.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "23.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.7 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "360": {
+      "level": 2,
+      "rawValue": 71.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "15.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "78.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.5 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "364": {
+      "level": 1,
+      "rawValue": 77.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "10.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.8 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "368": {
+      "level": 2,
+      "rawValue": 72.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "20.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "90.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.0 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "372": {
+      "level": 0,
+      "rawValue": 83,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.9 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "376": {
+      "level": 0,
+      "rawValue": 83.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.8 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "380": {
+      "level": 0,
+      "rawValue": 84,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "384": {
+      "level": 3,
+      "rawValue": 62.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "44.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "77.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "388": {
+      "level": 2,
+      "rawValue": 71.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "71.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "16.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.5 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "392": {
+      "level": 0,
+      "rawValue": 84,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "398": {
+      "level": 2,
+      "rawValue": 74.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "74.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.8 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "400": {
+      "level": 1,
+      "rawValue": 78,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "404": {
+      "level": 3,
+      "rawValue": 63.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "63.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "34.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "408": {
+      "level": 2,
+      "rawValue": 73.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "73.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "13.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "410": {
+      "level": 0,
+      "rawValue": 83.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "414": {
+      "level": 0,
+      "rawValue": 84.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "84.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.3 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "417": {
+      "level": 2,
+      "rawValue": 72.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "85.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.6 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "418": {
+      "level": 2,
+      "rawValue": 69.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "69.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "27.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "67.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "422": {
+      "level": 1,
+      "rawValue": 77.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "77.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "15.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "49.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.7 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "426": {
+      "level": 4,
+      "rawValue": 57.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "56.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "428": {
+      "level": 1,
+      "rawValue": 76.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.4 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "430": {
+      "level": 3,
+      "rawValue": 62.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "63.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "83.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "434": {
+      "level": 2,
+      "rawValue": 71.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "71.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "440": {
+      "level": 1,
+      "rawValue": 77.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "442": {
+      "level": 0,
+      "rawValue": 83.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "450": {
+      "level": 3,
+      "rawValue": 63.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "63.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "43.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "60.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "454": {
+      "level": 3,
+      "rawValue": 67.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "38.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "458": {
+      "level": 1,
+      "rawValue": 76.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "93.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "466": {
+      "level": 3,
+      "rawValue": 60.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "60.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "47.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "82.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "478": {
+      "level": 2,
+      "rawValue": 68.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "30.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "484": {
+      "level": 1,
+      "rawValue": 75.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "75.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "78.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "496": {
+      "level": 2,
+      "rawValue": 72.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "11.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "498": {
+      "level": 2,
+      "rawValue": 71.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "15.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "499": {
+      "level": 1,
+      "rawValue": 77.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "81.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.8 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "504": {
+      "level": 1,
+      "rawValue": 75.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "75.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.7 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "508": {
+      "level": 3,
+      "rawValue": 63.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "63.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "43.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "70.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "512": {
+      "level": 0,
+      "rawValue": 80.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "80.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.0 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "516": {
+      "level": 3,
+      "rawValue": 67.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "36.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "74.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "524": {
+      "level": 2,
+      "rawValue": 70.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "70.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "22.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "528": {
+      "level": 0,
+      "rawValue": 82,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "540": {
+      "level": 1,
+      "rawValue": 78.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "—",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "548": {
+      "level": 2,
+      "rawValue": 71.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "71.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2019)"
+        }
+      ]
+    },
+    "554": {
+      "level": 0,
+      "rawValue": 82,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "558": {
+      "level": 1,
+      "rawValue": 75.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "75.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "9.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2023)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.7 / 1k pop.",
+          "source": "WHO (2018)"
+        }
+      ]
+    },
+    "562": {
+      "level": 3,
+      "rawValue": 61.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "65.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "86.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "566": {
+      "level": 4,
+      "rawValue": 54.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "54.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "69.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "67.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "578": {
+      "level": 0,
+      "rawValue": 83.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "586": {
+      "level": 3,
+      "rawValue": 67.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "48.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "87.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.2 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "591": {
+      "level": 1,
+      "rawValue": 79.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "79.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "72.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "598": {
+      "level": 3,
+      "rawValue": 66.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "31.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "42.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "600": {
+      "level": 2,
+      "rawValue": 74,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "80.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "604": {
+      "level": 1,
+      "rawValue": 77.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "11.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "80.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.7 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "608": {
+      "level": 2,
+      "rawValue": 69.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "69.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "21.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "71.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.8 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "616": {
+      "level": 1,
+      "rawValue": 78.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "620": {
+      "level": 0,
+      "rawValue": 82.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "624": {
+      "level": 3,
+      "rawValue": 64.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "42.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "68.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "626": {
+      "level": 3,
+      "rawValue": 67.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "34.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "83.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.8 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "630": {
+      "level": 0,
+      "rawValue": 81.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "—",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "—",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "634": {
+      "level": 0,
+      "rawValue": 82.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "642": {
+      "level": 1,
+      "rawValue": 76.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "6.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "79.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "643": {
+      "level": 2,
+      "rawValue": 73.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "73.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "646": {
+      "level": 2,
+      "rawValue": 68,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "29.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "682": {
+      "level": 1,
+      "rawValue": 79,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "79.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "686": {
+      "level": 2,
+      "rawValue": 68.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "28.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "688": {
+      "level": 1,
+      "rawValue": 76,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "694": {
+      "level": 3,
+      "rawValue": 62,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "54.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "702": {
+      "level": 0,
+      "rawValue": 83.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.8 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "703": {
+      "level": 1,
+      "rawValue": 78.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "5.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.7 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "704": {
+      "level": 2,
+      "rawValue": 74.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.1 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "705": {
+      "level": 0,
+      "rawValue": 82.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "1.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "90.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.4 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "706": {
+      "level": 4,
+      "rawValue": 59,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "59.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "65.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "70.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "710": {
+      "level": 3,
+      "rawValue": 66.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "66.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "24.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "74.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.8 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "716": {
+      "level": 3,
+      "rawValue": 63.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "63.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "62.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "724": {
+      "level": 0,
+      "rawValue": 83.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "728": {
+      "level": 4,
+      "rawValue": 57.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "57.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "71.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "73.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.0 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "729": {
+      "level": 3,
+      "rawValue": 66.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "66.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "42.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "39.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "740": {
+      "level": 2,
+      "rawValue": 73.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "69.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "748": {
+      "level": 3,
+      "rawValue": 64.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "42.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "84.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.6 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "752": {
+      "level": 0,
+      "rawValue": 84.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "84.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.4 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "756": {
+      "level": 0,
+      "rawValue": 84.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.5 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "760": {
+      "level": 2,
+      "rawValue": 72.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "72.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "17.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "73.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.5 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "762": {
+      "level": 2,
+      "rawValue": 71.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "23.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.9 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "764": {
+      "level": 1,
+      "rawValue": 76.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.5 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "768": {
+      "level": 3,
+      "rawValue": 62.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "34.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "90.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "780": {
+      "level": 2,
+      "rawValue": 73.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "73.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "17.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.2 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "784": {
+      "level": 0,
+      "rawValue": 83.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "96.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.0 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "788": {
+      "level": 1,
+      "rawValue": 76.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "9.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.3 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "792": {
+      "level": 1,
+      "rawValue": 77.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "77.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "795": {
+      "level": 2,
+      "rawValue": 70.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "30.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.9 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "800": {
+      "level": 2,
+      "rawValue": 68.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "35.9 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "804": {
+      "level": 2,
+      "rawValue": 74.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "7.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "88.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.5 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "807": {
+      "level": 1,
+      "rawValue": 76.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "89.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.9 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "818": {
+      "level": 2,
+      "rawValue": 71.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "71.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "20.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.7 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "826": {
+      "level": 0,
+      "rawValue": 81.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "4.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "834": {
+      "level": 3,
+      "rawValue": 67.2,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "67.2 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "28.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "83.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "840": {
+      "level": 1,
+      "rawValue": 78.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "5.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.7 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "854": {
+      "level": 3,
+      "rawValue": 61.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "43.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "858": {
+      "level": 1,
+      "rawValue": 78.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "6.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.7 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "860": {
+      "level": 2,
+      "rawValue": 72.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "72.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "90.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.8 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 72.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "72.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "21.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "62.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "887": {
+      "level": 2,
+      "rawValue": 69.4,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "69.4 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "33.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "42.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "894": {
+      "level": 3,
+      "rawValue": 66.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "34.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "004": {
+      "level": 3,
+      "rawValue": 66.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "48.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "59.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.3 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "008": {
+      "level": 1,
+      "rawValue": 79.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "79.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.9 / 1k pop.",
+          "source": "WHO (2020)"
+        }
+      ]
+    },
+    "012": {
+      "level": 1,
+      "rawValue": 76.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "76.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "19.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "92.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.7 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "024": {
+      "level": 3,
+      "rawValue": 64.8,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64.8 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "32.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "64.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "032": {
+      "level": 1,
+      "rawValue": 77.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "77.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.0 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "75.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.1 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "051": {
+      "level": 1,
+      "rawValue": 78.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "94.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.4 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "036": {
+      "level": 0,
+      "rawValue": 83.1,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.1 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "93.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "4.1 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "040": {
+      "level": 0,
+      "rawValue": 82,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "2.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "85.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "5.5 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "031": {
+      "level": 2,
+      "rawValue": 74.6,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "74.6 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "51.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.2 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "044": {
+      "level": 2,
+      "rawValue": 74.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "74.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "11.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "90.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "050": {
+      "level": 2,
+      "rawValue": 74.9,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "74.9 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "24.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.7 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "056": {
+      "level": 0,
+      "rawValue": 82.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "3.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "97.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "3.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "084": {
+      "level": 2,
+      "rawValue": 73.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "10.8 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "88.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.1 / 1k pop.",
+          "source": "WHO (2018)"
+        }
+      ]
+    },
+    "064": {
+      "level": 2,
+      "rawValue": 73.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "73.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "13.7 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "98.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.6 / 1k pop.",
+          "source": "WHO (2022)"
+        }
+      ]
+    },
+    "068": {
+      "level": 2,
+      "rawValue": 68.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "68.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "14.2 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "59.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.3 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "070": {
+      "level": 1,
+      "rawValue": 78,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "5.5 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "79.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.6 / 1k pop.",
+          "source": "WHO (2019)"
+        }
+      ]
+    },
+    "072": {
+      "level": 2,
+      "rawValue": 69.3,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "69.3 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "32.1 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "95.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "076": {
+      "level": 1,
+      "rawValue": 76,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.0 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "12.3 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "91.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "2.4 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    },
+    "096": {
+      "level": 1,
+      "rawValue": 75.5,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "75.5 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "8.6 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "99.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "1.9 / 1k pop.",
+          "source": "WHO (2021)"
+        }
+      ]
+    },
+    "090": {
+      "level": 2,
+      "rawValue": 70.7,
+      "metricType": "life_expectancy",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70.7 years life expectancy (2024)",
+      "metrics": [
+        {
+          "label": "Infant mortality",
+          "value": "16.4 / 1k births",
+          "source": "UNICEF (2024)"
+        },
+        {
+          "label": "Child immunization",
+          "value": "87.0%",
+          "source": "WHO (2024)"
+        },
+        {
+          "label": "Physicians available",
+          "value": "0.2 / 1k pop.",
+          "source": "WHO (2023)"
+        }
+      ]
+    }
+  }
+}
