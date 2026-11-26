@@ -34,6 +34,7 @@ const RAW_RUNTIME_STATE =
           ["@types/d3-selection", "npm:3.0.12"],\
           ["@types/d3-transition", "npm:3.0.9"],\
           ["@types/d3-zoom", "npm:3.0.9"],\
+          ["@types/geojson", "npm:0.0.32"],\
           ["@types/node", "npm:24.19.2"],\
           ["@types/topojson-client", "npm:3.1.5"],\
           ["@types/topojson-specification", "npm:1.0.5"],\
@@ -45,6 +46,7 @@ const RAW_RUNTIME_STATE =
           ["d3-selection", "npm:3.0.1"],\
           ["d3-transition", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.0.2"],\
           ["d3-zoom", "npm:3.0.1"],\
+          ["geojson", "npm:0.5.0"],\
           ["jsdom", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:31.0.1"],\
           ["topojson-client", "npm:3.1.0"],\
           ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"],\
@@ -651,6 +653,13 @@ const RAW_RUNTIME_STATE =
       }]\
     ]],\
     ["@types/geojson", [\
+      ["npm:0.0.32", {\
+        "packageLocation": "../../../.yarn/berry/cache/@types-geojson-npm-0.0.32-89d8134051-10c0.zip/node_modules/@types/geojson/",\
+        "packageDependencies": [\
+          ["@types/geojson", "npm:0.0.32"]\
+        ],\
+        "linkType": "HARD"\
+      }],\
       ["npm:7946.0.16", {\
         "packageLocation": "../../../.yarn/berry/cache/@types-geojson-npm-7946.0.16-7a73d95991-10c0.zip/node_modules/@types/geojson/",\
         "packageDependencies": [\
@@ -1424,6 +1433,15 @@ const RAW_RUNTIME_STATE =
         "packageDependencies": [\
           ["fsevents", "patch:fsevents@npm%3A2.3.3#optional!builtin<compat/fsevents>::version=2.3.3&hash=df0bf1"],\
           ["node-gyp", "npm:13.1.0"]\
+        ],\
+        "linkType": "HARD"\
+      }]\
+    ]],\
+    ["geojson", [\
+      ["npm:0.5.0", {\
+        "packageLocation": "../../../.yarn/berry/cache/geojson-npm-0.5.0-c4ee7ae15e-10c0.zip/node_modules/geojson/",\
+        "packageDependencies": [\
+          ["geojson", "npm:0.5.0"]\
         ],\
         "linkType": "HARD"\
       }]\
@@ -2466,6 +2484,7 @@ const RAW_RUNTIME_STATE =
           ["@types/d3-selection", "npm:3.0.12"],\
           ["@types/d3-transition", "npm:3.0.9"],\
           ["@types/d3-zoom", "npm:3.0.9"],\
+          ["@types/geojson", "npm:0.0.32"],\
           ["@types/node", "npm:24.19.2"],\
           ["@types/topojson-client", "npm:3.1.5"],\
           ["@types/topojson-specification", "npm:1.0.5"],\
@@ -2477,6 +2496,7 @@ const RAW_RUNTIME_STATE =
           ["d3-selection", "npm:3.0.1"],\
           ["d3-transition", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:3.0.2"],\
           ["d3-zoom", "npm:3.0.1"],\
+          ["geojson", "npm:0.5.0"],\
           ["jsdom", "virtual:12090bf886932530191de4c3f4602207911339622d4a173a0e3bd34bf23dbea1d301aea32131abaad6365906419a4e93d62079ea74f3701d86ccc81a2b8536e2#npm:31.0.1"],\
           ["topojson-client", "npm:3.1.0"],\
           ["typescript", "patch:typescript@npm%3A6.0.3#optional!builtin<compat/typescript>::version=6.0.3&hash=5786d5"],\

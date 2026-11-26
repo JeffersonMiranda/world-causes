@@ -509,6 +509,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@types/geojson@npm:^0":
+  version: 0.0.32
+  resolution: "@types/geojson@npm:0.0.32"
+  checksum: 10c0/fb2ad12adf99589a9683eff3de46cc83e8efe88e81be113b3f7592cec7fa511e1572b8a93889a8f60a63ee1d887184e67d0c4a70a77ca30c1831a925bebc9915
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:^24.19.2":
   version: 24.19.2
   resolution: "@types/node@npm:24.19.2"
@@ -1103,6 +1110,13 @@ __metadata:
   dependencies:
     node-gyp: "npm:latest"
   conditions: os=darwin
+  languageName: node
+  linkType: hard
+
+"geojson@npm:^0.5.0":
+  version: 0.5.0
+  resolution: "geojson@npm:0.5.0"
+  checksum: 10c0/d7fd376c201933dea1307b7c08032f249f73b9399d6287211f6a523d0efa9260caf2a38319f55075682d53dc4cb4c52b9f9c845f2fd03bef9832903f16177ab0
   languageName: node
   linkType: hard
 
@@ -2045,6 +2059,7 @@ __metadata:
     "@types/d3-selection": "npm:^3.0.12"
     "@types/d3-transition": "npm:^3.0.9"
     "@types/d3-zoom": "npm:^3.0.9"
+    "@types/geojson": "npm:^0"
     "@types/node": "npm:^24.19.2"
     "@types/topojson-client": "npm:^3.1.5"
     "@types/topojson-specification": "npm:^1.0.5"
@@ -2056,6 +2071,7 @@ __metadata:
     d3-selection: "npm:^3.0.1"
     d3-transition: "npm:^3.0.2"
     d3-zoom: "npm:^3.0.1"
+    geojson: "npm:^0.5.0"
     jsdom: "npm:^31.0.1"
     topojson-client: "npm:^3.1.0"
     typescript: "npm:~6.0.3"
