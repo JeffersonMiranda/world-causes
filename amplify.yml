@@ -3,7 +3,7 @@ frontend:
   phases:
     preBuild:
       commands:
-        - nvm use 22 || nvm install 22
+        - nvm use 24 || nvm install 24
         - yarn install --frozen-lockfile
     build:
       commands:
