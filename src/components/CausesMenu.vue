@@ -2,7 +2,6 @@
 import { ref } from "vue";
 import { useI18n } from "vue-i18n";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
-import { setAppLocale, type SupportedLocale } from "../i18n";
 
 const props = defineProps<{
   activeCause: GlobalCause;
@@ -32,10 +31,6 @@ function scrollMenu(direction: -1 | 1) {
     left: direction * 240,
     behavior: "smooth",
   });
-}
-
-function toggleLocale(next: SupportedLocale) {
-  setAppLocale(next);
 }
 </script>
 
@@ -189,40 +184,6 @@ function toggleLocale(next: SupportedLocale) {
   background: rgba(255, 255, 255, 0.22);
 }
 
-.lang-switcher {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: 999px;
-  padding: 2px;
-  margin-left: 8px;
-  border-left: 1px solid rgba(255, 255, 255, 0.12);
-  flex-shrink: 0;
-}
-
-.lang-btn {
-  border: none;
-  background: transparent;
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 800;
-  padding: 5px 9px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    background-color 150ms ease,
-    color 150ms ease;
-}
-
-.lang-btn:hover {
-  color: #ffffff;
-}
-
-.lang-btn.active {
-  background: #ffffff;
-  color: #0f172a;
-}
-
 .cause-subtitle-pill {
   pointer-events: auto;
   display: inline-flex;
@@ -252,6 +213,24 @@ function toggleLocale(next: SupportedLocale) {
     gap: 6px;
   }
 
+  .causes-dock {
+    padding: 4px 6px;
+  }
+
+  .causes-track {
+    -webkit-mask-image: linear-gradient(to right,
+        transparent 0,
+        #000 8px,
+        #000 calc(100% - 22px),
+        transparent 100%);
+    mask-image: linear-gradient(to right,
+        transparent 0,
+        #000 8px,
+        #000 calc(100% - 22px),
+        transparent 100%);
+    padding-right: 20px;
+  }
+
   .nav-arrow {
     display: none;
   }
@@ -267,10 +246,7 @@ function toggleLocale(next: SupportedLocale) {
   }
 
   .cause-subtitle-pill {
-    font-size: 11px;
-    padding: 4px 12px;
-    max-width: 94vw;
-    text-align: center;
+    display: none;
   }
 }
 </style>

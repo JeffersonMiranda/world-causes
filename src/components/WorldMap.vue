@@ -352,10 +352,10 @@ function handleMouseMove(event: MouseEvent) {
 
 <style scoped>
 .map-shell {
-  position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100dvh;
+  height: 100vh;
+  position: relative;
   background: var(--ocean-bg);
   overflow: hidden;
   font-family: system-ui, -apple-system, sans-serif;
