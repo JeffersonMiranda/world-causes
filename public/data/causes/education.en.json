@@ -1,0 +1,4010 @@
+{
+  "causeId": "education",
+  "source": "UNESCO Institute for Statistics (World Bank API)",
+  "countries": {
+    "100": {
+      "level": 1,
+      "rawValue": 89.1,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "89.1% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "5.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.5%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "104": {
+      "level": 2,
+      "rawValue": 64.1,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64.1% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "93.5%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    },
+    "108": {
+      "level": 4,
+      "rawValue": 27.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "27.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "71.3%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "26.5%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.5%",
+          "source": "UNESCO (2025)"
+        }
+      ]
+    },
+    "112": {
+      "level": 0,
+      "rawValue": 95.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "95.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.9%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "116": {
+      "level": 3,
+      "rawValue": 58.8,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "58.8% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "71.9%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "120": {
+      "level": 3,
+      "rawValue": 46,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "46.0% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "124": {
+      "level": 0,
+      "rawValue": 99.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "99.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "5.0%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.8%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "140": {
+      "level": 4,
+      "rawValue": 12.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "12.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "42.4%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "144": {
+      "level": 0,
+      "rawValue": 91,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "91.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "92.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "9.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "148": {
+      "level": 4,
+      "rawValue": 18.9,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "18.9% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "30.6%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "24.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "152": {
+      "level": 1,
+      "rawValue": 88.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "88.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.9%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "170": {
+      "level": 2,
+      "rawValue": 77.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "77.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "95.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "7.3%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2020)"
+        }
+      ]
+    },
+    "180": {
+      "level": 3,
+      "rawValue": 55.5,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "55.5% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "68.5%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.8%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "188": {
+      "level": 1,
+      "rawValue": 82.4,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "82.4% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "191": {
+      "level": 0,
+      "rawValue": 92.4,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "92.4% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "192": {
+      "level": 1,
+      "rawValue": 84.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.7%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "8.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "196": {
+      "level": 0,
+      "rawValue": 95.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.4%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.7%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "203": {
+      "level": 0,
+      "rawValue": 90.5,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "90.5% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "204": {
+      "level": 3,
+      "rawValue": 46.6,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "46.6% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "51.4%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "9.6%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "208": {
+      "level": 0,
+      "rawValue": 90.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "90.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "214": {
+      "level": 2,
+      "rawValue": 70.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "70.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "94.0%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "218": {
+      "level": 1,
+      "rawValue": 84.7,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.7% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "93.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.7%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.7%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 61.8,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "61.8% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "89.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "8.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.3%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "231": {
+      "level": 4,
+      "rawValue": 30.8,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "30.8% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "60.5%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "22.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.3%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "232": {
+      "level": 3,
+      "rawValue": 41.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "41.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "40.4%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    },
+    "233": {
+      "level": 0,
+      "rawValue": 94.4,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "94.4% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "242": {
+      "level": 0,
+      "rawValue": 98.1,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "98.1% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "246": {
+      "level": 0,
+      "rawValue": 96.1,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96.1% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "250": {
+      "level": 0,
+      "rawValue": 94.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "94.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "262": {
+      "level": 4,
+      "rawValue": 37.8,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "37.8% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        }
+      ]
+    },
+    "268": {
+      "level": 0,
+      "rawValue": 95.9,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "95.9% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "6.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "270": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "gross_secondary",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100.0% secondary school enrollment coverage (2021)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "51.6%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "16.9%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "275": {
+      "level": 1,
+      "rawValue": 87.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "87.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "9.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.4%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "276": {
+      "level": 1,
+      "rawValue": 85.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "85.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "288": {
+      "level": 3,
+      "rawValue": 57.2,
+      "metricType": "net_secondary",
+      "year": 2019,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57.2% of youth enrolled in secondary school (2019)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "76.5%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.9%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "300": {
+      "level": 0,
+      "rawValue": 93.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "93.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "320": {
+      "level": 3,
+      "rawValue": 43.8,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "43.8% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "82.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "8.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.1%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "324": {
+      "level": 4,
+      "rawValue": 32.2,
+      "metricType": "net_secondary",
+      "year": 2014,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "32.2% of youth enrolled in secondary school (2014)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2014)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "14.7%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.7%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "328": {
+      "level": 1,
+      "rawValue": 91.4,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "91.4% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "85.6%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "18.0%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "340": {
+      "level": 3,
+      "rawValue": 43.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "43.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "88.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "26.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "348": {
+      "level": 1,
+      "rawValue": 89.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "89.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.8%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "352": {
+      "level": 0,
+      "rawValue": 91.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "91.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "7.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 79.6,
+      "metricType": "gross_secondary",
+      "year": 2025,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "79.6% secondary school enrollment coverage (2025)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "78.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "360": {
+      "level": 1,
+      "rawValue": 78.7,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "78.7% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "96.0%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.9%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.3%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "364": {
+      "level": 1,
+      "rawValue": 81.4,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "81.4% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "88.9%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "372": {
+      "level": 0,
+      "rawValue": 98.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.8%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.9%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "376": {
+      "level": 0,
+      "rawValue": 98.6,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98.6% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.9%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "380": {
+      "level": 0,
+      "rawValue": 94.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.3%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "384": {
+      "level": 3,
+      "rawValue": 40.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "40.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "50.0%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "12.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "388": {
+      "level": 2,
+      "rawValue": 74,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.5%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "392": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100.0% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.3%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "398": {
+      "level": 0,
+      "rawValue": 99.8,
+      "metricType": "net_secondary",
+      "year": 2019,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "99.8% of youth enrolled in secondary school (2019)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "7.9%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.9%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "400": {
+      "level": 2,
+      "rawValue": 62.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "62.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "94.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "404": {
+      "level": 2,
+      "rawValue": 84.3,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "84.3% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "32.9%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "410": {
+      "level": 0,
+      "rawValue": 98,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98.0% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "414": {
+      "level": 1,
+      "rawValue": 86.5,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "86.5% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "96.5%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.4%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "417": {
+      "level": 1,
+      "rawValue": 84.4,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "84.4% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.0%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "418": {
+      "level": 2,
+      "rawValue": 60,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "60.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "75.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "10.4%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "422": {
+      "level": 3,
+      "rawValue": 63.8,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "63.8% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "92.0%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "22.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.2%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "426": {
+      "level": 3,
+      "rawValue": 41.4,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "41.4% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "90.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "32.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "428": {
+      "level": 0,
+      "rawValue": 93.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "93.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "430": {
+      "level": 4,
+      "rawValue": 15.7,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "15.7% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "38.3%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.3%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "440": {
+      "level": 0,
+      "rawValue": 98.4,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "98.4% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "442": {
+      "level": 1,
+      "rawValue": 83.6,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "83.6% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.7%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "450": {
+      "level": 4,
+      "rawValue": 29.8,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "29.8% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "74.7%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.0%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "454": {
+      "level": 4,
+      "rawValue": 34.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "70.2%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.1%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.7%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "458": {
+      "level": 2,
+      "rawValue": 72.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "72.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "95.8%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "12.0%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "466": {
+      "level": 4,
+      "rawValue": 29.9,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "29.9% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "35.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "34.0%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "478": {
+      "level": 4,
+      "rawValue": 31,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "31.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "59.5%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "11.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "7.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "484": {
+      "level": 1,
+      "rawValue": 81.2,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "81.2% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "95.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "496": {
+      "level": 0,
+      "rawValue": 96.8,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "96.8% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "98.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "8.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "498": {
+      "level": 1,
+      "rawValue": 78,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "78.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.6%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "499": {
+      "level": 1,
+      "rawValue": 89.1,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "89.1% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.2%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    },
+    "504": {
+      "level": 2,
+      "rawValue": 64.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "64.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.0%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "508": {
+      "level": 4,
+      "rawValue": 19.3,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "19.3% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "61.7%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.0%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.0%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "512": {
+      "level": 0,
+      "rawValue": 96.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.3%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "5.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "516": {
+      "level": 2,
+      "rawValue": 82,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "82.0% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "87.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "9.1%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "524": {
+      "level": 2,
+      "rawValue": 61.9,
+      "metricType": "net_secondary",
+      "year": 2019,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61.9% of youth enrolled in secondary school (2019)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "68.7%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.8%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.7%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "528": {
+      "level": 0,
+      "rawValue": 93.2,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "93.2% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "548": {
+      "level": 3,
+      "rawValue": 48.9,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "48.9% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "88.0%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "7.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "554": {
+      "level": 0,
+      "rawValue": 96.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "558": {
+      "level": 2,
+      "rawValue": 70.2,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70.2% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "6.7%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.9%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "562": {
+      "level": 4,
+      "rawValue": 20.1,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "20.1% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "35.6%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "40.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "566": {
+      "level": 3,
+      "rawValue": 46.9,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "46.9% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "70.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "24.3%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "0.3%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "578": {
+      "level": 0,
+      "rawValue": 95.6,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95.6% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.4%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "586": {
+      "level": 4,
+      "rawValue": 37.4,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "37.4% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "58.9%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "17.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "1.9%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "591": {
+      "level": 2,
+      "rawValue": 63.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "63.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "96.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "7.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "598": {
+      "level": 4,
+      "rawValue": 32.4,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "32.4% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "87.0%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.0%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "0.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "600": {
+      "level": 2,
+      "rawValue": 79.1,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "79.1% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "94.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "13.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.5%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "604": {
+      "level": 1,
+      "rawValue": 89.3,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "89.3% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "93.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.4%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "608": {
+      "level": 2,
+      "rawValue": 65.6,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "65.6% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "98.5%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "11.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.0%",
+          "source": "UNESCO (2025)"
+        }
+      ]
+    },
+    "616": {
+      "level": 0,
+      "rawValue": 94.1,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "94.1% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "620": {
+      "level": 0,
+      "rawValue": 94.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "94.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.6%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "626": {
+      "level": 2,
+      "rawValue": 62.7,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "62.7% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "69.4%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "6.9%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "630": {
+      "level": 2,
+      "rawValue": 75.9,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "75.9% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "13.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "634": {
+      "level": 0,
+      "rawValue": 99.6,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99.6% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2020)"
+        }
+      ]
+    },
+    "642": {
+      "level": 1,
+      "rawValue": 82.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "82.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.2%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "15.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "643": {
+      "level": 0,
+      "rawValue": 90.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "90.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.9%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.9%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "646": {
+      "level": 4,
+      "rawValue": 35.9,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "35.9% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "78.8%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.0%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "682": {
+      "level": 0,
+      "rawValue": 96.4,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96.4% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "686": {
+      "level": 4,
+      "rawValue": 37.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "37.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "50.4%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "24.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "688": {
+      "level": 0,
+      "rawValue": 92.1,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "92.1% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.3%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.4%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "694": {
+      "level": 3,
+      "rawValue": 41.8,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "41.8% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "43.6%",
+          "source": "UNESCO (2019)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.6%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "702": {
+      "level": 0,
+      "rawValue": 99.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "99.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.7%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.2%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.2%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "703": {
+      "level": 1,
+      "rawValue": 84.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "84.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.7%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "704": {
+      "level": 1,
+      "rawValue": 93.4,
+      "metricType": "gross_secondary",
+      "year": 2022,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "93.4% secondary school enrollment coverage (2022)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "96.1%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.9%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "705": {
+      "level": 0,
+      "rawValue": 95.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "95.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.4%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "706": {
+      "level": 4,
+      "rawValue": 3.3,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.3% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "54.1%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "0.0%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "710": {
+      "level": 2,
+      "rawValue": 71.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "71.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "91.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "6.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "724": {
+      "level": 0,
+      "rawValue": 96.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "96.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.7%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.6%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "728": {
+      "level": 4,
+      "rawValue": 5.5,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.5% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "64.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        }
+      ]
+    },
+    "740": {
+      "level": 3,
+      "rawValue": 57.8,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "57.8% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2015)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "16.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.9%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "748": {
+      "level": 3,
+      "rawValue": 41.7,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "41.7% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "90.8%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.8%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "752": {
+      "level": 0,
+      "rawValue": 99.1,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "99.1% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "7.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "756": {
+      "level": 1,
+      "rawValue": 85.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "85.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.9%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "760": {
+      "level": 4,
+      "rawValue": 38.7,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "38.7% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "94.4%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "21.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "762": {
+      "level": 1,
+      "rawValue": 86.9,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "86.9% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.4%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "764": {
+      "level": 2,
+      "rawValue": 77.3,
+      "metricType": "net_secondary",
+      "year": 2015,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "77.3% of youth enrolled in secondary school (2015)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "91.1%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.8%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "768": {
+      "level": 3,
+      "rawValue": 41,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "41.0% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "72.6%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "780": {
+      "level": 0,
+      "rawValue": 95.7,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "95.7% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "7.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "784": {
+      "level": 0,
+      "rawValue": 92.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "92.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "98.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.0%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.9%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "792": {
+      "level": 1,
+      "rawValue": 87.2,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "87.2% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.3%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.1%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "795": {
+      "level": 1,
+      "rawValue": 94.6,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "94.6% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.9%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.3%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "804": {
+      "level": 1,
+      "rawValue": 85.7,
+      "metricType": "net_secondary",
+      "year": 2014,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "85.7% of youth enrolled in secondary school (2014)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2014)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "12.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.1%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "807": {
+      "level": 1,
+      "rawValue": 90.1,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "90.1% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "818": {
+      "level": 1,
+      "rawValue": 82.8,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "82.8% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "79.5%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    },
+    "826": {
+      "level": 0,
+      "rawValue": 97.1,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "97.1% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.9%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "834": {
+      "level": 4,
+      "rawValue": 26.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "26.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "78.2%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "16.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "840": {
+      "level": 0,
+      "rawValue": 92.5,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "92.5% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "4.0%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.4%",
+          "source": "UNESCO (2021)"
+        }
+      ]
+    },
+    "854": {
+      "level": 4,
+      "rawValue": 31,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "31.0% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "41.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "34.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "858": {
+      "level": 1,
+      "rawValue": 88.2,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "88.2% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "98.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.0%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "860": {
+      "level": 0,
+      "rawValue": 90.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "90.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "100.0%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.7%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 73.2,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "73.2% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.6%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        }
+      ]
+    },
+    "887": {
+      "level": 3,
+      "rawValue": 47.6,
+      "metricType": "net_secondary",
+      "year": 2016,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "47.6% of youth enrolled in secondary school (2016)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2016)"
+        }
+      ]
+    },
+    "894": {
+      "level": 3,
+      "rawValue": 56.8,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "56.8% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "71.8%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.1%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "004": {
+      "level": 3,
+      "rawValue": 50.1,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "50.1% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "37.3%",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    },
+    "008": {
+      "level": 1,
+      "rawValue": 86.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "86.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "97.7%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.1%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "012": {
+      "level": 0,
+      "rawValue": 100,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "100.0% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.6%",
+          "source": "UNESCO (2025)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "9.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "024": {
+      "level": 3,
+      "rawValue": 51.5,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "51.5% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "68.2%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "36.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.5%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "032": {
+      "level": 0,
+      "rawValue": 90.8,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "90.8% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.1%",
+          "source": "UNESCO (2020)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.7%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.0%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "051": {
+      "level": 1,
+      "rawValue": 90.9,
+      "metricType": "gross_secondary",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "90.9% secondary school enrollment coverage (2024)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.4%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "036": {
+      "level": 0,
+      "rawValue": 92.3,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "92.3% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.1%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.1%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "040": {
+      "level": 1,
+      "rawValue": 87,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "87.0% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.4%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "031": {
+      "level": 1,
+      "rawValue": 88.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "88.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "99.8%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.0%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.7%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "044": {
+      "level": 2,
+      "rawValue": 62.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "62.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "15.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.7%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "050": {
+      "level": 2,
+      "rawValue": 66.5,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "66.5% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "79.0%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "5.9%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "2.0%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "056": {
+      "level": 0,
+      "rawValue": 94.9,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "94.9% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2017)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "1.7%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "6.3%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "084": {
+      "level": 2,
+      "rawValue": 71.1,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "71.1% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "87.9%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "10.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "4.6%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "064": {
+      "level": 2,
+      "rawValue": 70.2,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "70.2% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "64.9%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "10.5%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.8%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "068": {
+      "level": 2,
+      "rawValue": 76.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "76.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "96.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "9.3%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "7.5%",
+          "source": "UNESCO (2024)"
+        }
+      ]
+    },
+    "070": {
+      "level": 1,
+      "rawValue": 87.9,
+      "metricType": "gross_secondary",
+      "year": 2023,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "87.9% secondary school enrollment coverage (2023)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.1%",
+          "source": "UNESCO (2023)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "3.2%",
+          "source": "UNESCO (2023)"
+        }
+      ]
+    },
+    "072": {
+      "level": 2,
+      "rawValue": 70.6,
+      "metricType": "gross_secondary",
+      "year": 2021,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "70.6% secondary school enrollment coverage (2021)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2021)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "0.5%",
+          "source": "UNESCO (2022)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "8.1%",
+          "source": "UNESCO (2020)"
+        }
+      ]
+    },
+    "076": {
+      "level": 1,
+      "rawValue": 81.7,
+      "metricType": "net_secondary",
+      "year": 2017,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "81.7% of youth enrolled in secondary school (2017)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "94.7%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "2.2%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "5.6%",
+          "source": "UNESCO (2022)"
+        }
+      ]
+    },
+    "096": {
+      "level": 1,
+      "rawValue": 82.6,
+      "metricType": "net_secondary",
+      "year": 2018,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "82.6% of youth enrolled in secondary school (2018)",
+      "metrics": [
+        {
+          "label": "Adult literacy",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        },
+        {
+          "label": "Children out of school",
+          "value": "3.6%",
+          "source": "UNESCO (2024)"
+        },
+        {
+          "label": "Public spending (% GDP)",
+          "value": "—",
+          "source": "UNESCO (2018)"
+        }
+      ]
+    }
+  }
+}

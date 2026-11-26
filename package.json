@@ -16,7 +16,8 @@
     "fetch-energy": "npx tsx scripts/poc-fetch-energy",
     "fetch-water": "npx tsx scripts/poc-fetch-water",
     "fetch-forests": "npx tsx scripts/poc-fetch-forests",
-    "fetch-climate": "npx tsx scripts/poc-fetch-climate"
+    "fetch-climate": "npx tsx scripts/poc-fetch-climate",
+    "fetch-education": "npx tsx scripts/poc-fetch-education"
 	},
 	"dependencies": {
 		"d3-ease": "^3.0.2",

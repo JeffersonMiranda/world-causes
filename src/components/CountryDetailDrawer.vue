@@ -95,10 +95,17 @@ function extractSinglePct(value: string): number | null {
 
 function getMetricIconType(
   label: string,
-): "rural" | "sanitation" | "stress" | "food" | "energy" | "nature" | "default" {
+):
+  | "rural"
+  | "sanitation"
+  | "stress"
+  | "food"
+  | "energy"
+  | "nature"
+  | "education"
+  | "default" {
   const lower = label.toLowerCase();
 
-  // Água Limpa (Higiene, Saneamento e Óbitos/Estresse)
   if (
     lower.includes("higiene") ||
     lower.includes("hygiene") ||
@@ -118,12 +125,22 @@ function getMetricIconType(
     lower.includes("estresse") ||
     lower.includes("stress") ||
     lower.includes("poluído") ||
-    lower.includes("polluted")
+    lower.includes("polluted") ||
+    lower.includes("fora da escola") ||
+    lower.includes("out of school")
   ) {
     return "stress";
   }
 
-  // Fim da Fome (Insegurança alimentar, Fome severa, Déficit/Anemia infantil)
+  if (
+    lower.includes("alfabetiza") ||
+    lower.includes("literacy") ||
+    lower.includes("investimento") ||
+    lower.includes("spending")
+  ) {
+    return "education";
+  }
+
   if (
     lower.includes("aliment") ||
     lower.includes("food") ||
@@ -136,7 +153,6 @@ function getMetricIconType(
     return "food";
   }
 
-  // Energia Limpa & Clima (Eletricidade, Cozinha limpa, CO₂, Metano)
   if (
     lower.includes("eletricidade") ||
     lower.includes("electricity") ||
@@ -149,7 +165,6 @@ function getMetricIconType(
     return "energy";
   }
 
-  // Florestas / Natureza (Áreas protegidas, Terra agrícola, Área florestal)
   if (
     lower.includes("protegid") ||
     lower.includes("protected") ||
@@ -161,7 +176,6 @@ function getMetricIconType(
     return "nature";
   }
 
-  // Fatia global / Global share cai aqui e usa o ícone padrão de gráfico
   return "default";
 }
 
@@ -378,6 +392,13 @@ onUnmounted(() => {
                     height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                  </svg>
+
+                  <svg v-else-if="getMetricIconType(metric.label) === 'education'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
                   </svg>
 
                   <svg v-else-if="getMetricIconType(metric.label) === 'food'" viewBox="0 0 24 24" width="13" height="13"
@@ -860,6 +881,11 @@ onUnmounted(() => {
 .metric-icon-badge.rural {
   background: #e0f2fe;
   color: #0369a1;
+}
+
+.metric-icon-badge.education {
+  background: #e0e7ff;
+  color: #4338ca;
 }
 
 .metric-icon-badge.sanitation {

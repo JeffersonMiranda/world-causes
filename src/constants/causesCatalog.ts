@@ -108,7 +108,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     ],
   },
   {
-    id: "education-all",
+    id: "education",
     label: "Educação",
     tagline: "Acesso à escola e alfabetização para todos",
     accent: "#7c3aed",
