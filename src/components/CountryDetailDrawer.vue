@@ -97,10 +97,59 @@ function getMetricIconType(
   label: string,
 ): "rural" | "sanitation" | "stress" | "food" | "energy" | "nature" | "default" {
   const lower = label.toLowerCase();
-  if (lower.includes("higiene") || lower.includes("hygiene")) return "rural";
-  if (lower.includes("saneamento") || lower.includes("sanitation"))
+
+  // Água Limpa (Higiene, Saneamento e Óbitos/Estresse)
+  if (
+    lower.includes("higiene") ||
+    lower.includes("hygiene") ||
+    lower.includes("rural") ||
+    lower.includes("urban")
+  ) {
+    return "rural";
+  }
+
+  if (lower.includes("saneamento") || lower.includes("sanitation")) {
     return "sanitation";
-  if (lower.includes("óbito") || lower.includes("deaths")) return "stress";
+  }
+
+  if (
+    lower.includes("óbito") ||
+    lower.includes("deaths") ||
+    lower.includes("estresse") ||
+    lower.includes("stress") ||
+    lower.includes("poluído") ||
+    lower.includes("polluted")
+  ) {
+    return "stress";
+  }
+
+  // Fim da Fome (Insegurança alimentar, Fome severa, Déficit/Anemia infantil)
+  if (
+    lower.includes("aliment") ||
+    lower.includes("food") ||
+    lower.includes("fome") ||
+    lower.includes("hunger") ||
+    lower.includes("infantil") ||
+    lower.includes("stunting") ||
+    lower.includes("anemia")
+  ) {
+    return "food";
+  }
+
+  // Energia Limpa & Clima (Eletricidade, Cozinha limpa, CO₂, Metano)
+  if (
+    lower.includes("eletricidade") ||
+    lower.includes("electricity") ||
+    lower.includes("cozinha") ||
+    lower.includes("cooking") ||
+    lower.includes("co₂") ||
+    lower.includes("metano") ||
+    lower.includes("methane")
+  ) {
+    return "energy";
+  }
+
+  // Florestas / Natureza (Áreas protegidas, Terra agrícola, Área florestal)
   if (
     lower.includes("protegid") ||
     lower.includes("protected") ||
@@ -108,24 +157,11 @@ function getMetricIconType(
     lower.includes("forest") ||
     lower.includes("agríc") ||
     lower.includes("agricult")
-  )
+  ) {
     return "nature";
-  if (
-    lower.includes("aliment") ||
-    lower.includes("food") ||
-    lower.includes("infantil") ||
-    lower.includes("stunting") ||
-    lower.includes("anemia")
-  )
-    return "food";
-  if (
-    lower.includes("eletricidade") ||
-    lower.includes("electricity") ||
-    lower.includes("cozinha") ||
-    lower.includes("cooking") ||
-    lower.includes("co₂")
-  )
-    return "energy";
+  }
+
+  // Fatia global / Global share cai aqui e usa o ícone padrão de gráfico
   return "default";
 }
 
@@ -922,10 +958,6 @@ onUnmounted(() => {
   transform: translateX(24px);
   opacity: 0;
 }
-
-
-
-
 
 @media (max-width: 767px) {
   .country-drawer {

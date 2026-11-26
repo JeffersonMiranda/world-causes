@@ -1,0 +1,4322 @@
+{
+  "causeId": "climate-heat",
+  "source": "EDGAR / WHO (World Bank API)",
+  "countries": {
+    "100": {
+      "level": 2,
+      "rawValue": 7.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "104": {
+      "level": 0,
+      "rawValue": 2.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "108": {
+      "level": 0,
+      "rawValue": 0.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "67.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "112": {
+      "level": 3,
+      "rawValue": 9.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "21.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "116": {
+      "level": 1,
+      "rawValue": 2.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "53.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "120": {
+      "level": 0,
+      "rawValue": 1.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "53.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "124": {
+      "level": 4,
+      "rawValue": 18.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "140": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "144": {
+      "level": 0,
+      "rawValue": 1.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "29.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "45.5%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "148": {
+      "level": 1,
+      "rawValue": 5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "74.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "152": {
+      "level": 2,
+      "rawValue": 6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "19.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "97.7%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "156": {
+      "level": 3,
+      "rawValue": 11,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "11.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "30.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "9.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "170": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "43.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "92.1%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "178": {
+      "level": 1,
+      "rawValue": 3.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "3.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "60.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "180": {
+      "level": 0,
+      "rawValue": 0.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "72.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "188": {
+      "level": 1,
+      "rawValue": 3.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "37.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.7%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "191": {
+      "level": 2,
+      "rawValue": 6.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.8%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "192": {
+      "level": 1,
+      "rawValue": 3.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "32.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "196": {
+      "level": 2,
+      "rawValue": 6.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "203": {
+      "level": 2,
+      "rawValue": 9.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.7%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "204": {
+      "level": 0,
+      "rawValue": 1.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "43.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "208": {
+      "level": 2,
+      "rawValue": 6.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "21.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "56.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "214": {
+      "level": 1,
+      "rawValue": 4.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "4.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "23.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "218": {
+      "level": 1,
+      "rawValue": 4.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "29.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "98.3%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "222": {
+      "level": 0,
+      "rawValue": 2.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "25.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "226": {
+      "level": 1,
+      "rawValue": 4.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "37.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "231": {
+      "level": 0,
+      "rawValue": 1.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "68.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "232": {
+      "level": 0,
+      "rawValue": 1.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "68.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "233": {
+      "level": 3,
+      "rawValue": 10.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "10.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "11.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "242": {
+      "level": 1,
+      "rawValue": 3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "29.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "82.8%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "246": {
+      "level": 2,
+      "rawValue": 8.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "250": {
+      "level": 1,
+      "rawValue": 5.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "78.2%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "262": {
+      "level": 0,
+      "rawValue": 2.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "54.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "266": {
+      "level": 2,
+      "rawValue": 8.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "8.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "68.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "268": {
+      "level": 1,
+      "rawValue": 5.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "21.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "270": {
+      "level": 0,
+      "rawValue": 0.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "276": {
+      "level": 2,
+      "rawValue": 8.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "8.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "89.2%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "288": {
+      "level": 0,
+      "rawValue": 1.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "37.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "300": {
+      "level": 2,
+      "rawValue": 6.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "304": {
+      "level": 3,
+      "rawValue": 11.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "11.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "8.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "80.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "320": {
+      "level": 0,
+      "rawValue": 2.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "41.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "324": {
+      "level": 0,
+      "rawValue": 2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "64.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "328": {
+      "level": 3,
+      "rawValue": 10.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "10.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "51.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "332": {
+      "level": 0,
+      "rawValue": 1.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "64.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "340": {
+      "level": 0,
+      "rawValue": 2.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "38.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "348": {
+      "level": 2,
+      "rawValue": 6.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "352": {
+      "level": 3,
+      "rawValue": 11.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "11.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "10.3%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "356": {
+      "level": 1,
+      "rawValue": 3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "8.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "19.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "360": {
+      "level": 1,
+      "rawValue": 4.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "4.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "2.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "32.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "95.6%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "364": {
+      "level": 3,
+      "rawValue": 11.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "11.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "2.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "16.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "368": {
+      "level": 2,
+      "rawValue": 9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "9.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "39.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "372": {
+      "level": 3,
+      "rawValue": 11.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "30.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.3%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "376": {
+      "level": 2,
+      "rawValue": 7.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "12.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "380": {
+      "level": 2,
+      "rawValue": 6.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "12.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "94.8%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "384": {
+      "level": 0,
+      "rawValue": 1.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "35.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "388": {
+      "level": 1,
+      "rawValue": 3.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "8.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "392": {
+      "level": 2,
+      "rawValue": 8.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "2.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "4.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "76.8%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "398": {
+      "level": 4,
+      "rawValue": 16,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "16.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "87.4%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "400": {
+      "level": 1,
+      "rawValue": 3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "404": {
+      "level": 0,
+      "rawValue": 1.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "63.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "408": {
+      "level": 1,
+      "rawValue": 3.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "3.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "410": {
+      "level": 3,
+      "rawValue": 12.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "6.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "414": {
+      "level": 4,
+      "rawValue": 35.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "35.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "417": {
+      "level": 1,
+      "rawValue": 3.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "44.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "97.4%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "418": {
+      "level": 1,
+      "rawValue": 5.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "5.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "29.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "422": {
+      "level": 1,
+      "rawValue": 3.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "3.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "426": {
+      "level": 0,
+      "rawValue": 1.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "52.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "428": {
+      "level": 2,
+      "rawValue": 6.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "89.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "430": {
+      "level": 0,
+      "rawValue": 0.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "70.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "434": {
+      "level": 3,
+      "rawValue": 13.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "13.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "27.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "440": {
+      "level": 2,
+      "rawValue": 7.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "96.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "442": {
+      "level": 3,
+      "rawValue": 11.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "7.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "68.8%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "450": {
+      "level": 0,
+      "rawValue": 1.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "71.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "454": {
+      "level": 0,
+      "rawValue": 0.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "49.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "458": {
+      "level": 2,
+      "rawValue": 9.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "9.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "7.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "90.5%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "466": {
+      "level": 0,
+      "rawValue": 2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "478": {
+      "level": 1,
+      "rawValue": 3.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "53.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "484": {
+      "level": 1,
+      "rawValue": 5.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "21.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.7%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "496": {
+      "level": 4,
+      "rawValue": 29.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "29.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "97.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "498": {
+      "level": 1,
+      "rawValue": 4.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "18.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "504": {
+      "level": 1,
+      "rawValue": 2.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "28.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "508": {
+      "level": 0,
+      "rawValue": 1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "55.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "512": {
+      "level": 4,
+      "rawValue": 25,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "25.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "23.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "516": {
+      "level": 1,
+      "rawValue": 4.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "55.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "524": {
+      "level": 0,
+      "rawValue": 1.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "49.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "528": {
+      "level": 2,
+      "rawValue": 8.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "11.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.6%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "540": {
+      "level": 4,
+      "rawValue": 18.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "18.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "3.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "—",
+          "source": "WHO (2024)"
+        }
+      ]
+    },
+    "548": {
+      "level": 0,
+      "rawValue": 1.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "43.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "554": {
+      "level": 3,
+      "rawValue": 14.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "14.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "44.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "558": {
+      "level": 1,
+      "rawValue": 2.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "55.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "562": {
+      "level": 0,
+      "rawValue": 1.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "66.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "566": {
+      "level": 0,
+      "rawValue": 1.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "50.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "578": {
+      "level": 3,
+      "rawValue": 9.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "16.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "2.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "586": {
+      "level": 0,
+      "rawValue": 2.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "47.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "591": {
+      "level": 1,
+      "rawValue": 4.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "25.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "71.6%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "598": {
+      "level": 0,
+      "rawValue": 1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "34.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "600": {
+      "level": 2,
+      "rawValue": 6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "63.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.1%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "604": {
+      "level": 1,
+      "rawValue": 3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "24.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "608": {
+      "level": 0,
+      "rawValue": 2.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "26.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "96.4%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "616": {
+      "level": 2,
+      "rawValue": 9.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "12.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "620": {
+      "level": 1,
+      "rawValue": 5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "21.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "16.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "624": {
+      "level": 0,
+      "rawValue": 1.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "72.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "626": {
+      "level": 0,
+      "rawValue": 1.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "52.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "630": {
+      "level": 1,
+      "rawValue": 5.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "5.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "8.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "3.7%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "634": {
+      "level": 4,
+      "rawValue": 56.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "56.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "642": {
+      "level": 1,
+      "rawValue": 5.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "98.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "643": {
+      "level": 4,
+      "rawValue": 17.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "17.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "5.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "16.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "91.6%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "646": {
+      "level": 0,
+      "rawValue": 0.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "56.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "682": {
+      "level": 4,
+      "rawValue": 23.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "23.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "686": {
+      "level": 0,
+      "rawValue": 1.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "38.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "694": {
+      "level": 0,
+      "rawValue": 0.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "70.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "702": {
+      "level": 3,
+      "rawValue": 12.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "12.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "6.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "703": {
+      "level": 2,
+      "rawValue": 7.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "704": {
+      "level": 2,
+      "rawValue": 5.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "5.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "19.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "705": {
+      "level": 2,
+      "rawValue": 8.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "17.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.5%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "706": {
+      "level": 0,
+      "rawValue": 1.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "78.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "710": {
+      "level": 2,
+      "rawValue": 8.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "16.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "716": {
+      "level": 0,
+      "rawValue": 1.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "41.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "724": {
+      "level": 2,
+      "rawValue": 5.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "41.1%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "729": {
+      "level": 1,
+      "rawValue": 2.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "61.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "740": {
+      "level": 2,
+      "rawValue": 5.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "25.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "748": {
+      "level": 0,
+      "rawValue": 2.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "47.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "752": {
+      "level": 1,
+      "rawValue": 5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "3.6%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "756": {
+      "level": 1,
+      "rawValue": 4.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "49.3%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "760": {
+      "level": 0,
+      "rawValue": 1.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "1.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "762": {
+      "level": 0,
+      "rawValue": 2.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "46.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "764": {
+      "level": 2,
+      "rawValue": 5.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "19.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "768": {
+      "level": 0,
+      "rawValue": 1.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "55.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "780": {
+      "level": 4,
+      "rawValue": 24.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "24.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "784": {
+      "level": 4,
+      "rawValue": 24,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "24.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.0%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "788": {
+      "level": 1,
+      "rawValue": 3.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "18.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "792": {
+      "level": 2,
+      "rawValue": 6.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "795": {
+      "level": 4,
+      "rawValue": 15.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "15.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "23.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "800": {
+      "level": 0,
+      "rawValue": 1.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "66.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "804": {
+      "level": 1,
+      "rawValue": 5.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "30.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "807": {
+      "level": 1,
+      "rawValue": 5.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "13.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "818": {
+      "level": 1,
+      "rawValue": 3.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "826": {
+      "level": 2,
+      "rawValue": 5.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "66.5%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "834": {
+      "level": 0,
+      "rawValue": 1.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "58.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "840": {
+      "level": 4,
+      "rawValue": 17.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "17.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "11.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "14.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "3.3%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "854": {
+      "level": 0,
+      "rawValue": 1.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "60.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "858": {
+      "level": 3,
+      "rawValue": 13.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "13.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "63.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "22.4%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "860": {
+      "level": 2,
+      "rawValue": 6.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "6.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "28.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "862": {
+      "level": 2,
+      "rawValue": 5.9,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "5.9 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "31.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "887": {
+      "level": 0,
+      "rawValue": 0.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "35.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "894": {
+      "level": 0,
+      "rawValue": 1.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "47.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "004": {
+      "level": 0,
+      "rawValue": 0.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "49.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "008": {
+      "level": 1,
+      "rawValue": 3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.0 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "26.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "012": {
+      "level": 1,
+      "rawValue": 5.4,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.4 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.3%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "024": {
+      "level": 0,
+      "rawValue": 1.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "49.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "032": {
+      "level": 2,
+      "rawValue": 8.2,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "8.2 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "36.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "93.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "051": {
+      "level": 1,
+      "rawValue": 3.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "22.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "036": {
+      "level": 4,
+      "rawValue": 21.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "21.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "1.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "24.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "24.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "040": {
+      "level": 2,
+      "rawValue": 7.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "7.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "11.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "85.1%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "031": {
+      "level": 2,
+      "rawValue": 5.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "25.7%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "044": {
+      "level": 1,
+      "rawValue": 4.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "18.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "050": {
+      "level": 0,
+      "rawValue": 1.3,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1.3 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "31.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "056": {
+      "level": 2,
+      "rawValue": 9.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "9.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "10.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "91.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "084": {
+      "level": 0,
+      "rawValue": 2.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "50.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "064": {
+      "level": 1,
+      "rawValue": 3.5,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "3.5 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "36.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "068": {
+      "level": 1,
+      "rawValue": 5.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": false,
+      "headlineMetric": "5.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "41.6%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "070": {
+      "level": 2,
+      "rawValue": 8.7,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8.7 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "19.4%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "072": {
+      "level": 1,
+      "rawValue": 4.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "4.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "27.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "100.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "076": {
+      "level": 2,
+      "rawValue": 6.1,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6.1 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "2.5%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "47.8%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "68.1%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "096": {
+      "level": 4,
+      "rawValue": 25.6,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "25.6 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "15.2%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "0.0%",
+          "source": "WHO (2017)"
+        }
+      ]
+    },
+    "090": {
+      "level": 0,
+      "rawValue": 0.8,
+      "metricType": "ghg_per_capita",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0.8 t of greenhouse gases per person (2024)",
+      "metrics": [
+        {
+          "label": "Global share",
+          "value": "<0.1%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Methane share",
+          "value": "43.9%",
+          "source": "EDGAR (2024)"
+        },
+        {
+          "label": "Population in polluted air",
+          "value": "99.9%",
+          "source": "WHO (2017)"
+        }
+      ]
+    }
+  }
+}
