@@ -245,7 +245,7 @@ function handleMouseMove(event: MouseEvent) {
 
 function selectRandomCountry() {
   const candidates = scene.value.countries.filter((c) => {
-    const id = c.id.padStart(3, "0");
+
     return (
       countryInsightsMap.value.get(c.id)?.hasData &&
       c.id !== selectedCountry.value?.id
