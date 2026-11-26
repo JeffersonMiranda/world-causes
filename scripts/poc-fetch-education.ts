@@ -52,7 +52,7 @@ async function runEducationFetch() {
   await sleep(650);
   const outOfSchoolMap = await fetchIndicatorSeries("SE.PRM.UNER.ZS");
   await sleep(650);
-  const spendingGdpMap = await fetchIndicatorSeries("SE.XPD.TOTL.GD.ZS");
+  const tertiaryMap = await fetchIndicatorSeries("SE.TER.ENRR");
 
   const ptCountries: Record<string, unknown> = {};
   const enCountries: Record<string, unknown> = {};
@@ -88,7 +88,10 @@ async function runEducationFetch() {
 
     const literacyLatest = literacyMap.get(iso3)?.[0];
     const outOfSchoolLatest = outOfSchoolMap.get(iso3)?.[0];
-    const spendingLatest = spendingGdpMap.get(iso3)?.[0];
+    const tertiaryLatest = tertiaryMap.get(iso3)?.[0];
+    const tertiaryPct = tertiaryLatest
+      ? Math.min(100, tertiaryLatest.value!)
+      : null;
 
     const metricsPt = [
       {
@@ -104,9 +107,9 @@ async function runEducationFetch() {
         source: `UNESCO (${outOfSchoolLatest?.date ?? year})`,
       },
       {
-        label: "Investimento (% PIB)",
-        value: spendingLatest ? formatPctPt(spendingLatest.value!) : "—",
-        source: `UNESCO (${spendingLatest?.date ?? year})`,
+        label: "Ensino superior",
+        value: tertiaryPct !== null ? formatPctPt(tertiaryPct) : "—",
+        source: `UNESCO (${tertiaryLatest?.date ?? year})`,
       },
     ];
 
@@ -124,9 +127,9 @@ async function runEducationFetch() {
         source: `UNESCO (${outOfSchoolLatest?.date ?? year})`,
       },
       {
-        label: "Public spending (% GDP)",
-        value: spendingLatest ? formatPctEn(spendingLatest.value!) : "—",
-        source: `UNESCO (${spendingLatest?.date ?? year})`,
+        label: "Higher education",
+        value: tertiaryPct !== null ? formatPctEn(tertiaryPct) : "—",
+        source: `UNESCO (${tertiaryLatest?.date ?? year})`,
       },
     ];
 

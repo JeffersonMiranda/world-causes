@@ -135,8 +135,8 @@ function getMetricIconType(
   if (
     lower.includes("alfabetiza") ||
     lower.includes("literacy") ||
-    lower.includes("investimento") ||
-    lower.includes("spending")
+    lower.includes("superior") ||
+    lower.includes("higher education")
   ) {
     return "education";
   }
