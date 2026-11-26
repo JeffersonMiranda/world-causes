@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
-import { useMapViewport } from "./../composables/useMapViewport"
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
 import type { SupportedLocale } from "../i18n";
@@ -17,13 +16,14 @@ import {
   getCountryCauseInsight,
 } from "../utils/countryQuickInfo";
 import {
+  buildGeoTourOrder,
+  buildMapScene,
   type CountryFeature,
   MAP_HEIGHT,
   MAP_WIDTH,
   type RegionPreset,
-  buildGeoTourOrder,
-  buildMapScene,
 } from "../utils/mapGeometry";
+import { useMapViewport } from "./../composables/useMapViewport";
 import CausesMenu from "./CausesMenu.vue";
 import CountryDetailDrawer from "./CountryDetailDrawer.vue";
 import CountryQuickTooltip from "./CountryQuickTooltip.vue";
@@ -33,7 +33,6 @@ const { locale } = useI18n();
 const scene = computed(() => buildMapScene());
 
 const hoveredCountry = ref<CountryFeature | null>(null);
-const mobilePeekCountry = ref<CountryFeature | null>(null);
 const selectedCountry = ref<CountryFeature | null>(null);
 const hoveredLevel = ref<number | null>(null);
 const activeCause = ref<GlobalCause>(GLOBAL_CAUSES[0] as GlobalCause);
@@ -42,9 +41,9 @@ const isOverlayBlockingMap = ref(false);
 
 const svgRef = ref<SVGSVGElement | null>(null);
 const mapGroupRef = ref<SVGGElement | null>(null);
-const tooltipComponentRef = ref<InstanceType<typeof CountryQuickTooltip> | null>(
-  null,
-);
+const tooltipComponentRef = ref<InstanceType<
+  typeof CountryQuickTooltip
+> | null>(null);
 
 const countryProfiles = ref<Record<string, CountryBasicProfile>>({});
 const activeCausePayload = ref<CauseSummaryPayload | null>(null);
@@ -68,8 +67,6 @@ const {
   onEscapeKey: () => {
     if (selectedCountry.value) {
       closeDrawer();
-    } else if (mobilePeekCountry.value) {
-      mobilePeekCountry.value = null;
     }
   },
 });
@@ -126,8 +123,6 @@ const countryInsightsMap = computed(() => {
   return map;
 });
 
-
-
 function getInsight(country: CountryFeature): CountryQuickInsight {
   return (
     countryInsightsMap.value.get(country.id) ??
@@ -151,12 +146,10 @@ const levelCounts = computed(() => {
   return counts;
 });
 
-const activeQuickCountry = computed<CountryFeature | null>(() =>
-  isMobile.value ? mobilePeekCountry.value : hoveredCountry.value,
-);
-
-const activeQuickInsight = computed<CountryQuickInsight | null>(() =>
-  activeQuickCountry.value ? getInsight(activeQuickCountry.value) : null,
+const desktopHoveredInsight = computed<CountryQuickInsight | null>(() =>
+  !isMobile.value && hoveredCountry.value
+    ? getInsight(hoveredCountry.value)
+    : null,
 );
 
 const selectedCountryInsight = computed<CountryQuickInsight | null>(() =>
@@ -191,25 +184,22 @@ function isCountryHighlighted(country: CountryFeature): boolean {
   }
   return (
     hoveredCountry.value?.id === country.id ||
-    mobilePeekCountry.value?.id === country.id ||
     selectedCountry.value?.id === country.id
   );
 }
 
 function resetView() {
   selectedCountry.value = null;
-  mobilePeekCountry.value = null;
   resetToDefaultRegion();
 }
 
 function handleFocusRegion(region: RegionPreset) {
   selectedCountry.value = null;
-  mobilePeekCountry.value = null;
   focusRegion(region);
 }
 
 function selectAndFocusCountry(country: CountryFeature, rebuildTour = true) {
-  mobilePeekCountry.value = null;
+  hoveredCountry.value = null;
   selectedCountry.value = country;
 
   if (rebuildTour || !geoTourList.value.some((c) => c.id === country.id)) {
@@ -226,7 +216,8 @@ function selectAndFocusCountry(country: CountryFeature, rebuildTour = true) {
 function stepGeoTour(direction: -1 | 1) {
   const list = geoTourList.value;
   if (list.length <= 1 || currentTourIndex.value === -1) return;
-  const nextIndex = (currentTourIndex.value + direction + list.length) % list.length;
+  const nextIndex =
+    (currentTourIndex.value + direction + list.length) % list.length;
   const target = list[nextIndex];
   if (target) {
     selectAndFocusCountry(target, false);
@@ -234,12 +225,6 @@ function stepGeoTour(direction: -1 | 1) {
 }
 
 function handleCountryClick(country: CountryFeature) {
-  if (isMobile.value && mobilePeekCountry.value?.id !== country.id) {
-    mobilePeekCountry.value = country;
-    selectedCountry.value = null;
-    return;
-  }
-
   if (selectedCountry.value?.id === country.id) {
     closeDrawer();
     return;
@@ -254,6 +239,7 @@ function closeDrawer() {
 }
 
 function handleMouseMove(event: MouseEvent) {
+  if (isMobile.value) return;
   tooltipComponentRef.value?.updatePosition(event.clientX, event.clientY);
 }
 </script>
@@ -262,11 +248,10 @@ function handleMouseMove(event: MouseEvent) {
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
     <CausesMenu v-show="!isSearchModalOpen" :active-cause="activeCause" @select="activeCause = $event" />
 
-    <CountryQuickTooltip ref="tooltipComponentRef" :is-mobile="isMobile" :is-visible="Boolean(activeQuickCountry) && !isPanning && !isOverlayBlockingMap
-      " :insight="activeQuickInsight" :active-cause="activeCause" :fill-color="activeQuickCountry ? getCountryFill(activeQuickCountry) : '#475569'
-        " @open-details="
-          mobilePeekCountry && selectAndFocusCountry(mobilePeekCountry)
-          " />
+    <!-- Tooltip apenas no Desktop; no Mobile o toque abre direto o Bottom Sheet -->
+    <CountryQuickTooltip v-if="!isMobile" ref="tooltipComponentRef" :is-mobile="false" :is-visible="Boolean(hoveredCountry) && !isPanning && !isOverlayBlockingMap
+      " :insight="desktopHoveredInsight" :active-cause="activeCause" :fill-color="hoveredCountry ? getCountryFill(hoveredCountry) : '#475569'
+        " />
 
     <MapBottomBar :active-region-id="activeRegionId" :active-cause="activeCause" :hovered-level="hoveredLevel"
       :level-counts="levelCounts" :countries="scene.countries" :insights-map="countryInsightsMap"
@@ -274,11 +259,11 @@ function handleMouseMove(event: MouseEvent) {
       @toggle-level="
         hoveredLevel = hoveredLevel === $event ? null : $event
         " @search-state-change="isSearchModalOpen = $event" @overlay-state-change="
-          (open) => {
-            isOverlayBlockingMap = open;
-            if (open) hoveredCountry = null;
-          }
-        " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
+        (open) => {
+          isOverlayBlockingMap = open;
+          if (open) hoveredCountry = null;
+        }
+      " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
       @reset-view="resetView" />
 
     <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
@@ -294,7 +279,6 @@ function handleMouseMove(event: MouseEvent) {
             !isOverlayBlockingMap &&
             Boolean(
               hoveredCountry ||
-              mobilePeekCountry ||
               selectedCountry ||
               hoveredLevel !== null,
             ),
@@ -303,20 +287,17 @@ function handleMouseMove(event: MouseEvent) {
           <path v-for="country in scene.countries" :key="country.id" v-memo="[
             getCountryFill(country),
             selectedCountry?.id === country.id,
-            mobilePeekCountry?.id === country.id,
             hoveredCountry?.id === country.id,
             hoveredLevel,
             activeCause.id,
             locale,
           ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
-            'no-data': !getInsight(country).hasData,
-            selected:
-              selectedCountry?.id === country.id ||
-              mobilePeekCountry?.id === country.id,
-            hovered: hoveredCountry?.id === country.id,
-            highlighted: isCountryHighlighted(country),
-            critical: getInsight(country).level === 4,
-          }" @mouseenter="hoveredCountry = country" @mouseleave="hoveredCountry = null"
+              'no-data': !getInsight(country).hasData,
+              selected: selectedCountry?.id === country.id,
+              hovered: hoveredCountry?.id === country.id,
+              highlighted: isCountryHighlighted(country),
+              critical: getInsight(country).level === 4,
+            }" @mouseenter="!isMobile && (hoveredCountry = country)" @mouseleave="!isMobile && (hoveredCountry = null)"
             @click="handleCountryClick(country)" />
         </g>
 
@@ -333,16 +314,13 @@ function handleMouseMove(event: MouseEvent) {
           </text>
         </g>
 
-        <g v-if="selectedCountry || mobilePeekCountry"
-          :transform="`translate(${(selectedCountry ?? mobilePeekCountry)!.centroid[0]}, ${(selectedCountry ?? mobilePeekCountry)!.centroid[1]})`"
-          class="radar-marker">
+        <g v-if="selectedCountry"
+          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`" class="radar-marker">
           <circle r="4" class="radar-ring" />
           <circle r="2.2" class="radar-core" />
         </g>
       </g>
     </svg>
-
-
 
     <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
       :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
@@ -355,6 +333,7 @@ function handleMouseMove(event: MouseEvent) {
   inset: 0;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   position: relative;
   background: var(--ocean-bg);
   overflow: hidden;

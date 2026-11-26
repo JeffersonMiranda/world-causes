@@ -2,15 +2,15 @@ import { easeCubicInOut } from "d3-ease";
 import { select } from "d3-selection";
 import "d3-transition";
 import { type D3ZoomEvent, zoom, zoomIdentity } from "d3-zoom";
-import { onMounted, onUnmounted, ref, type Ref } from "vue";
+import { onMounted, onUnmounted, type Ref, ref } from "vue";
 import {
   type CountryFeature,
+  detectUserRegion,
   MAP_HEIGHT,
   MAP_WIDTH,
+  projectGeoPoint,
   REGION_PRESETS,
   type RegionPreset,
-  detectUserRegion,
-  projectGeoPoint,
 } from "../utils/mapGeometry";
 
 interface UseMapViewportOptions {
@@ -34,7 +34,7 @@ export function useMapViewport({
 
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
     .scaleExtent([1, 5])
-    .clickDistance(4)
+    .clickDistance(8)
     .filter((event: Event) => {
       if (event.type === "dblclick") return false;
       if (isMobile.value) return true;
@@ -127,9 +127,24 @@ export function useMapViewport({
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
 
+    // No mobile com preserveAspectRatio="slice", a largura útil visível é menor que MAP_WIDTH
+    const visibleWidthRatio =
+      isMobile.value && window.innerHeight > 0
+        ? Math.min(
+            1,
+            (window.innerWidth / window.innerHeight) / (MAP_WIDTH / MAP_HEIGHT),
+          )
+        : 1;
+
+    const effectiveMapWidth = MAP_WIDTH * visibleWidthRatio;
+    const targetCoverage = isMobile.value ? 0.34 : 0.35;
+
     const scale = Math.min(
       4.5,
-      Math.max(1.8, 0.35 / Math.max(dx / MAP_WIDTH, dy / MAP_HEIGHT)),
+      Math.max(
+        1.8,
+        targetCoverage / Math.max(dx / effectiveMapWidth, dy / MAP_HEIGHT),
+      ),
     );
 
     const targetX = isMobile.value ? MAP_WIDTH * 0.5 : MAP_WIDTH * 0.4;
