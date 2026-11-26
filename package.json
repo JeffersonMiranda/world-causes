@@ -14,7 +14,8 @@
 		"check": "biome check --write .",
     "fetch-hunger": "npx tsx scripts/poc-fetch-hunger",
     "fetch-energy": "npx tsx scripts/poc-fetch-energy",
-    "fetch-water": "npx tsx scripts/poc-fetch-water"
+    "fetch-water": "npx tsx scripts/poc-fetch-water",
+    "fetch-forests": "npx tsx scripts/poc-fetch-forests"
 	},
 	"dependencies": {
 		"d3-ease": "^3.0.2",

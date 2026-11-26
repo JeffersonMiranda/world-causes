@@ -95,12 +95,21 @@ function extractSinglePct(value: string): number | null {
 
 function getMetricIconType(
   label: string,
-): "rural" | "sanitation" | "stress" | "food" | "energy" | "default" {
+): "rural" | "sanitation" | "stress" | "food" | "energy" | "nature" | "default" {
   const lower = label.toLowerCase();
   if (lower.includes("higiene") || lower.includes("hygiene")) return "rural";
   if (lower.includes("saneamento") || lower.includes("sanitation"))
     return "sanitation";
   if (lower.includes("óbito") || lower.includes("deaths")) return "stress";
+  if (
+    lower.includes("protegid") ||
+    lower.includes("protected") ||
+    lower.includes("florest") ||
+    lower.includes("forest") ||
+    lower.includes("agríc") ||
+    lower.includes("agricult")
+  )
+    return "nature";
   if (
     lower.includes("aliment") ||
     lower.includes("food") ||
@@ -315,11 +324,20 @@ onUnmounted(() => {
                     fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
                   </svg>
+
                   <svg v-else-if="getMetricIconType(metric.label) === 'sanitation'" viewBox="0 0 24 24" width="13"
                     height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                     stroke-linejoin="round">
                     <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                   </svg>
+
+                  <svg v-else-if="getMetricIconType(metric.label) === 'nature'" viewBox="0 0 24 24" width="13"
+                    height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                    stroke-linejoin="round">
+                    <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                    <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                  </svg>
+
                   <svg v-else-if="getMetricIconType(metric.label) === 'stress'" viewBox="0 0 24 24" width="13"
                     height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
                     stroke-linejoin="round">
@@ -791,6 +809,11 @@ onUnmounted(() => {
 .metric-icon-badge.food {
   background: #ffedd5;
   color: #c2410c;
+}
+
+.metric-icon-badge.nature {
+  background: #dcfce7;
+  color: #15803d;
 }
 
 .metric-icon-badge.energy {

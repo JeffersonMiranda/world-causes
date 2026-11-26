@@ -48,7 +48,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     ],
   },
   {
-    id: "forests-nature",
+    id: "living-forests",
     label: "Florestas Vivas",
     tagline: "Preservação de matas e combate ao desmatamento",
     accent: "#16a34a",

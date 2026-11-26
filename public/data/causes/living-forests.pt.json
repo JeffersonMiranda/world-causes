@@ -1,0 +1,4426 @@
+{
+  "causeId": "living-forests",
+  "source": "FAO / UNEP-WCMC (World Bank API)",
+  "countries": {
+    "100": {
+      "level": 1,
+      "rawValue": 36.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "36,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "44,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "46,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "40 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "104": {
+      "level": 1,
+      "rawValue": 42,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "42,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "6,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "19,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "271 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "108": {
+      "level": 3,
+      "rawValue": 10.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "10,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "74,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "3 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "112": {
+      "level": 1,
+      "rawValue": 44.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "44,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "9,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "39,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "90 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "116": {
+      "level": 1,
+      "rawValue": 37.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "37,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "34,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "63 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "120": {
+      "level": 1,
+      "rawValue": 40.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "40,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "11,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "21,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "191 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "124": {
+      "level": 1,
+      "rawValue": 42,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "42,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "6,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "3,69 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "140": {
+      "level": 0,
+      "rawValue": 72.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "72,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "9,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "451 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "144": {
+      "level": 2,
+      "rawValue": 34.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "30,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "48,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "21 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "148": {
+      "level": 4,
+      "rawValue": 3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "3,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "40,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "36 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "152": {
+      "level": 2,
+      "rawValue": 24.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "24,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "14,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "182 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "156": {
+      "level": 2,
+      "rawValue": 24,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "24,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "41,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2,27 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "170": {
+      "level": 0,
+      "rawValue": 53.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "53,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "36,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "595 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "178": {
+      "level": 0,
+      "rawValue": 64,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "64,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "36,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "31,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "219 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "180": {
+      "level": 0,
+      "rawValue": 61.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "61,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "16,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "1,39 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "188": {
+      "level": 0,
+      "rawValue": 59.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "59,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "26,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "31,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "30 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "191": {
+      "level": 2,
+      "rawValue": 34.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "38,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "26,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "19 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "192": {
+      "level": 2,
+      "rawValue": 34.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "61,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "36 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "196": {
+      "level": 3,
+      "rawValue": 18.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "18,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "38,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "13,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "203": {
+      "level": 1,
+      "rawValue": 38.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "38,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "45,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "30 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "204": {
+      "level": 2,
+      "rawValue": 28.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "28,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "36,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "43,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "31 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "208": {
+      "level": 3,
+      "rawValue": 16,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "16,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "65,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "6 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "214": {
+      "level": 1,
+      "rawValue": 46.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "46,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "26,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "51,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "23 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "218": {
+      "level": 1,
+      "rawValue": 49.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "49,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "20,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "123 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "222": {
+      "level": 2,
+      "rawValue": 33,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "33,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "8,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "57,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "7 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "226": {
+      "level": 0,
+      "rawValue": 86.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "86,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "19,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "3,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "24 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "231": {
+      "level": 2,
+      "rawValue": 23.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "23,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "34,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "267 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "232": {
+      "level": 3,
+      "rawValue": 12,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "12,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "0,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "62,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "14 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "233": {
+      "level": 0,
+      "rawValue": 57.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "57,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "23,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "24 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "242": {
+      "level": 0,
+      "rawValue": 61.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "61,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "3,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "17,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "11 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "246": {
+      "level": 0,
+      "rawValue": 74.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "74,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "7,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "225 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "250": {
+      "level": 2,
+      "rawValue": 32.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "32,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "28,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "52,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "178 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "262": {
+      "level": 4,
+      "rawValue": 0.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "1,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "73,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "59 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "266": {
+      "level": 0,
+      "rawValue": 91.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "91,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "6,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "236 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "268": {
+      "level": 1,
+      "rawValue": 44.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "44,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "33,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "31 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "270": {
+      "level": 2,
+      "rawValue": 21.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "21,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "76,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "275": {
+      "level": 4,
+      "rawValue": 1.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "10,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "64,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "111 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "276": {
+      "level": 2,
+      "rawValue": 32.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "32,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "47,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "115 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "288": {
+      "level": 2,
+      "rawValue": 30.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "30,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "55,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "71 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "300": {
+      "level": 1,
+      "rawValue": 36.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "36,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "35,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "38,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "48 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "304": {
+      "level": 4,
+      "rawValue": 0,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "41,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "0,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "320": {
+      "level": 2,
+      "rawValue": 33.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "33,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "20,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "46,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "35 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "324": {
+      "level": 2,
+      "rawValue": 20,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "20,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "42,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "73,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "49 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "328": {
+      "level": 0,
+      "rawValue": 87.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "87,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "8,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "3,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "184 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "332": {
+      "level": 3,
+      "rawValue": 13.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "13,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "8,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "65,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "340": {
+      "level": 0,
+      "rawValue": 52.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "52,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "28,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "59 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "348": {
+      "level": 2,
+      "rawValue": 22.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "22,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "55,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "21 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "352": {
+      "level": 4,
+      "rawValue": 0.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "20,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "16,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "615 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "356": {
+      "level": 2,
+      "rawValue": 24.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "24,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "59,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "727 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "360": {
+      "level": 0,
+      "rawValue": 50.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "50,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "28,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "960 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "364": {
+      "level": 4,
+      "rawValue": 6.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "29,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "108 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "368": {
+      "level": 4,
+      "rawValue": 1.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "1,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "21,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "7 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "372": {
+      "level": 3,
+      "rawValue": 12,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "12,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "65,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "8 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "376": {
+      "level": 4,
+      "rawValue": 6.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "27,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "23,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "380": {
+      "level": 2,
+      "rawValue": 31.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "31,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "43,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "94 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "384": {
+      "level": 3,
+      "rawValue": 12.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "12,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "83,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "38 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "388": {
+      "level": 0,
+      "rawValue": 56.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "56,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "19,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "39,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "6 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "392": {
+      "level": 0,
+      "rawValue": 68.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "68,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "29,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "12,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "249 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "398": {
+      "level": 4,
+      "rawValue": 1.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "10,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "79,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "35 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "400": {
+      "level": 4,
+      "rawValue": 0.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "5,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "11,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "707 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "404": {
+      "level": 4,
+      "rawValue": 6.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "6,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "50,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "39 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "408": {
+      "level": 0,
+      "rawValue": 64.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "64,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "2,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "21,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "77 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "410": {
+      "level": 0,
+      "rawValue": 64.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "64,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "16,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "63 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "414": {
+      "level": 4,
+      "rawValue": 0.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "8,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "63 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "417": {
+      "level": 4,
+      "rawValue": 6.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "6,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "6,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "54,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "13 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "418": {
+      "level": 0,
+      "rawValue": 56.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "56,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "18,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "9,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "130 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "422": {
+      "level": 3,
+      "rawValue": 13.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "13,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "63,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "1 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "426": {
+      "level": 4,
+      "rawValue": 1.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "92,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "345 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "428": {
+      "level": 0,
+      "rawValue": 55.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "55,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "18,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "31,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "35 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "430": {
+      "level": 0,
+      "rawValue": 66.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "66,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "20,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "63 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "434": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "0,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "8,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "440": {
+      "level": 1,
+      "rawValue": 35.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "35,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "18,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "45,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "22 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "442": {
+      "level": 2,
+      "rawValue": 34.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "51,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "887 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "450": {
+      "level": 3,
+      "rawValue": 17.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "17,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "70,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "99 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "454": {
+      "level": 2,
+      "rawValue": 22,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "22,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "65,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "20 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "458": {
+      "level": 0,
+      "rawValue": 57.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "57,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "24,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "189 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "466": {
+      "level": 3,
+      "rawValue": 8.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "8,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "34,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "105 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "478": {
+      "level": 4,
+      "rawValue": 1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "0,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "38,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "10 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "484": {
+      "level": 2,
+      "rawValue": 34.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "34,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "50,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "663 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "496": {
+      "level": 3,
+      "rawValue": 9.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "9,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "19,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "68,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "142 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "498": {
+      "level": 3,
+      "rawValue": 11.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "11,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "73,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "499": {
+      "level": 0,
+      "rawValue": 61.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "61,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "18,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "8 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "504": {
+      "level": 3,
+      "rawValue": 12.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "12,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "2,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "67,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "57 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "508": {
+      "level": 1,
+      "rawValue": 41.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "41,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "29,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "56,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "322 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "512": {
+      "level": 4,
+      "rawValue": 0,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "28,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "4,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "16 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "516": {
+      "level": 3,
+      "rawValue": 9.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "9,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "47,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "80 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "524": {
+      "level": 1,
+      "rawValue": 43.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "43,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "26,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "63 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "528": {
+      "level": 3,
+      "rawValue": 11,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "53,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "540": {
+      "level": 1,
+      "rawValue": 48.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "48,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "59,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "9,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "9 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "548": {
+      "level": 0,
+      "rawValue": 74.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "74,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "13,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "9 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "554": {
+      "level": 1,
+      "rawValue": 38.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "38,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "33,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "36,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "103 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "558": {
+      "level": 2,
+      "rawValue": 25.8,
+      "metricType": "forest_cover",
+      "year": 2023,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "25,8% do território coberto por florestas (2023)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "42,3%",
+          "source": "FAO (2023)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "31 mil km²",
+          "source": "FAO (2023)"
+        }
+      ]
+    },
+    "562": {
+      "level": 4,
+      "rawValue": 0.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "21,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "36,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "11 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "566": {
+      "level": 3,
+      "rawValue": 18.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "18,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "77,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "171 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "578": {
+      "level": 2,
+      "rawValue": 33.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "33,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "2,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "121 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "586": {
+      "level": 4,
+      "rawValue": 4.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "19,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "47,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "32 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "591": {
+      "level": 0,
+      "rawValue": 62.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "62,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "31,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "23,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "46 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "598": {
+      "level": 0,
+      "rawValue": 75.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "75,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "3,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "3,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "340 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "600": {
+      "level": 1,
+      "rawValue": 36.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "36,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "54,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "143 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "604": {
+      "level": 0,
+      "rawValue": 52.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "52,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "19,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "672 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "608": {
+      "level": 2,
+      "rawValue": 24.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "24,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "42,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "74 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "616": {
+      "level": 2,
+      "rawValue": 31,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "31,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "46,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "95 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "620": {
+      "level": 1,
+      "rawValue": 36.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "36,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "41,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "34 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "624": {
+      "level": 0,
+      "rawValue": 74.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "74,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "26,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "31,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "21 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "626": {
+      "level": 0,
+      "rawValue": 71,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "71,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "23,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "11 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "630": {
+      "level": 1,
+      "rawValue": 49.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "49,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "6,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "18,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "634": {
+      "level": 4,
+      "rawValue": 0.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "6,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "14 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "642": {
+      "level": 2,
+      "rawValue": 30.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "30,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "24,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "55,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "70 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "643": {
+      "level": 0,
+      "rawValue": 50.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "50,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "11,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "13,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "8,33 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "646": {
+      "level": 2,
+      "rawValue": 26.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "26,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "9,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "75,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "6 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "682": {
+      "level": 4,
+      "rawValue": 1.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "18,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "81,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "28 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "686": {
+      "level": 1,
+      "rawValue": 45,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "45,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "27,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "49,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "86 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "688": {
+      "level": 1,
+      "rawValue": 39.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "39,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "38,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "35 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "694": {
+      "level": 2,
+      "rawValue": 34,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "34,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "55,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "24 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "702": {
+      "level": 2,
+      "rawValue": 21.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "21,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "0,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "158 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "703": {
+      "level": 1,
+      "rawValue": 40.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "40,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "37,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "37,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "19 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "704": {
+      "level": 1,
+      "rawValue": 47.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "47,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "39,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "148 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "705": {
+      "level": 0,
+      "rawValue": 61.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "61,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "40,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "30,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "12 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "706": {
+      "level": 4,
+      "rawValue": 7.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "7,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "0,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "70,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "48 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "710": {
+      "level": 3,
+      "rawValue": 18.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "18,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "9,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "79,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "229 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "716": {
+      "level": 1,
+      "rawValue": 35.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "35,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "28,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "48,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "138 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "724": {
+      "level": 1,
+      "rawValue": 38.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "38,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "28,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "49,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "191 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "728": {
+      "level": 3,
+      "rawValue": 11.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "44,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "72 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "729": {
+      "level": 3,
+      "rawValue": 11.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "11,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "2,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "60,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "220 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "740": {
+      "level": 0,
+      "rawValue": 91.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "91,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "0,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "147 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "748": {
+      "level": 2,
+      "rawValue": 25.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "25,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "69,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "752": {
+      "level": 0,
+      "rawValue": 68.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "68,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "15,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "7,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "279 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "756": {
+      "level": 2,
+      "rawValue": 32,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "32,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "37,7%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "13 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "760": {
+      "level": 4,
+      "rawValue": 2.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "2,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "0,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "74,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "5 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "762": {
+      "level": 4,
+      "rawValue": 3.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "3,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "28,0%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "764": {
+      "level": 1,
+      "rawValue": 38.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "38,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "18,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "43,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "196 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "768": {
+      "level": 2,
+      "rawValue": 22.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "22,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "27,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "69,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "12 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "780": {
+      "level": 1,
+      "rawValue": 44.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "44,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "30,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "11,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "2 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "784": {
+      "level": 4,
+      "rawValue": 4.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "19,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "5,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "3 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "788": {
+      "level": 4,
+      "rawValue": 4.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "4,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "62,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "7 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "792": {
+      "level": 2,
+      "rawValue": 29.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "29,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "7,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "50,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "228 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "795": {
+      "level": 4,
+      "rawValue": 5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "5,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "84,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "23 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "800": {
+      "level": 3,
+      "rawValue": 11.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "11,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "80,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "24 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "804": {
+      "level": 3,
+      "rawValue": 17.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "17,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "71,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "101 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "807": {
+      "level": 1,
+      "rawValue": 40.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "40,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "29,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "49,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "10 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "818": {
+      "level": 4,
+      "rawValue": 0,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "13,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "4,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "41 km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "826": {
+      "level": 3,
+      "rawValue": 13.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "13,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "28,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "69,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "33 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "834": {
+      "level": 1,
+      "rawValue": 49.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "49,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "45,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "434 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "840": {
+      "level": 2,
+      "rawValue": 33.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "33,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "12,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "46,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "3,09 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "854": {
+      "level": 3,
+      "rawValue": 12.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "12,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "62,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "32 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "858": {
+      "level": 3,
+      "rawValue": 11.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "11,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "3,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "87,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "20 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "860": {
+      "level": 3,
+      "rawValue": 8.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "8,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "14,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "58,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "39 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "862": {
+      "level": 0,
+      "rawValue": 53.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "53,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "56,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "24,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "471 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "887": {
+      "level": 4,
+      "rawValue": 1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "1,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "44,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "5 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "894": {
+      "level": 0,
+      "rawValue": 60.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "60,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "41,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "32,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "449 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "004": {
+      "level": 4,
+      "rawValue": 1.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "1,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "3,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "58,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "12 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "008": {
+      "level": 2,
+      "rawValue": 34.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "34,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "23,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "41,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "9 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "012": {
+      "level": 4,
+      "rawValue": 0.7,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "0,7% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,7%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "17,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "17 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "024": {
+      "level": 0,
+      "rawValue": 51.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "51,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "10,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "36,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "633 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "032": {
+      "level": 3,
+      "rawValue": 17.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "8,8%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "29,5%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "466 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "051": {
+      "level": 3,
+      "rawValue": 11.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "11,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "38,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "59,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "3 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "036": {
+      "level": 3,
+      "rawValue": 17.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "17,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,0%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "47,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "1,34 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "040": {
+      "level": 1,
+      "rawValue": 47.3,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "47,3% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "29,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "31,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "39 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "031": {
+      "level": 3,
+      "rawValue": 14.6,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "improving",
+      "isTrending": false,
+      "headlineMetric": "14,6% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "22,1%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "57,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "12 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "044": {
+      "level": 0,
+      "rawValue": 50.9,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "50,9% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "34,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "1,3%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "5 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "050": {
+      "level": 3,
+      "rawValue": 14.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "14,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "4,2%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "72,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "19 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "056": {
+      "level": 2,
+      "rawValue": 22,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "22,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "16,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "44,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "7 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "084": {
+      "level": 0,
+      "rawValue": 58,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "58,0% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "37,3%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "8,2%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "13 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "064": {
+      "level": 0,
+      "rawValue": 70.4,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "70,4% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "51,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "13,8%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "27 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "068": {
+      "level": 0,
+      "rawValue": 50.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "50,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "30,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "36,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "544 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "070": {
+      "level": 1,
+      "rawValue": 42.2,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "42,2% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "9,5%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "22,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "22 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "072": {
+      "level": 2,
+      "rawValue": 27.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "27,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "27,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "45,6%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "157 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "076": {
+      "level": 0,
+      "rawValue": 58.5,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "worsening",
+      "isTrending": true,
+      "headlineMetric": "58,5% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "30,6%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "28,4%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4,86 mi km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "096": {
+      "level": 0,
+      "rawValue": 72.1,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "72,1% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "39,9%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "2,9%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "4 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    },
+    "090": {
+      "level": 0,
+      "rawValue": 89.8,
+      "metricType": "forest_cover",
+      "year": 2024,
+      "trend": "stable",
+      "isTrending": false,
+      "headlineMetric": "89,8% do território coberto por florestas (2024)",
+      "metrics": [
+        {
+          "label": "Áreas protegidas",
+          "value": "2,4%",
+          "source": "UNEP (2025)"
+        },
+        {
+          "label": "Terra agrícola",
+          "value": "4,1%",
+          "source": "FAO (2024)"
+        },
+        {
+          "label": "Área florestal",
+          "value": "25 mil km²",
+          "source": "FAO (2025)"
+        }
+      ]
+    }
+  }
+}
