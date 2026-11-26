@@ -93,20 +93,20 @@ function extractSinglePct(value: string): number | null {
   return Number.isNaN(num) ? null : Math.min(100, Math.max(0, num));
 }
 
-
 function getMetricIconType(
   label: string,
 ): "rural" | "sanitation" | "stress" | "food" | "energy" | "default" {
   const lower = label.toLowerCase();
-  if (lower.includes("rural") || lower.includes("urban")) return "rural";
+  if (lower.includes("higiene") || lower.includes("hygiene")) return "rural";
   if (lower.includes("saneamento") || lower.includes("sanitation"))
     return "sanitation";
-  if (lower.includes("estresse") || lower.includes("stress")) return "stress";
+  if (lower.includes("óbito") || lower.includes("deaths")) return "stress";
   if (
     lower.includes("aliment") ||
     lower.includes("food") ||
     lower.includes("infantil") ||
-    lower.includes("stunting")
+    lower.includes("stunting") ||
+    lower.includes("anemia")
   )
     return "food";
   if (

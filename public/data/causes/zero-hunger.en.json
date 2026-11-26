@@ -1,6 +1,6 @@
 {
   "causeId": "zero-hunger",
-  "source": "FAO / UNICEF / World Bank API",
+  "source": "FAO / UNICEF / WHO (World Bank API)",
   "countries": {
     "100": {
       "level": 0,
@@ -22,9 +22,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -48,9 +48,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "10.4%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "49.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -74,9 +74,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.7%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "58.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -100,9 +100,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "10.3%",
-          "source": "WDI (2021)"
+          "label": "Child anemia (<5y)",
+          "value": "17.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -126,9 +126,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "7.4%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "49.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -152,9 +152,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "21.7%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "59.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -178,9 +178,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "13.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -204,9 +204,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "20.9%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "73.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -230,9 +230,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "25.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -256,9 +256,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "66.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -282,9 +282,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "20.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -308,9 +308,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "8.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "18.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -334,9 +334,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "22.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -360,9 +360,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "21.2%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "60.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -386,9 +386,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "10.5%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "64.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -412,9 +412,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.2%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "19.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -438,9 +438,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "20.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -464,9 +464,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "25.2%",
-          "source": "WDI (2022)"
+          "label": "Child anemia (<5y)",
+          "value": "18.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -490,9 +490,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "15.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -516,9 +516,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "18.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -542,9 +542,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "33.3%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "71.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -568,9 +568,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -594,9 +594,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "18.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "27.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -620,9 +620,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "12.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "23.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -646,9 +646,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "20.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -672,9 +672,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "13.8%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "52.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -698,9 +698,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "18.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -724,9 +724,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "19.4%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "39.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -750,9 +750,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "9.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "11.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -776,9 +776,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -802,9 +802,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "38.6%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "52.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -828,9 +828,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "15.7%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "57.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -854,9 +854,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -880,9 +880,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "22.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "52.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -906,9 +906,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "30.9%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "—",
+          "source": "WHO (2022)"
         }
       ]
     },
@@ -932,9 +932,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "15.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -958,9 +958,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "13.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "59.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -984,9 +984,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "16.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1010,9 +1010,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "16.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "9.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1036,9 +1036,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "73.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1062,9 +1062,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "6.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "29.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1088,9 +1088,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "60.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1114,9 +1114,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "19.5%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "26.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1140,9 +1140,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "18.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1166,9 +1166,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "11.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1192,9 +1192,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "5.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "53.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1218,9 +1218,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "10.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "38.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1244,9 +1244,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "26.1%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "26.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1270,9 +1270,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.2%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "29.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1296,9 +1296,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1322,9 +1322,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1348,9 +1348,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "12.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1374,9 +1374,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "22.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "72.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1400,9 +1400,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "22.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "23.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1426,9 +1426,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "16.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1452,9 +1452,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "23.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1478,9 +1478,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "20.7%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "32.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1504,9 +1504,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "16.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "42.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1530,9 +1530,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "6.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "15.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1556,9 +1556,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "16.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "19.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1582,9 +1582,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "12.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "33.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1608,9 +1608,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "12.7%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "41.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1634,9 +1634,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "18.5%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "22.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1660,9 +1660,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "23.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "51.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1686,9 +1686,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "18.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "19.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1712,9 +1712,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "23.1%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "72.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1738,9 +1738,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "26.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1764,9 +1764,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "13.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "17.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1790,9 +1790,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "15.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "11.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1816,9 +1816,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "18.4%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "49.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1842,9 +1842,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "11.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "55.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1868,9 +1868,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "8.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1894,9 +1894,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.5%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "79.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1920,9 +1920,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "23.9%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "65.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1946,9 +1946,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "6.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "21.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1972,9 +1972,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "11.0%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "21.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -1998,9 +1998,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "27.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2024,9 +2024,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "23.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2050,9 +2050,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "11.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "30.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2076,9 +2076,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "22.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "68.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2102,9 +2102,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2128,9 +2128,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.2%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "46.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2154,9 +2154,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "18.0%",
-          "source": "WDI (2022)"
+          "label": "Child anemia (<5y)",
+          "value": "44.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2180,9 +2180,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.4%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "15.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2206,9 +2206,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
+          "label": "Child anemia (<5y)",
           "value": "—",
-          "source": "WDI (2024)"
+          "source": "WHO (2024)"
         }
       ]
     },
@@ -2232,9 +2232,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "31.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2258,9 +2258,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "12.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "15.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2284,9 +2284,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "16.6%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "20.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2310,9 +2310,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "37.9%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "72.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2336,9 +2336,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "12.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "68.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2362,9 +2362,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "13.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2388,9 +2388,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "53.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2414,9 +2414,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "19.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "16.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2440,9 +2440,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "16.5%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "46.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2466,9 +2466,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "27.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2492,9 +2492,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "11.9%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "29.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2518,9 +2518,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "14.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "13.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2544,9 +2544,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "—",
+          "source": "WHO (2024)"
         }
       ]
     },
@@ -2570,9 +2570,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "15.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2596,9 +2596,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "68.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2622,9 +2622,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "28.1%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "46.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2648,9 +2648,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "10.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "27.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2674,9 +2674,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "10.9%",
-          "source": "WDI (2021)"
+          "label": "Child anemia (<5y)",
+          "value": "21.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2700,9 +2700,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "22.4%",
-          "source": "WDI (2022)"
+          "label": "Child anemia (<5y)",
+          "value": "37.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2726,9 +2726,9 @@
           "source": "UNICEF (2020)"
         },
         {
-          "label": "Food imports",
-          "value": "12.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "21.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2752,9 +2752,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "19.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "67.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2778,9 +2778,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "19.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2804,9 +2804,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "73.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2830,9 +2830,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "3.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "13.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2856,9 +2856,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "23.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2882,9 +2882,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "8.8%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "22.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2908,9 +2908,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "5.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "18.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2934,9 +2934,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "51.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2960,9 +2960,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "44.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -2986,9 +2986,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "19.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "37.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3012,9 +3012,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "12.9%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3038,9 +3038,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "60.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3064,9 +3064,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2021)"
+          "label": "Child anemia (<5y)",
+          "value": "50.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3090,9 +3090,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "15.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "25.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3116,9 +3116,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "19.6%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "42.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3142,9 +3142,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3168,9 +3168,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "4.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3194,9 +3194,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "32.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3220,9 +3220,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "26.5%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "37.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3246,9 +3246,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "6.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3272,9 +3272,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "20.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "72.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3298,9 +3298,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "22.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "22.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3324,9 +3324,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "5.0%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "20.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3350,9 +3350,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "11.5%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "30.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3376,9 +3376,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "—",
+          "source": "WHO (2024)"
         }
       ]
     },
@@ -3402,9 +3402,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "33.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3428,9 +3428,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "10.7%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "51.7%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3454,9 +3454,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "10.5%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "25.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3480,9 +3480,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "12.0%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "20.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3506,9 +3506,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "19.1%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "32.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3532,9 +3532,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "9.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "15.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3558,9 +3558,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "8.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "56.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3584,9 +3584,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "6.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "6.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3610,9 +3610,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "11.2%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "76.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3636,9 +3636,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "14.1%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "25.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3662,9 +3662,9 @@
           "source": "UNICEF (2021)"
         },
         {
-          "label": "Food imports",
-          "value": "12.4%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "21.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3688,9 +3688,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "27.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3714,9 +3714,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "44.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "79.5%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3740,9 +3740,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.8%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "55.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3766,9 +3766,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "44.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3792,9 +3792,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "16.6%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "30.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3818,9 +3818,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "28.2%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "34.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3844,9 +3844,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "15.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "62.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3870,9 +3870,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "19.0%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3896,9 +3896,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "13.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "19.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3922,9 +3922,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "6.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "13.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3948,9 +3948,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "9.7%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "14.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -3974,9 +3974,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "12.4%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.8%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4000,9 +4000,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "20.0%",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "17.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4026,9 +4026,9 @@
           "source": "UNICEF (2022)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "43.1%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4052,9 +4052,9 @@
           "source": "UNICEF (2023)"
         },
         {
-          "label": "Food imports",
-          "value": "12.8%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "17.4%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4078,9 +4078,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "19.3%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "20.2%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4104,9 +4104,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "7.6%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "36.9%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4130,9 +4130,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "18.2%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "24.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4156,9 +4156,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "16.2%",
-          "source": "WDI (2023)"
+          "label": "Child anemia (<5y)",
+          "value": "43.3%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4182,9 +4182,9 @@
           "source": "UNICEF (2019)"
         },
         {
-          "label": "Food imports",
-          "value": "5.5%",
-          "source": "WDI (2025)"
+          "label": "Child anemia (<5y)",
+          "value": "11.6%",
+          "source": "WHO (2019)"
         }
       ]
     },
@@ -4208,9 +4208,9 @@
           "source": "UNICEF (2024)"
         },
         {
-          "label": "Food imports",
-          "value": "—",
-          "source": "WDI (2024)"
+          "label": "Child anemia (<5y)",
+          "value": "38.1%",
+          "source": "WHO (2019)"
         }
       ]
     }

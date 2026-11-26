@@ -38,15 +38,17 @@ function computeHungerTrend(
 
 async function runHungerFetch() {
   console.time("Fim da Fome - Tempo total");
-  console.log("Buscando indicadores FAO & Banco Mundial de Fim da Fome...");
+  console.log("Buscando indicadores FAO & OMS de Fim da Fome...");
 
   const undernourishMap = await fetchIndicatorSeries("SN.ITK.DEFC.ZS");
   await sleep(650);
   const insecurityMap = await fetchIndicatorSeries("SN.ITK.MSFI.ZS");
   await sleep(650);
+  const severeInsecurityMap = await fetchIndicatorSeries("SN.ITK.SVFI.ZS");
+  await sleep(650);
   const stuntingMap = await fetchIndicatorSeries("SH.STA.STNT.ZS");
   await sleep(650);
-  const foodImportsMap = await fetchIndicatorSeries("TM.VAL.FOOD.ZS.UN");
+  const childAnemiaMap = await fetchIndicatorSeries("SH.ANM.CHLD.ZS");
 
   const ptCountries: Record<string, unknown> = {};
   const enCountries: Record<string, unknown> = {};
@@ -79,7 +81,9 @@ async function runHungerFetch() {
 
     const insecurityLatest = insecurityMap.get(iso3)?.[0];
     const stuntingLatest = stuntingMap.get(iso3)?.[0];
-    const foodImportLatest = foodImportsMap.get(iso3)?.[0];
+    const anemiaLatest = childAnemiaMap.get(iso3)?.[0];
+
+    const severeLatest = severeInsecurityMap.get(iso3)?.[0];
 
     const metricsPt = [
       {
@@ -88,14 +92,14 @@ async function runHungerFetch() {
         source: `FAO (${insecurityLatest?.date ?? year})`,
       },
       {
+        label: "Fome severa (FAO)",
+        value: severeLatest ? formatPctPt(severeLatest.value!) : "—",
+        source: `FAO (${severeLatest?.date ?? year})`,
+      },
+      {
         label: "Déficit infantil (<5a)",
         value: stuntingLatest ? formatPctPt(stuntingLatest.value!) : "—",
         source: `UNICEF (${stuntingLatest?.date ?? year})`,
-      },
-      {
-        label: "Alimentos importados",
-        value: foodImportLatest ? formatPctPt(foodImportLatest.value!) : "—",
-        source: `WDI (${foodImportLatest?.date ?? year})`,
       },
     ];
 
@@ -111,9 +115,9 @@ async function runHungerFetch() {
         source: `UNICEF (${stuntingLatest?.date ?? year})`,
       },
       {
-        label: "Food imports",
-        value: foodImportLatest ? formatPctEn(foodImportLatest.value!) : "—",
-        source: `WDI (${foodImportLatest?.date ?? year})`,
+        label: "Child anemia (<5y)",
+        value: anemiaLatest ? formatPctEn(anemiaLatest.value!) : "—",
+        source: `WHO (${anemiaLatest?.date ?? year})`,
       },
     ];
 
@@ -156,7 +160,7 @@ async function runHungerFetch() {
 
   saveCauseJsonFiles(
     "zero-hunger",
-    "FAO / UNICEF / World Bank API",
+    "FAO / UNICEF / WHO (World Bank API)",
     ptCountries,
     enCountries,
   );
