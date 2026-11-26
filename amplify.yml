@@ -4,7 +4,7 @@ frontend:
     preBuild:
       commands:
         - nvm use 24 || nvm install 24
-        - yarn install --frozen-lockfile
+        - yarn install
     build:
       commands:
         - yarn build
