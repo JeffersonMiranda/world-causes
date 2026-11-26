@@ -35,25 +35,24 @@ const emit = defineEmits<{
 
 const { t, locale } = useI18n();
 
-const mobilePopover = ref<"regions" | "legend" | null>(null);
-const mobileDockRef = ref<HTMLElement | null>(null);
+const isRegionsOpen = ref(false);
+const mobileFooterRef = ref<HTMLElement | null>(null);
 
-function handleLocaleToggle() {
-  const nextLocale: SupportedLocale = locale.value === "pt" ? "en" : "pt";
+function changeLocale(nextLocale: SupportedLocale) {
   setAppLocale(nextLocale);
 }
 
-function toggleMobilePopover(panel: "regions" | "legend") {
-  mobilePopover.value = mobilePopover.value === panel ? null : panel;
+function toggleRegionsPopover() {
+  isRegionsOpen.value = !isRegionsOpen.value;
 }
 
 function handleMobileRegionSelect(region: RegionPreset) {
   emit("focusRegion", region);
-  mobilePopover.value = null;
+  isRegionsOpen.value = false;
 }
 
 function handleRandomExplore() {
-  mobilePopover.value = null;
+  isRegionsOpen.value = false;
   const candidates = props.countries.filter((c) => {
     const id = String(c.id ?? "").padStart(3, "0");
     return props.insightsMap.has(id);
@@ -67,11 +66,11 @@ function handleRandomExplore() {
 
 function handleClickOutside(event: MouseEvent) {
   if (
-    mobilePopover.value &&
-    mobileDockRef.value &&
-    !mobileDockRef.value.contains(event.target as Node)
+    isRegionsOpen.value &&
+    mobileFooterRef.value &&
+    !mobileFooterRef.value.contains(event.target as Node)
   ) {
-    mobilePopover.value = null;
+    isRegionsOpen.value = false;
   }
 }
 
@@ -85,7 +84,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <!-- DESKTOP CONTROLS (inalterado acima de 768px) -->
+  <!-- DESKTOP CONTROLS (>= 768px) -->
   <div class="bottom-controls desktop-only" :class="{ 'drawer-open': isDrawerOpen }">
     <nav class="region-bar" aria-label="Zoom by region">
       <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
@@ -119,10 +118,10 @@ onBeforeUnmount(() => {
       @overlay-state-change="emit('overlayStateChange', $event)" @select-country="emit('selectCountry', $event)" />
 
     <div class="locale-bar" role="group" aria-label="Language selector">
-      <button type="button" class="locale-btn" :class="{ active: locale === 'pt' }" @click="setAppLocale('pt')">
+      <button type="button" class="locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
         PT
       </button>
-      <button type="button" class="locale-btn" :class="{ active: locale === 'en' }" @click="setAppLocale('en')">
+      <button type="button" class="locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
         EN
       </button>
     </div>
@@ -141,86 +140,97 @@ onBeforeUnmount(() => {
     </button>
   </div>
 
-  <!-- MOBILE THUMB DOCK (<= 767px) -->
-  <div ref="mobileDockRef" class="mobile-dock-wrapper mobile-only" :class="{ 'drawer-open': isDrawerOpen }">
-    <!-- Popover de Regiões -->
+  <!-- MOBILE 2-LAYER FOOTER: MAP HUD + THUMB DOCK (<= 767px) -->
+  <div ref="mobileFooterRef" class="mobile-footer-stack mobile-only" :class="{ 'drawer-open': isDrawerOpen }">
+    <!-- Popover de Regiões (abre acima do HUD) -->
     <Transition name="popover-up">
-      <div v-if="mobilePopover === 'regions'" class="mobile-popover regions-popover">
-        <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="popover-chip"
+      <div v-if="isRegionsOpen" class="mobile-regions-popover" role="group">
+        <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="region-chip"
           :class="{ active: activeRegionId === region.id }" @click="handleMobileRegionSelect(region)">
           {{ t(`regions.${region.id}`) }}
         </button>
       </div>
     </Transition>
 
-    <!-- Popover da Escala de Cores -->
-    <Transition name="popover-up">
-      <div v-if="mobilePopover === 'legend'" class="mobile-popover legend-popover">
-        <span class="legend-label">{{ t("ui.better") }}</span>
-        <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button"
-          class="legend-swatch mobile-swatch" :class="{ active: hoveredLevel === levelIndex }"
-          :style="{ backgroundColor: color }" @click="emit('toggleLevel', levelIndex)" />
-        <span class="legend-label">{{ t("ui.critical") }}</span>
-        <span v-if="hoveredLevel !== null" class="legend-count">
+    <!-- Camada 1: HUD Contextual do Mapa (Legenda Interativa + Idioma + Reset) -->
+    <div class="mobile-hud-row">
+      <div class="hud-legend-pill" role="group">
+        <span class="hud-legend-text">{{ t("ui.better") }}</span>
+        <div class="hud-swatches">
+          <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button" class="hud-swatch"
+            :class="{ active: hoveredLevel === levelIndex }" :style="{ backgroundColor: color }" :aria-label="t('ui.levelCount', {
+              level: levelIndex + 1,
+              count: levelCounts[levelIndex],
+            })
+              " @click="emit('toggleLevel', levelIndex)" />
+        </div>
+        <span class="hud-legend-text">{{ t("ui.critical") }}</span>
+        <span v-if="hoveredLevel !== null" class="hud-level-badge">
           {{ levelCounts[hoveredLevel] }}
         </span>
       </div>
-    </Transition>
 
-    <!-- Barra Principal na Zona do Polegar -->
-    <div class="mobile-dock-row">
-      <div class="mobile-dock">
-        <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
-          @search-state-change="
-            mobilePopover = null;
-          emit('searchStateChange', $event);
-          " @overlay-state-change="
-            mobilePopover = null;
-          emit('overlayStateChange', $event);
-          " @select-country="emit('selectCountry', $event)" />
+      <div class="hud-utils-group">
+        <div class="hud-locale-pill" role="group" aria-label="Language">
+          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
+            PT
+          </button>
+          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
+            EN
+          </button>
+        </div>
 
-        <button type="button" class="dock-btn" :class="{
-          active: mobilePopover === 'regions' || activeRegionId !== 'world',
-        }" @click.stop="toggleMobilePopover('regions')">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1">
-            <circle cx="12" cy="12" r="10" />
-            <path
-              d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-          </svg>
-          <span>{{ t(`regions.${activeRegionId}`) }}</span>
-        </button>
-
-        <button type="button" class="dock-btn" :class="{
-          active: mobilePopover === 'legend' || hoveredLevel !== null,
-        }" @click.stop="toggleMobilePopover('legend')">
-          <span class="mini-scale-dot" :style="{
-            background: `linear-gradient(90deg, ${activeCause.scale[0]}, ${activeCause.scale[2]}, ${activeCause.scale[4]})`,
-          }" />
-          <span>{{ locale === "pt" ? "Escala" : "Scale" }}</span>
-        </button>
-
-        <button type="button" class="dock-btn random-btn"
-          :aria-label="locale === 'pt' ? 'País aleatório' : 'Random country'" @click="handleRandomExplore">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect width="18" height="18" x="3" y="3" rx="3" />
-            <circle cx="8.5" cy="8.5" r="1" fill="currentColor" />
-            <circle cx="15.5" cy="8.5" r="1" fill="currentColor" />
-            <circle cx="12" cy="12" r="1" fill="currentColor" />
-            <circle cx="8.5" cy="15.5" r="1" fill="currentColor" />
-            <circle cx="15.5" cy="15.5" r="1" fill="currentColor" />
-          </svg>
-        </button>
-
-        <button type="button" class="dock-locale-btn" @click="handleLocaleToggle">
-          {{ locale.toUpperCase() }}
+        <button type="button" class="hud-reset-btn" :aria-label="t('ui.resetView')" @click="emit('resetView')">
+          ⟲
         </button>
       </div>
-
-      <button type="button" class="mobile-reset-btn" :aria-label="t('ui.resetView')" @click="emit('resetView')">
-        ⟲
-      </button>
     </div>
+
+    <!-- Camada 2: Thumb Dock Principal (4 colunas iguais) -->
+    <nav class="mobile-thumb-dock" aria-label="Map navigation">
+      <!-- Colunas 1 e 2: Buscar e Panorama (vindos do MapDiscoveryTools) -->
+      <div class="discovery-grid-bridge">
+        <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
+          @search-state-change="
+            isRegionsOpen = false;
+          emit('searchStateChange', $event);
+          " @overlay-state-change="
+            isRegionsOpen = false;
+          emit('overlayStateChange', $event);
+          " @select-country="emit('selectCountry', $event)" />
+      </div>
+
+      <!-- Coluna 3: Seletor de Região -->
+      <button type="button" class="dock-tab-btn" :class="{ active: isRegionsOpen || activeRegionId !== 'world' }"
+        @click.stop="toggleRegionsPopover">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="10" />
+          <path
+            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+        </svg>
+
+        <span class="dock-tab-label">
+          {{ t(`regions.${activeRegionId || "world"}`) }}
+        </span>
+      </button>
+
+      <!-- Coluna 4: Descoberta Aleatória -->
+      <button type="button" class="dock-tab-btn" @click="handleRandomExplore">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect width="18" height="18" x="3" y="3" rx="3" />
+          <circle cx="8.5" cy="8.5" r="1" fill="currentColor" />
+          <circle cx="15.5" cy="8.5" r="1" fill="currentColor" />
+          <circle cx="12" cy="12" r="1" fill="currentColor" />
+          <circle cx="8.5" cy="15.5" r="1" fill="currentColor" />
+          <circle cx="15.5" cy="15.5" r="1" fill="currentColor" />
+        </svg>
+        <span class="dock-tab-label">
+          {{ locale === "pt" ? "Explorar" : "Explore" }}
+        </span>
+      </button>
+    </nav>
   </div>
 </template>
 
@@ -417,18 +427,16 @@ onBeforeUnmount(() => {
   }
 
   .mobile-only {
-    display: block;
+    display: flex;
   }
 
-  .mobile-dock-wrapper {
+  .mobile-footer-stack {
     position: fixed;
     left: 12px;
     right: 12px;
-    bottom: max(14px, env(safe-area-inset-bottom));
+    bottom: max(12px, env(safe-area-inset-bottom));
     z-index: 15;
-    display: flex;
     flex-direction: column;
-    align-items: center;
     gap: 8px;
     pointer-events: none;
     transition:
@@ -436,44 +444,36 @@ onBeforeUnmount(() => {
       transform 180ms ease;
   }
 
-  .mobile-dock-wrapper.drawer-open {
+  .mobile-footer-stack.drawer-open {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(18px);
     pointer-events: none;
   }
 
-  .mobile-dock-row {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+  /* Popover de Regiões */
+  .mobile-regions-popover {
     pointer-events: auto;
-  }
-
-  .mobile-dock {
-    position: relative;
     display: flex;
     align-items: center;
-    gap: 2px;
-    background: rgba(255, 255, 255, 0.97);
-    backdrop-filter: blur(12px);
-    padding: 5px;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 7px 10px;
     border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.42);
-    max-width: calc(100vw - 74px);
-    overflow: visible;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 10px 26px rgba(2, 6, 23, 0.36);
+    overflow-x: auto;
+    scrollbar-width: none;
   }
 
-  .dock-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
+  .mobile-regions-popover::-webkit-scrollbar {
+    display: none;
+  }
+
+  .region-chip {
     border: none;
-    background: transparent;
+    background: #f1f5f9;
     color: #1e293b;
-    padding: 8px 9px;
+    padding: 7px 13px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 700;
@@ -485,91 +485,206 @@ onBeforeUnmount(() => {
       color 150ms ease;
   }
 
-  .dock-btn.active {
+  .region-chip.active {
     background: var(--accent);
     color: #ffffff;
   }
 
-  .random-btn {
-    padding: 8px 8px;
-    color: #0f172a;
-  }
-
-  .mini-scale-dot {
-    width: 15px;
-    height: 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(15, 23, 42, 0.25);
-    flex-shrink: 0;
-  }
-
-  .dock-locale-btn {
-    border: none;
-    background: #f1f5f9;
-    color: #0f172a;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 8px 9px;
-    border-radius: 999px;
-    cursor: pointer;
-    flex-shrink: 0;
-  }
-
-  .mobile-reset-btn {
-    width: 42px;
-    height: 42px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    background: rgba(255, 255, 255, 0.97);
-    color: #0f172a;
-    font-size: 17px;
-    font-weight: 700;
+  /* Camada 1: HUD Contextual */
+  .mobile-hud-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.42);
-    cursor: pointer;
-    flex-shrink: 0;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
   }
 
-  .mobile-popover {
+  .hud-legend-pill {
+    pointer-events: auto;
+    flex: 1;
+    min-width: 0;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+  }
+
+  .hud-legend-text {
+    font-size: 9.5px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    color: #475569;
+    white-space: nowrap;
+  }
+
+  .hud-swatches {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .hud-swatch {
+    width: 17px;
+    height: 12px;
+    border-radius: 3px;
+    border: 1px solid rgba(15, 23, 42, 0.22);
+    padding: 0;
+    cursor: pointer;
+    transition:
+      transform 140ms ease,
+      border-color 140ms ease;
+  }
+
+  .hud-swatch.active {
+    transform: scale(1.22);
+    border: 1.5px solid #0f172a;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.25);
+  }
+
+  .hud-level-badge {
+    padding-left: 5px;
+    border-left: 1px solid #cbd5e1;
+    font-size: 10.5px;
+    font-weight: 800;
+    color: #0f172a;
+    white-space: nowrap;
+  }
+
+  .hud-utils-group {
     pointer-events: auto;
     display: flex;
     align-items: center;
-    gap: 6px;
-    background: rgba(255, 255, 255, 0.98);
-    padding: 8px 12px;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .hud-locale-pill {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 3px;
     border-radius: 999px;
-    box-shadow: 0 10px 28px rgba(2, 6, 23, 0.38);
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
   }
 
-  .mobile-popover::-webkit-scrollbar {
-    display: none;
-  }
-
-  .popover-chip {
+  .hud-locale-btn {
     border: none;
-    background: #f1f5f9;
-    color: #1e293b;
-    padding: 6px 12px;
+    background: transparent;
+    color: #475569;
+    font-size: 10.5px;
+    font-weight: 800;
+    height: 28px;
+    padding: 0 8px;
     border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-    white-space: nowrap;
     cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
   }
 
-  .popover-chip.active {
+  .hud-locale-btn.active {
     background: var(--accent);
     color: #ffffff;
   }
 
-  .mobile-swatch {
-    width: 26px;
+  .hud-reset-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
+    cursor: pointer;
+  }
+
+  /* Camada 2: Thumb Dock Principal (4 colunas iguais) */
+  .mobile-thumb-dock {
+    pointer-events: auto;
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: stretch;
+    gap: 4px;
+    height: 56px;
+    padding: 4px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.4);
+  }
+
+  .mobile-thumb-dock::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    backdrop-filter: blur(12px);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  /* Integra os 2 botões do MapDiscoveryTools como colunas 1 e 2 da grade */
+  .discovery-grid-bridge,
+  .discovery-grid-bridge :deep(> div) {
+    display: contents;
+  }
+
+  .discovery-grid-bridge :deep(> div > button),
+  .dock-tab-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    padding: 4px 2px;
+    border: none;
+    border-radius: 15px;
+    background: transparent;
+    box-shadow: none;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.1;
+    cursor: pointer;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .discovery-grid-bridge :deep(> div > button svg) {
+    width: 18px;
     height: 18px;
+    flex-shrink: 0;
+  }
+
+  .dock-tab-btn.active {
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    color: var(--accent);
+  }
+
+  .dock-tab-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .popover-up-enter-active,

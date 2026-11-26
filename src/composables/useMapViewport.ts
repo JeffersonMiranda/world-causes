@@ -33,18 +33,17 @@ export function useMapViewport({
   const showSemanticLabels = ref(false);
 
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
-    .scaleExtent([1, 5])
-    .clickDistance(8)
-    .filter((event: Event) => {
-      if (event.type === "dblclick") return false;
-      if (isMobile.value) return true;
-      return currentZoomK.value > 1.02;
-    })
-    .translateExtent([
-      [-120, -60],
-      [MAP_WIDTH + 120, MAP_HEIGHT + 60],
-    ])
-    .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+  .scaleExtent([1, 5])
+  .clickDistance(8)
+  .filter((event: Event) => {
+    if (event.type === "dblclick") return false;
+    if (isMobile.value) return true;
+    return currentZoomK.value > 1.02;
+  })
+  .translateExtent([
+    [-MAP_WIDTH * 0.45, -MAP_HEIGHT * 0.25],
+    [MAP_WIDTH * 1.45, MAP_HEIGHT * 1.25],
+  ]).on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       currentZoomK.value = event.transform.k;
 
       if (mapGroupRef.value) {
