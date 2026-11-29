@@ -32,7 +32,13 @@
     "closePanel": "Fechar painel",
     "switchLanguage": "Mudar idioma"
   },
-  "levels": ["Muito bom", "Bom", "Moderado", "Preocupante", "Crítico"],
+  "levels": [
+    "Muito bom",
+    "Bom",
+    "Moderado",
+    "Preocupante",
+    "Crítico"
+  ],
   "trends": {
     "worsening": "↘ Piorando",
     "improving": "↗ Melhorando",
@@ -85,7 +91,7 @@
     },
     "peace-freedom": {
       "label": "Paz & Liberdade",
-      "tagline": "Segurança no dia a dia, paz e liberdade de expressão"
+      "description": "Estabilidade institucional, segurança física e direitos civis."
     },
     "safe-shelter": {
       "label": "Moradia Digna",
