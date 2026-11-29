@@ -1,10 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
-import {
-  type TouchSensitivityPreset,
-  useMapViewport,
-} from "./../composables/useMapViewport";
+import { useMapViewport } from "./../composables/useMapViewport";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
 import type { SupportedLocale } from "../i18n";
@@ -76,15 +73,6 @@ const {
     }
   },
 });
-
-const TOUCH_SENSITIVITY_OPTIONS: {
-  id: TouchSensitivityPreset;
-  label: string;
-}[] = [
-  { id: "low", label: "Suave" },
-  { id: "medium", label: "Média" },
-  { id: "high", label: "Rápida" },
-];
 
 watchEffect((onCleanup) => {
   let isCancelled = false;
@@ -268,26 +256,6 @@ function handleMouseMove(event: MouseEvent) {
       @select="activeCause = $event"
     />
 
-    <!-- Menu temporário para calibrar a sensibilidade do arraste no Mobile -->
-    <div
-      v-if="isMobile && !isSearchModalOpen"
-      class="touch-sensitivity-debug"
-      role="group"
-      aria-label="Touch sensitivity test"
-    >
-      <span class="debug-tag">Toque:</span>
-      <button
-        v-for="opt in TOUCH_SENSITIVITY_OPTIONS"
-        :key="opt.id"
-        type="button"
-        class="debug-pill-btn"
-        :class="{ active: touchSensitivity === opt.id }"
-        @click="touchSensitivity = opt.id"
-      >
-        {{ opt.label }}
-      </button>
-    </div>
-
     <!-- Tooltip apenas no Desktop; no Mobile o toque abre direto o Bottom Sheet -->
     <CountryQuickTooltip
       v-if="!isMobile"
@@ -443,47 +411,6 @@ function handleMouseMove(event: MouseEvent) {
   );
   opacity: 0.7;
   pointer-events: none;
-}
-
-.touch-sensitivity-debug {
-  position: fixed;
-  top: 72px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 25;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px 6px;
-  border-radius: 999px;
-  background: rgba(15, 23, 42, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
-}
-
-.debug-tag {
-  padding-left: 6px;
-  font-size: 10px;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #94a3b8;
-}
-
-.debug-pill-btn {
-  border: none;
-  background: transparent;
-  color: #e2e8f0;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  cursor: pointer;
-}
-
-.debug-pill-btn.active {
-  background: var(--accent);
-  color: #ffffff;
 }
 
 .world-svg {
