@@ -9,7 +9,10 @@ import {
 
 type HungerMetricType = "undernourishment" | "food_insecurity";
 
-function classifyHunger(pct: number, type: HungerMetricType): 0 | 1 | 2 | 3 | 4 {
+function classifyHunger(
+  pct: number,
+  type: HungerMetricType,
+): 0 | 1 | 2 | 3 | 4 {
   if (type === "undernourishment") {
     if (pct <= 2.5) return 0;
     if (pct <= 5.0) return 1;

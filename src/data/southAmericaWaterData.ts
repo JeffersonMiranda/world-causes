@@ -30,13 +30,22 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
           "O Chile possui a maior cobertura de água potável gerenciada com segurança da América do Sul nas áreas urbanas, embora comunidades rurais no norte árido ainda enfrentem escassez hídrica sazonal.",
         metrics: [
           { label: "Água segura", value: "99,1%", source: "OMS / UNICEF JMP" },
-          { label: "Saneamento básico", value: "97,8%", source: "Banco Mundial" },
-          { label: "Desafio principal", value: "Secas rurais", source: "MOP Chile" },
+          {
+            label: "Saneamento básico",
+            value: "97,8%",
+            source: "Banco Mundial",
+          },
+          {
+            label: "Desafio principal",
+            value: "Secas rurais",
+            source: "MOP Chile",
+          },
         ],
         organizations: [
           {
             name: "Fundación Amulén",
-            focus: "Soluções de acesso à água em comunidades rurais isoladas do Chile",
+            focus:
+              "Soluções de acesso à água em comunidades rurais isoladas do Chile",
             url: "https://www.fundacionamulen.cl",
           },
         ],
@@ -49,12 +58,17 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         metrics: [
           { label: "Safe water", value: "99.1%", source: "WHO / UNICEF JMP" },
           { label: "Basic sanitation", value: "97.8%", source: "World Bank" },
-          { label: "Main challenge", value: "Rural droughts", source: "MOP Chile" },
+          {
+            label: "Main challenge",
+            value: "Rural droughts",
+            source: "MOP Chile",
+          },
         ],
         organizations: [
           {
             name: "Fundación Amulén",
-            focus: "Clean water solutions for isolated rural communities in Chile",
+            focus:
+              "Clean water solutions for isolated rural communities in Chile",
             url: "https://www.fundacionamulen.cl",
           },
         ],
@@ -79,7 +93,8 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         organizations: [
           {
             name: "Water.org América Latina",
-            focus: "Microfinanciamento para conexões residenciais de água e saneamento",
+            focus:
+              "Microfinanciamento para conexões residenciais de água e saneamento",
             url: "https://water.org",
           },
         ],
@@ -97,7 +112,8 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         organizations: [
           {
             name: "Water.org Latin America",
-            focus: "Microfinance for household water and sanitation connections",
+            focus:
+              "Microfinance for household water and sanitation connections",
             url: "https://water.org",
           },
         ],
@@ -115,14 +131,23 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         summary:
           "A grande maioria da população argentina tem acesso à água tratada, mas periferias de grandes centros e áreas rurais do norte ainda dependem de poços sem tratamento contínuo.",
         metrics: [
-          { label: "Acesso básico", value: "94,3%", source: "OMS / UNICEF JMP" },
-          { label: "Sem rede encanada", value: "~2,6 milhões", source: "INDEC / Banco Mundial" },
+          {
+            label: "Acesso básico",
+            value: "94,3%",
+            source: "OMS / UNICEF JMP",
+          },
+          {
+            label: "Sem rede encanada",
+            value: "~2,6 milhões",
+            source: "INDEC / Banco Mundial",
+          },
           { label: "Saneamento", value: "89,1%", source: "UNICEF" },
         ],
         organizations: [
           {
             name: "Proyecto Agua Segura",
-            focus: "Filtros microbiológicos e educação hídrica em escolas rurais",
+            focus:
+              "Filtros microbiológicos e educação hídrica em escolas rurais",
             url: "https://aguasegura.com.ar",
           },
         ],
@@ -134,13 +159,18 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
           "Most Argentines have access to treated water, though peri-urban neighborhoods and northern rural areas still rely on wells without continuous treatment.",
         metrics: [
           { label: "Basic access", value: "94.3%", source: "WHO / UNICEF JMP" },
-          { label: "Without piped water", value: "~2.6 million", source: "INDEC / World Bank" },
+          {
+            label: "Without piped water",
+            value: "~2.6 million",
+            source: "INDEC / World Bank",
+          },
           { label: "Sanitation", value: "89.1%", source: "UNICEF" },
         ],
         organizations: [
           {
             name: "Proyecto Agua Segura",
-            focus: "Microbiological filters and water education in rural schools",
+            focus:
+              "Microbiological filters and water education in rural schools",
             url: "https://aguasegura.com.ar",
           },
         ],
@@ -161,17 +191,23 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         metrics: [
           { label: "Sem água tratada", value: "33 milhões", source: "SNIS" },
           { label: "Água segura", value: "87,5%", source: "OMS / UNICEF JMP" },
-          { label: "Sem coleta de esgoto", value: "90 milhões", source: "Trata Brasil" },
+          {
+            label: "Sem coleta de esgoto",
+            value: "90 milhões",
+            source: "Trata Brasil",
+          },
         ],
         organizations: [
           {
             name: "ASA — Articulação Semiárido Brasileiro",
-            focus: "Construção de cisternas de captação de água da chuva para famílias rurais",
+            focus:
+              "Construção de cisternas de captação de água da chuva para famílias rurais",
             url: "https://www.asabrasil.org.br",
           },
           {
             name: "Instituto Trata Brasil",
-            focus: "Monitoramento e mobilização pela universalização do saneamento",
+            focus:
+              "Monitoramento e mobilização pela universalização do saneamento",
             url: "https://tratabrasil.org.br",
           },
         ],
@@ -184,12 +220,17 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         metrics: [
           { label: "No treated water", value: "33 million", source: "SNIS" },
           { label: "Safe water", value: "87.5%", source: "WHO / UNICEF JMP" },
-          { label: "No sewage network", value: "90 million", source: "Trata Brasil" },
+          {
+            label: "No sewage network",
+            value: "90 million",
+            source: "Trata Brasil",
+          },
         ],
         organizations: [
           {
             name: "ASA — Brazilian Semi-Arid Articulation",
-            focus: "Rainwater harvesting cisterns for rural families in drought-prone areas",
+            focus:
+              "Rainwater harvesting cisterns for rural families in drought-prone areas",
             url: "https://www.asabrasil.org.br",
           },
           {
@@ -213,13 +254,18 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
           "As grandes cidades colombianas contam com sistemas modernos de abastecimento, enquanto zonas rurais e regiões costeiras do Pacífico sofrem com infraestrutura precária.",
         metrics: [
           { label: "Água segura", value: "79,2%", source: "OMS / UNICEF JMP" },
-          { label: "Déficit rural", value: "41% sem rede", source: "Banco Mundial" },
+          {
+            label: "Déficit rural",
+            value: "41% sem rede",
+            source: "Banco Mundial",
+          },
           { label: "Saneamento básico", value: "84,6%", source: "UNICEF" },
         ],
         organizations: [
           {
             name: "WaterAid Colômbia",
-            focus: "Sistemas comunitários de água limpa em La Guajira e zonas rurais",
+            focus:
+              "Sistemas comunitários de água limpa em La Guajira e zonas rurais",
             url: "https://www.wateraid.org",
           },
         ],
@@ -237,7 +283,8 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         organizations: [
           {
             name: "WaterAid Colombia",
-            focus: "Community-led clean water systems in La Guajira and rural areas",
+            focus:
+              "Community-led clean water systems in La Guajira and rural areas",
             url: "https://www.wateraid.org",
           },
         ],
@@ -343,7 +390,11 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
           "Mais de 3 milhões de peruanos ainda não têm acesso à rede pública de água, especialmente nas encostas áridas de Lima e em vilarejos isolados dos Andes e da Amazônia.",
         metrics: [
           { label: "Água segura", value: "57,3%", source: "OMS / UNICEF JMP" },
-          { label: "Sem rede pública", value: "3,1 milhões", source: "INEI Peru" },
+          {
+            label: "Sem rede pública",
+            value: "3,1 milhões",
+            source: "INEI Peru",
+          },
           { label: "Cobertura rural", value: "26,4% segura", source: "UNICEF" },
         ],
         organizations: [
@@ -361,7 +412,11 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
           "Over 3 million Peruvians still lack piped public water, particularly on Lima's arid hillsides and in remote Andean and Amazonian villages.",
         metrics: [
           { label: "Safe water", value: "57.3%", source: "WHO / UNICEF JMP" },
-          { label: "Without piped grid", value: "3.1 million", source: "INEI Peru" },
+          {
+            label: "Without piped grid",
+            value: "3.1 million",
+            source: "INEI Peru",
+          },
           { label: "Rural safe water", value: "26.4%", source: "UNICEF" },
         ],
         organizations: [
@@ -435,7 +490,8 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         organizations: [
           {
             name: "UNICEF América Latina e Caribe",
-            focus: "Programas WASH (água, saneamento e higiene) em comunidades remotas",
+            focus:
+              "Programas WASH (água, saneamento e higiene) em comunidades remotas",
             url: "https://www.unicef.org/lac",
           },
         ],
@@ -453,7 +509,8 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         organizations: [
           {
             name: "UNICEF Latin America & Caribbean",
-            focus: "WASH water, sanitation, and hygiene programs in remote communities",
+            focus:
+              "WASH water, sanitation, and hygiene programs in remote communities",
             url: "https://www.unicef.org/lac",
           },
         ],
@@ -515,14 +572,23 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         summary:
           "A deterioração da infraestrutura elétrica e de bombeamento faz com que milhões de famílias recebam água apenas alguns dias por semana, elevando o risco sanitário.",
         metrics: [
-          { label: "Serviço intermitente", value: ">60% dos lares", source: "Observatorio Venezolano" },
+          {
+            label: "Serviço intermitente",
+            value: ">60% dos lares",
+            source: "Observatorio Venezolano",
+          },
           { label: "Água segura", value: "52,8%", source: "OMS / UNICEF JMP" },
-          { label: "Pessoas em necessidade", value: "4,3 milhões", source: "ONU OCHA" },
+          {
+            label: "Pessoas em necessidade",
+            value: "4,3 milhões",
+            source: "ONU OCHA",
+          },
         ],
         organizations: [
           {
             name: "UNICEF Venezuela (WASH)",
-            focus: "Reabilitação de estações de tratamento e distribuição de água segura",
+            focus:
+              "Reabilitação de estações de tratamento e distribuição de água segura",
             url: "https://www.unicef.org/venezuela",
           },
         ],
@@ -533,14 +599,19 @@ export const SOUTH_AMERICA_WATER_DATA: Record<string, CountryCauseRecord> = {
         summary:
           "Deteriorating power and pumping infrastructure leaves millions of households with water only a few days per week, heightening public health risks.",
         metrics: [
-          { label: "Intermittent supply", value: ">60% of homes", source: "Venezuelan Observatory" },
+          {
+            label: "Intermittent supply",
+            value: ">60% of homes",
+            source: "Venezuelan Observatory",
+          },
           { label: "Safe water", value: "52.8%", source: "WHO / UNICEF JMP" },
           { label: "People in need", value: "4.3 million", source: "UN OCHA" },
         ],
         organizations: [
           {
             name: "UNICEF Venezuela (WASH)",
-            focus: "Rehabilitating water treatment plants and safe water distribution",
+            focus:
+              "Rehabilitating water treatment plants and safe water distribution",
             url: "https://www.unicef.org/venezuela",
           },
         ],

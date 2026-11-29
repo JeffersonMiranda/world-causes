@@ -30,7 +30,9 @@ function computeTrend(
 
 async function runEnergyFetch() {
   console.time("Energia Limpa - Tempo total");
-  console.log("Buscando indicadores IEA / IRENA / Banco Mundial de Energia Limpa...");
+  console.log(
+    "Buscando indicadores IEA / IRENA / Banco Mundial de Energia Limpa...",
+  );
 
   const finalEnergyMap = await fetchIndicatorSeries("EG.FEC.RNEW.ZS");
   await sleep(650);
@@ -87,7 +89,9 @@ async function runEnergyFetch() {
       },
       {
         label: "Cozinha limpa",
-        value: cleanCookingLatest ? formatPctPt(cleanCookingLatest.value!) : "—",
+        value: cleanCookingLatest
+          ? formatPctPt(cleanCookingLatest.value!)
+          : "—",
         source: `WHO (${cleanCookingLatest?.date ?? year})`,
       },
       {
@@ -105,7 +109,9 @@ async function runEnergyFetch() {
       },
       {
         label: "Clean cooking",
-        value: cleanCookingLatest ? formatPctEn(cleanCookingLatest.value!) : "—",
+        value: cleanCookingLatest
+          ? formatPctEn(cleanCookingLatest.value!)
+          : "—",
         source: `WHO (${cleanCookingLatest?.date ?? year})`,
       },
       {

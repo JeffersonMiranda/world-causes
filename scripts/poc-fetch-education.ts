@@ -18,7 +18,7 @@ function classifySecondaryEnrollment(
     if (pct >= 78) return 1; // Bom
     if (pct >= 60) return 2; // Moderado
     if (pct >= 40) return 3; // Preocupante
-    return 4;                // Crítico
+    return 4; // Crítico
   }
 
   // Fallback de matrícula bruta (tende a ser ~5-10% mais alta que a líquida)
@@ -101,9 +101,7 @@ async function runEducationFetch() {
       },
       {
         label: "Crianças fora da escola",
-        value: outOfSchoolLatest
-          ? formatPctPt(outOfSchoolLatest.value!)
-          : "—",
+        value: outOfSchoolLatest ? formatPctPt(outOfSchoolLatest.value!) : "—",
         source: `UNESCO (${outOfSchoolLatest?.date ?? year})`,
       },
       {
@@ -121,9 +119,7 @@ async function runEducationFetch() {
       },
       {
         label: "Children out of school",
-        value: outOfSchoolLatest
-          ? formatPctEn(outOfSchoolLatest.value!)
-          : "—",
+        value: outOfSchoolLatest ? formatPctEn(outOfSchoolLatest.value!) : "—",
         source: `UNESCO (${outOfSchoolLatest?.date ?? year})`,
       },
       {

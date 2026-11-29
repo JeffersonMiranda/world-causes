@@ -32,13 +32,7 @@
     "closePanel": "Fechar painel",
     "switchLanguage": "Mudar idioma"
   },
-  "levels": [
-    "Muito bom",
-    "Bom",
-    "Moderado",
-    "Preocupante",
-    "Crítico"
-  ],
+  "levels": ["Muito bom", "Bom", "Moderado", "Preocupante", "Crítico"],
   "trends": {
     "worsening": "↘ Piorando",
     "improving": "↗ Melhorando",

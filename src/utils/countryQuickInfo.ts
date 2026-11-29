@@ -1,6 +1,9 @@
 import type { GlobalCause } from "../constants/causesCatalog";
 import { i18n, type SupportedLocale } from "../i18n";
-import type { CauseMetricItem, DynamicCountrySummary } from "../services/causesDataService";
+import type {
+  CauseMetricItem,
+  DynamicCountrySummary,
+} from "../services/causesDataService";
 import { getLocalizedCountryName, NUMERIC_TO_ALPHA2 } from "./countryNames";
 
 export type TrendDirection = "worsening" | "stable" | "improving";

@@ -173,7 +173,10 @@ onUnmounted(() => {
       :class="{ active: isPanoramaOpen }"
       :style="
         isPanoramaOpen
-          ? { backgroundColor: activeCause.accent, borderColor: activeCause.accent }
+          ? {
+              backgroundColor: activeCause.accent,
+              borderColor: activeCause.accent,
+            }
           : undefined
       "
       :aria-label="t('ui.panorama')"
@@ -437,7 +440,10 @@ onUnmounted(() => {
   border-radius: 20px;
   padding: 18px;
   box-shadow: 0 20px 44px rgba(2, 6, 23, 0.45);
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -572,7 +578,10 @@ onUnmounted(() => {
   align-items: flex-start;
   justify-content: center;
   padding: 40px 14px 14px;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 .search-modal {

@@ -303,33 +303,58 @@ onUnmounted(() => {
 
 <template>
   <Transition name="drawer">
-    <aside v-if="isOpen && insight" ref="drawerRef" class="country-drawer" :class="`sheet-${sheetState}`"
-      :style="sheetDynamicStyle" @touchstart.passive="handleTouchStart" @touchmove.passive="handleTouchMove"
-      @touchend="handleTouchEnd">
+    <aside
+      v-if="isOpen && insight"
+      ref="drawerRef"
+      class="country-drawer"
+      :class="`sheet-${sheetState}`"
+      :style="sheetDynamicStyle"
+      @touchstart.passive="handleTouchStart"
+      @touchmove.passive="handleTouchMove"
+      @touchend="handleTouchEnd"
+    >
       <!-- Alça de arraste visível apenas no mobile -->
-      <button type="button" class="mobile-drag-handle" :aria-label="sheetState === 'peek'
-        ? locale === 'pt'
-          ? 'Expandir detalhes'
-          : 'Expand details'
-        : locale === 'pt'
-          ? 'Recolher detalhes'
-          : 'Collapse details'
-        " @click="toggleSheetExpand">
+      <button
+        type="button"
+        class="mobile-drag-handle"
+        :aria-label="
+          sheetState === 'peek'
+            ? locale === 'pt'
+              ? 'Expandir detalhes'
+              : 'Expand details'
+            : locale === 'pt'
+              ? 'Recolher detalhes'
+              : 'Collapse details'
+        "
+        @click="toggleSheetExpand"
+      >
         <span class="drag-pill" />
       </button>
 
       <!-- Cabeçalho alinhado à esquerda com bandeira maior -->
       <header class="drawer-header">
         <div class="drawer-title-group">
-          <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-lg" />
+          <img
+            v-if="insight.flagUrl"
+            :src="insight.flagUrl"
+            :alt="insight.displayName"
+            class="rect-flag-lg"
+          />
           <span v-else class="drawer-flag">{{ insight.flag }}</span>
 
           <div class="drawer-title-text">
             <h2>{{ insight.displayName }}</h2>
             <span class="drawer-cause-subtitle">
-              <span class="cause-inline-dot" :style="{ backgroundColor: activeCause.accent }" />
+              <span
+                class="cause-inline-dot"
+                :style="{ backgroundColor: activeCause.accent }"
+              />
               {{ t(`causes.${activeCause.id}.label`) }}
-              <span v-if="insight.hasData" class="mobile-peek-badge" :style="{ backgroundColor: fillColor }">
+              <span
+                v-if="insight.hasData"
+                class="mobile-peek-badge"
+                :style="{ backgroundColor: fillColor }"
+              >
                 {{ insight.levelLabel }}
               </span>
             </span>
@@ -337,18 +362,38 @@ onUnmounted(() => {
         </div>
 
         <div class="header-actions">
-          <button type="button" class="tour-nav-btn mobile-only-flex"
-            :aria-label="locale === 'pt' ? 'País anterior' : 'Previous country'" @click="emit('prevCountry')">
+          <button
+            type="button"
+            class="tour-nav-btn mobile-only-flex"
+            :aria-label="locale === 'pt' ? 'País anterior' : 'Previous country'"
+            @click="emit('prevCountry')"
+          >
             ‹
           </button>
-          <button type="button" class="tour-nav-btn mobile-only-flex"
-            :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'" @click="emit('nextCountry')">
+          <button
+            type="button"
+            class="tour-nav-btn mobile-only-flex"
+            :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'"
+            @click="emit('nextCountry')"
+          >
             ›
           </button>
 
-          <button type="button" class="close-btn" :aria-label="t('ui.closePanel')" @click="emit('close')">
-            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6"
-              stroke-linecap="round">
+          <button
+            type="button"
+            class="close-btn"
+            :aria-label="t('ui.closePanel')"
+            @click="emit('close')"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            >
               <path d="M18 6 6 18M6 6l12 12" />
             </svg>
           </button>
@@ -358,17 +403,30 @@ onUnmounted(() => {
       <!-- Conteúdo Principal da Causa -->
       <template v-if="insight.hasData">
         <!-- Hero Card: Sempre visível no Peek e no Full -->
-        <section class="hero-metric-card" :style="{
-          '--level-color': fillColor,
-          '--cause-color': activeCause.accent,
-        }">
-          <div v-if="radialPercentage !== null" class="radial-gauge" aria-hidden="true">
+        <section
+          class="hero-metric-card"
+          :style="{
+            '--level-color': fillColor,
+            '--cause-color': activeCause.accent,
+          }"
+        >
+          <div
+            v-if="radialPercentage !== null"
+            class="radial-gauge"
+            aria-hidden="true"
+          >
             <svg viewBox="0 0 56 56" class="radial-svg">
               <circle cx="28" cy="28" :r="RING_RADIUS" class="radial-track" />
-              <circle cx="28" cy="28" :r="RING_RADIUS" class="radial-progress" :style="{
-                strokeDasharray: RING_CIRCUMFERENCE,
-                strokeDashoffset: ringDashOffset,
-              }" />
+              <circle
+                cx="28"
+                cy="28"
+                :r="RING_RADIUS"
+                class="radial-progress"
+                :style="{
+                  strokeDasharray: RING_CIRCUMFERENCE,
+                  strokeDashoffset: ringDashOffset,
+                }"
+              />
             </svg>
             <span class="radial-value">{{ radialPercentage.toFixed(0) }}%</span>
           </div>
@@ -379,7 +437,11 @@ onUnmounted(() => {
               <span class="trend-pill compact" :class="insight.trend">
                 {{ insight.trendLabel }}
               </span>
-              <button type="button" class="expand-sheet-btn" @click="toggleSheetExpand">
+              <button
+                type="button"
+                class="expand-sheet-btn"
+                @click="toggleSheetExpand"
+              >
                 {{
                   sheetState === "peek"
                     ? locale === "pt"
@@ -399,64 +461,158 @@ onUnmounted(() => {
           <!-- Subcards de Indicadores Complementares -->
           <section v-if="insight.metrics?.length" class="metrics-section">
             <div class="metrics-grid">
-              <article v-for="metric in insight.metrics" :key="metric.label" class="metric-card">
+              <article
+                v-for="metric in insight.metrics"
+                :key="metric.label"
+                class="metric-card"
+              >
                 <div class="metric-card-top">
-                  <span class="metric-icon-badge" :class="getMetricIconType(metric.label)">
-                    <svg v-if="getMetricIconType(metric.label) === 'rural'" viewBox="0 0 24 24" width="13" height="13"
-                      fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" />
+                  <span
+                    class="metric-icon-badge"
+                    :class="getMetricIconType(metric.label)"
+                  >
+                    <svg
+                      v-if="getMetricIconType(metric.label) === 'rural'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+                      />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'sanitation'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="
+                        getMetricIconType(metric.label) === 'sanitation'
+                      "
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'nature'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
-                      <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                    <svg
+                      v-else-if="getMetricIconType(metric.label) === 'nature'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                      />
+                      <path
+                        d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+                      />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'stress'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
-                      <path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z" />
+                    <svg
+                      v-else-if="getMetricIconType(metric.label) === 'stress'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"
+                      />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'education'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="
+                        getMetricIconType(metric.label) === 'education'
+                      "
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                       <path d="M6 12v5c3 3 9 3 12 0v-5" />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'food'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="getMetricIconType(metric.label) === 'food'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path
-                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.91 4.91 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.91 4.91 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"
+                      />
                       <path d="M10 2c1 .5 2 2 2 5" />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'health'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="getMetricIconType(metric.label) === 'health'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path
-                        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+                        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                      />
                     </svg>
 
-                    <svg v-else-if="getMetricIconType(metric.label) === 'energy'" viewBox="0 0 24 24" width="13"
-                      height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="getMetricIconType(metric.label) === 'energy'"
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
                     </svg>
 
-                    <svg v-else viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor"
-                      stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      v-else
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
                     </svg>
                   </span>
@@ -470,11 +626,18 @@ onUnmounted(() => {
 
                 <div class="metric-right">
                   <strong class="metric-value">{{ metric.value }}</strong>
-                  <div v-if="extractSinglePct(metric.value) !== null" class="metric-mini-bar" aria-hidden="true">
-                    <div class="metric-mini-fill" :style="{
-                      width: `${extractSinglePct(metric.value)}%`,
-                      backgroundColor: activeCause.accent,
-                    }" />
+                  <div
+                    v-if="extractSinglePct(metric.value) !== null"
+                    class="metric-mini-bar"
+                    aria-hidden="true"
+                  >
+                    <div
+                      class="metric-mini-fill"
+                      :style="{
+                        width: `${extractSinglePct(metric.value)}%`,
+                        backgroundColor: activeCause.accent,
+                      }"
+                    />
                   </div>
                 </div>
               </article>
@@ -489,12 +652,15 @@ onUnmounted(() => {
                   t("ui.currentSituation")
                 }}</span>
                 <div class="status-badge-row">
-                  <span class="status-dot-lg" :style="{
-                    backgroundColor:
-                      previewStepIndex !== null
-                        ? activeCause.scale[previewStepIndex]
-                        : fillColor,
-                  }" />
+                  <span
+                    class="status-dot-lg"
+                    :style="{
+                      backgroundColor:
+                        previewStepIndex !== null
+                          ? activeCause.scale[previewStepIndex]
+                          : fillColor,
+                    }"
+                  />
                   <strong class="status-title">
                     {{ activeStepLabel }}
                   </strong>
@@ -506,16 +672,43 @@ onUnmounted(() => {
                   t("ui.recentDirection")
                 }}</span>
                 <span class="trend-pill" :class="insight.trend">
-                  <svg v-if="insight.trend === 'improving'" viewBox="0 0 24 24" width="12" height="12" fill="none"
-                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    v-if="insight.trend === 'improving'"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M7 17 17 7M7 7h10v10" />
                   </svg>
-                  <svg v-else-if="insight.trend === 'worsening'" viewBox="0 0 24 24" width="12" height="12" fill="none"
-                    stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    v-else-if="insight.trend === 'worsening'"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="m7 7 10 10M17 7v10H7" />
                   </svg>
-                  <svg v-else viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor"
-                    stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    v-else
+                    viewBox="0 0 24 24"
+                    width="12"
+                    height="12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M5 12h14m-5-5 5 5-5 5" />
                   </svg>
                   {{ insight.trendLabel.replace(/^[↗↘→]\s*/, "") }}
@@ -523,17 +716,32 @@ onUnmounted(() => {
               </div>
             </div>
 
-            <div class="scale-steps" role="group" :aria-label="t('ui.currentSituation')">
-              <button v-for="(color, idx) in activeCause.scale" :key="idx" type="button" class="scale-step-btn" :class="{
-                current: idx === insight.level,
-                previewing: previewStepIndex === idx,
-              }" :title="levelLabels[idx]" :style="{
-                backgroundColor: color,
-                opacity:
-                  idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
-              }" @mouseenter="previewStepIndex = idx" @mouseleave="previewStepIndex = null" @click="
+            <div
+              class="scale-steps"
+              role="group"
+              :aria-label="t('ui.currentSituation')"
+            >
+              <button
+                v-for="(color, idx) in activeCause.scale"
+                :key="idx"
+                type="button"
+                class="scale-step-btn"
+                :class="{
+                  current: idx === insight.level,
+                  previewing: previewStepIndex === idx,
+                }"
+                :title="levelLabels[idx]"
+                :style="{
+                  backgroundColor: color,
+                  opacity:
+                    idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
+                }"
+                @mouseenter="previewStepIndex = idx"
+                @mouseleave="previewStepIndex = null"
+                @click="
                   previewStepIndex = previewStepIndex === idx ? null : idx
-                  " />
+                "
+              />
             </div>
 
             <div class="scale-extremes">
@@ -547,11 +755,21 @@ onUnmounted(() => {
             <div class="fact-cell">
               <div class="fact-top">
                 <span class="fact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                     <circle cx="9" cy="7" r="4" />
-                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                    <path
+                      d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                    />
                   </svg>
                 </span>
                 <span class="fact-label">{{ t("ui.population") }}</span>
@@ -564,9 +782,19 @@ onUnmounted(() => {
             <div class="fact-cell">
               <div class="fact-top">
                 <span class="fact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"
+                    />
                   </svg>
                 </span>
                 <span class="fact-label">{{ t("ui.urbanPop") }}</span>
@@ -579,10 +807,20 @@ onUnmounted(() => {
             <div class="fact-cell">
               <div class="fact-top">
                 <span class="fact-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                    stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="13"
+                    height="13"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <circle cx="12" cy="12" r="9" />
-                    <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11" />
+                    <path
+                      d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11"
+                    />
                   </svg>
                 </span>
                 <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
@@ -595,13 +833,25 @@ onUnmounted(() => {
 
           <!-- Rodapé Fixo de Exploração Rápida no Mobile (Estado 3) -->
           <footer class="mobile-sheet-footer">
-            <button type="button" class="sheet-nav-pill" @click="emit('prevCountry')">
+            <button
+              type="button"
+              class="sheet-nav-pill"
+              @click="emit('prevCountry')"
+            >
               ‹ {{ locale === "pt" ? "Anterior" : "Previous" }}
             </button>
-            <button type="button" class="sheet-nav-pill random" @click="emit('randomCountry')">
+            <button
+              type="button"
+              class="sheet-nav-pill random"
+              @click="emit('randomCountry')"
+            >
               🎲 {{ locale === "pt" ? "Aleatório" : "Random" }}
             </button>
-            <button type="button" class="sheet-nav-pill" @click="emit('nextCountry')">
+            <button
+              type="button"
+              class="sheet-nav-pill"
+              @click="emit('nextCountry')"
+            >
               {{ locale === "pt" ? "Próximo" : "Next" }} ›
             </button>
           </footer>
@@ -611,8 +861,16 @@ onUnmounted(() => {
       <template v-else>
         <div class="empty-state-box">
           <div class="empty-icon">
-            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
+            <svg
+              viewBox="0 0 24 24"
+              width="19"
+              height="19"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
               <circle cx="12" cy="12" r="10" />
               <path d="M12 16v-4M12 8h.01" />
             </svg>
@@ -1388,9 +1646,11 @@ onUnmounted(() => {
     gap: 6px;
     padding: 10px 0 4px;
     margin-top: 2px;
-    background: linear-gradient(to top,
-        #f1f5f9 78%,
-        rgba(241, 245, 249, 0) 100%);
+    background: linear-gradient(
+      to top,
+      #f1f5f9 78%,
+      rgba(241, 245, 249, 0) 100%
+    );
   }
 
   .sheet-nav-pill {

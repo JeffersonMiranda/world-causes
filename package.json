@@ -9,9 +9,8 @@
 		"preview": "vite preview",
 		"test": "vitest run",
 		"test:watch": "vitest",
-		"lint": "biome lint .",
-		"format": "biome format --write .",
-		"check": "biome check --write .",
+		"lint": "eslint . --fix",
+		"format": "prettier --write src/ scripts/",
 		"fetch-hunger": "npx tsx scripts/poc-fetch-hunger",
 		"fetch-energy": "npx tsx scripts/poc-fetch-energy",
 		"fetch-water": "npx tsx scripts/poc-fetch-water",
@@ -26,14 +25,12 @@
 		"d3-selection": "^3.0.1",
 		"d3-transition": "^3.0.2",
 		"d3-zoom": "^3.0.1",
-		"geojson": "^0.5.0",
 		"topojson-client": "^3.1.0",
 		"vue": "^3.5.44",
 		"vue-i18n": "11",
 		"world-atlas": "^2.0.2"
 	},
 	"devDependencies": {
-		"@biomejs/biome": "^2.6.8",
 		"@types/d3-ease": "^3",
 		"@types/d3-geo": "^3.1.1",
 		"@types/d3-selection": "^3.0.12",
@@ -44,12 +41,20 @@
 		"@types/topojson-client": "^3.1.5",
 		"@types/topojson-specification": "^1.0.5",
 		"@vitejs/plugin-vue": "^6.0.10",
+		"@vue/eslint-config-prettier": "^10.2.0",
+		"@vue/eslint-config-typescript": "^14.9.0",
 		"@vue/test-utils": "^2.6.0",
 		"@vue/tsconfig": "^0.9.1",
+		"eslint": "^10.16.0",
+		"eslint-plugin-vue": "^10.12.1",
+		"jiti": "^2.7.0",
 		"jsdom": "^31.0.1",
+		"prettier": "^3.10.1",
 		"typescript": "~6.0.3",
 		"vite": "^8.3.6",
 		"vitest": "^5.1.1",
+		"vue-eslint-parser": "^10.4.2",
 		"vue-tsc": "^3.3.14"
-	}
+	},
+	"packageManager": "pnpm@12.23.0+sha512.02da94ffaf133f46074322afe552f90d40b5f71ae259aefbccdacc5085b1d617e98d65e0131f5748b9b67445978ee5055d7d59a473f1eef0d504854fefcd5975"
 }

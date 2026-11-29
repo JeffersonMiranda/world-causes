@@ -11,8 +11,8 @@ function classifyForestCover(pct: number): 0 | 1 | 2 | 3 | 4 {
   if (pct >= 50) return 0; // Floresta densa / Muito bom
   if (pct >= 35) return 1; // Boa cobertura
   if (pct >= 20) return 2; // Cobertura moderada
-  if (pct >= 8) return 3;  // Baixa cobertura / Preocupante
-  return 4;                // Crítico / Muito baixa cobertura
+  if (pct >= 8) return 3; // Baixa cobertura / Preocupante
+  return 4; // Crítico / Muito baixa cobertura
 }
 
 function computeForestTrend(

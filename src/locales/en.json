@@ -32,15 +32,9 @@
     "closePanel": "Close panel",
     "switchLanguage": "Switch language"
   },
-  "levels": [
-    "Very good",
-    "Good",
-    "Moderate",
-    "Concerning",
-    "Critical"
-  ],
+  "levels": ["Very good", "Good", "Moderate", "Concerning", "Critical"],
   "trends": {
-   "worsening": "↘ Worsening",
+    "worsening": "↘ Worsening",
     "improving": "↗ Improving",
     "stable": "→ Stable"
   },

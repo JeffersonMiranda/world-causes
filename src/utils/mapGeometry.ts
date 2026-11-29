@@ -1,5 +1,10 @@
-import { geoDistance, geoEquirectangular, geoGraticule10, geoPath } from "d3-geo";
-import type { Feature, Geometry } from "geojson";
+import {
+  type GeoPermissibleObjects,
+  geoDistance,
+  geoEquirectangular,
+  geoGraticule10,
+  geoPath,
+} from "d3-geo";
 import { feature } from "topojson-client";
 import worldData from "world-atlas/countries-110m.json";
 
@@ -22,8 +27,37 @@ export interface RegionPreset {
   mobileScale: number;
 }
 
+export interface MapScene {
+  graticulePath: string;
+  countries: CountryFeature[];
+  labelableCountries: CountryFeature[];
+}
+
+type RawCountryFeature = GeoPermissibleObjects & {
+  id?: string | number;
+  properties?: {
+    name?: string;
+    [key: string]: unknown;
+  };
+};
+
+interface LabelBox {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
+
 export const MAP_WIDTH = 960;
 export const MAP_HEIGHT = 480;
+
+const DEFAULT_FALLBACK_REGION: RegionPreset = {
+  id: "americas",
+  label: "Américas",
+  center: [-62, -10],
+  desktopScale: 2.0,
+  mobileScale: 2.7,
+};
 
 export const REGION_PRESETS: RegionPreset[] = [
   {
@@ -33,13 +67,7 @@ export const REGION_PRESETS: RegionPreset[] = [
     desktopScale: 1,
     mobileScale: 1.7,
   },
-  {
-    id: "americas",
-    label: "Américas",
-    center: [-62, -10],
-    desktopScale: 2.0,
-    mobileScale: 2.7,
-  },
+  DEFAULT_FALLBACK_REGION,
   {
     id: "europe",
     label: "Europa",
@@ -70,10 +98,35 @@ export const REGION_PRESETS: RegionPreset[] = [
   },
 ];
 
+const SHORT_LABEL_ALIASES: Record<string, string> = {
+  "United States of America": "USA",
+  "Democratic Republic of the Congo": "DRC",
+  "Central African Republic": "CAR",
+  "Republic of the Congo": "Congo",
+  "United Kingdom": "UK",
+  "Russian Federation": "Russia",
+  "South Sudan": "S. Sudan",
+  "Côte d'Ivoire": "Ivory Coast",
+  "Bosnia and Herz.": "Bosnia",
+  "Dominican Rep.": "Dom. Rep.",
+  "Solomon Is.": "Solomon Is.",
+  "Eq. Guinea": "Eq. Guinea",
+};
+
+const ANTARCTICA_ISO_NUMERIC = "010";
+
 // Projeção retangular contínua (sem borda oval de globo)
 const mapProjection = geoEquirectangular()
   .scale(152)
   .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 24]);
+
+let cachedScene: MapScene | null = null;
+
+function getRegionById(id: string): RegionPreset {
+  return (
+    REGION_PRESETS.find((region) => region.id === id) ?? DEFAULT_FALLBACK_REGION
+  );
+}
 
 export function projectGeoPoint(coords: [number, number]): [number, number] {
   return mapProjection(coords) ?? [MAP_WIDTH / 2, MAP_HEIGHT / 2];
@@ -84,21 +137,17 @@ export function detectUserRegion(): RegionPreset {
     const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
     const regionPrefix = timeZone.split("/")[0]?.toLowerCase() ?? "";
 
-    if (regionPrefix === "america") return REGION_PRESETS[1] as RegionPreset;
-    if (regionPrefix === "europe") return REGION_PRESETS[2] as RegionPreset;
-    if (regionPrefix === "africa") return REGION_PRESETS[3] as RegionPreset;
-    if (regionPrefix === "asia") return REGION_PRESETS[4] as RegionPreset;
+    if (regionPrefix === "america") return getRegionById("americas");
+    if (regionPrefix === "europe") return getRegionById("europe");
+    if (regionPrefix === "africa") return getRegionById("africa");
+    if (regionPrefix === "asia") return getRegionById("asia");
     if (regionPrefix === "australia" || regionPrefix === "pacific") {
-      return REGION_PRESETS[5] as RegionPreset;
+      return getRegionById("oceania");
     }
   } catch {
-    // Fallback silencioso
+    // Fallback silencioso caso Intl não esteja disponível
   }
-  return REGION_PRESETS[1] as RegionPreset;
-}
-
-interface CountryProperties {
-  name?: string;
+  return DEFAULT_FALLBACK_REGION;
 }
 
 function hashCountryLevel(id: string): number {
@@ -110,28 +159,7 @@ function hashCountryLevel(id: string): number {
 }
 
 function formatShortLabel(name: string): string {
-  const aliases: Record<string, string> = {
-    "United States of America": "USA",
-    "Democratic Republic of the Congo": "DRC",
-    "Central African Republic": "CAR",
-    "Republic of the Congo": "Congo",
-    "United Kingdom": "UK",
-    "Russian Federation": "Russia",
-    "South Sudan": "S. Sudan",
-    "Côte d'Ivoire": "Ivory Coast",
-    "Bosnia and Herz.": "Bosnia",
-    "Dominican Rep.": "Dom. Rep.",
-    "Solomon Is.": "Solomon Is.",
-    "Eq. Guinea": "Eq. Guinea",
-  };
-  return aliases[name] ?? name;
-}
-
-interface LabelBox {
-  x0: number;
-  y0: number;
-  x1: number;
-  y1: number;
+  return SHORT_LABEL_ALIASES[name] ?? name;
 }
 
 function boxesOverlap(a: LabelBox, b: LabelBox): boolean {
@@ -178,36 +206,49 @@ function filterNonOverlappingLabels(
   return accepted;
 }
 
-export function buildMapScene() {
-  const geoJson = feature(worldData, worldData.objects.countries);
-  const pathGenerator = geoPath().projection(mapProjection);
+export function buildMapScene(): MapScene {
+  if (cachedScene) return cachedScene;
 
+  const topology = worldData as unknown as Parameters<typeof feature>[0];
+  const countriesObject = worldData.objects.countries as unknown as Parameters<
+    typeof feature
+  >[1];
+  const geoJson = feature(topology, countriesObject) as unknown as {
+    features: RawCountryFeature[];
+  };
+
+  const pathGenerator = geoPath().projection(mapProjection);
   const graticulePath = pathGenerator(geoGraticule10()) ?? "";
 
   const countries: CountryFeature[] = geoJson.features
-    .filter((item: Feature<Geometry, CountryProperties>) => item.id !== "010")
-    .map((item: Feature<Geometry, CountryProperties>, index: number) => {
+    .filter((item) => String(item.id ?? "") !== ANTARCTICA_ISO_NUMERIC)
+    .map((item, index) => {
       const id = String(item.id ?? `country-${index}`);
       const name = item.properties?.name ?? "Desconhecido";
       const centroid = pathGenerator.centroid(item);
+
       return {
         id,
         name,
         shortLabel: formatShortLabel(name),
         pathData: pathGenerator(item) ?? "",
         bounds: pathGenerator.bounds(item),
-        centroid: Number.isNaN(centroid[0]) ? [0, 0] : centroid,
+        centroid: Number.isNaN(centroid[0])
+          ? ([0, 0] as [number, number])
+          : centroid,
         area: pathGenerator.area(item),
         mockLevel: hashCountryLevel(id),
       };
     })
     .filter((country) => country.pathData.length > 0);
 
-  return {
+  cachedScene = {
     graticulePath,
     countries,
     labelableCountries: filterNonOverlappingLabels(countries),
   };
+
+  return cachedScene;
 }
 
 export function buildGeoTourOrder(
@@ -222,7 +263,6 @@ export function buildGeoTourOrder(
   const start = pool.find((c) => c.id === startCountryId);
   if (!start || pool.length <= 1) return pool;
 
-  // Converte centroids [x, y] projetados de volta para [lon, lat] reais
   const coordsMap = new Map<string, [number, number]>();
   for (const country of pool) {
     const inverted = mapProjection.invert?.(country.centroid);
@@ -231,7 +271,7 @@ export function buildGeoTourOrder(
 
   const ordered: CountryFeature[] = [start];
   const visited = new Set<string>([start.id]);
-  let currentCoords = coordsMap.get(start.id)!;
+  let currentCoords: [number, number] = coordsMap.get(start.id) ?? [0, 0];
 
   while (ordered.length < pool.length) {
     let nearest: CountryFeature | null = null;
@@ -239,7 +279,7 @@ export function buildGeoTourOrder(
 
     for (const candidate of pool) {
       if (visited.has(candidate.id)) continue;
-      const candidateCoords = coordsMap.get(candidate.id)!;
+      const candidateCoords = coordsMap.get(candidate.id) ?? [0, 0];
       const dist = geoDistance(currentCoords, candidateCoords);
       if (dist < minDistance) {
         minDistance = dist;
@@ -250,7 +290,7 @@ export function buildGeoTourOrder(
     if (!nearest) break;
     visited.add(nearest.id);
     ordered.push(nearest);
-    currentCoords = coordsMap.get(nearest.id)!;
+    currentCoords = coordsMap.get(nearest.id) ?? [0, 0];
   }
 
   return ordered;

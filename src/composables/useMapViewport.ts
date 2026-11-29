@@ -33,17 +33,18 @@ export function useMapViewport({
   const showSemanticLabels = ref(false);
 
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
-  .scaleExtent([1, 5])
-  .clickDistance(8)
-  .filter((event: Event) => {
-    if (event.type === "dblclick") return false;
-    if (isMobile.value) return true;
-    return currentZoomK.value > 1.02;
-  })
-  .translateExtent([
-    [-MAP_WIDTH * 0.45, -MAP_HEIGHT * 0.25],
-    [MAP_WIDTH * 1.45, MAP_HEIGHT * 1.25],
-  ]).on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+    .scaleExtent([1, 5])
+    .clickDistance(8)
+    .filter((event: Event) => {
+      if (event.type === "dblclick") return false;
+      if (isMobile.value) return true;
+      return currentZoomK.value > 1.02;
+    })
+    .translateExtent([
+      [-MAP_WIDTH * 0.45, -MAP_HEIGHT * 0.25],
+      [MAP_WIDTH * 1.45, MAP_HEIGHT * 1.25],
+    ])
+    .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       currentZoomK.value = event.transform.k;
 
       if (mapGroupRef.value) {
@@ -51,7 +52,7 @@ export function useMapViewport({
       }
 
       if (svgRef.value) {
-        const labelScale = (1 / Math.pow(event.transform.k, 0.55)).toFixed(3);
+        const labelScale = (1 / event.transform.k ** 0.55).toFixed(3);
         svgRef.value.style.setProperty("--label-scale", labelScale);
       }
 
@@ -130,9 +131,9 @@ export function useMapViewport({
     const visibleWidthRatio =
       isMobile.value && window.innerHeight > 0
         ? Math.min(
-            1,
-            (window.innerWidth / window.innerHeight) / (MAP_WIDTH / MAP_HEIGHT),
-          )
+          1,
+          window.innerWidth / window.innerHeight / (MAP_WIDTH / MAP_HEIGHT),
+        )
         : 1;
 
     const effectiveMapWidth = MAP_WIDTH * visibleWidthRatio;

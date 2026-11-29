@@ -8,11 +8,11 @@ import {
 } from "./worldBankClient";
 
 function classifyGhgPerCapita(tonnes: number): 0 | 1 | 2 | 3 | 4 {
-  if (tonnes <= 2.5) return 0;   // Muito bom
-  if (tonnes <= 5.5) return 1;   // Bom
-  if (tonnes <= 9.5) return 2;   // Moderado
-  if (tonnes <= 15.0) return 3;  // Preocupante
-  return 4;                      // Crítico
+  if (tonnes <= 2.5) return 0; // Muito bom
+  if (tonnes <= 5.5) return 1; // Bom
+  if (tonnes <= 9.5) return 2; // Moderado
+  if (tonnes <= 15.0) return 3; // Preocupante
+  return 4; // Crítico
 }
 
 function computeGhgTrend(

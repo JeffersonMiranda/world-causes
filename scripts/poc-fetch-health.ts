@@ -12,7 +12,7 @@ function classifyLifeExpectancy(years: number): 0 | 1 | 2 | 3 | 4 {
   if (years >= 75) return 1; // Bom
   if (years >= 68) return 2; // Moderado
   if (years >= 60) return 3; // Preocupante
-  return 4;                  // Crítico
+  return 4; // Crítico
 }
 
 function computeHealthTrend(

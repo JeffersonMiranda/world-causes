@@ -7,9 +7,7 @@ const props = defineProps<{
   activeCause: GlobalCause;
 }>();
 
-const emit = defineEmits<{
-  (e: "select", cause: GlobalCause): void;
-}>();
+const emit = defineEmits<(e: "select", cause: GlobalCause) => void>();
 
 const { t } = useI18n();
 const scrollContainerRef = ref<HTMLDivElement | null>(null);
@@ -37,18 +35,39 @@ function scrollMenu(direction: -1 | 1) {
 <template>
   <header class="causes-dock-wrapper">
     <div class="causes-dock">
-      <button type="button" class="nav-arrow left" aria-label="Scroll left" @click="scrollMenu(-1)">
+      <button
+        type="button"
+        class="nav-arrow left"
+        aria-label="Scroll left"
+        @click="scrollMenu(-1)"
+      >
         ‹
       </button>
 
       <div ref="scrollContainerRef" class="causes-track" role="tablist">
-        <button v-for="cause in GLOBAL_CAUSES" :key="cause.id" type="button" role="tab"
-          :aria-selected="props.activeCause.id === cause.id" class="cause-chip"
-          :class="{ active: props.activeCause.id === cause.id }" :style="{ '--chip-accent': cause.accent }"
-          @click="handleSelectCause(cause, $event)">
+        <button
+          v-for="cause in GLOBAL_CAUSES"
+          :key="cause.id"
+          type="button"
+          role="tab"
+          :aria-selected="props.activeCause.id === cause.id"
+          class="cause-chip"
+          :class="{ active: props.activeCause.id === cause.id }"
+          :style="{ '--chip-accent': cause.accent }"
+          @click="handleSelectCause(cause, $event)"
+        >
           <span class="icon-badge">
-            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
               <path v-for="(d, idx) in cause.iconPaths" :key="idx" :d="d" />
             </svg>
           </span>
@@ -56,13 +75,21 @@ function scrollMenu(direction: -1 | 1) {
         </button>
       </div>
 
-      <button type="button" class="nav-arrow right" aria-label="Scroll right" @click="scrollMenu(1)">
+      <button
+        type="button"
+        class="nav-arrow right"
+        aria-label="Scroll right"
+        @click="scrollMenu(1)"
+      >
         ›
       </button>
     </div>
 
     <div class="cause-subtitle-pill">
-      <span class="subtitle-dot" :style="{ backgroundColor: props.activeCause.accent }" />
+      <span
+        class="subtitle-dot"
+        :style="{ backgroundColor: props.activeCause.accent }"
+      />
       <span>{{ t(`causes.${props.activeCause.id}.tagline`) }}</span>
     </div>
   </header>
@@ -81,7 +108,10 @@ function scrollMenu(direction: -1 | 1) {
   gap: 8px;
   padding: 0 14px;
   pointer-events: none;
-  font-family: system-ui, -apple-system, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    sans-serif;
 }
 
 .causes-dock {
@@ -218,16 +248,20 @@ function scrollMenu(direction: -1 | 1) {
   }
 
   .causes-track {
-    -webkit-mask-image: linear-gradient(to right,
-        transparent 0,
-        #000 8px,
-        #000 calc(100% - 22px),
-        transparent 100%);
-    mask-image: linear-gradient(to right,
-        transparent 0,
-        #000 8px,
-        #000 calc(100% - 22px),
-        transparent 100%);
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 8px,
+      #000 calc(100% - 22px),
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      #000 8px,
+      #000 calc(100% - 22px),
+      transparent 100%
+    );
     padding-right: 20px;
   }
 

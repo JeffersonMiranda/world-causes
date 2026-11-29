@@ -16,9 +16,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     accent: "#06b6d4",
     // Ciano luminoso -> Turquesa -> Índigo -> Violeta -> Magenta crítico (alto contraste sobre o mar)
     scale: ["#a5f3fc", "#22d3ee", "#6366f1", "#9333ea", "#e11d48"],
-    iconPaths: [
-      "M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z",
-    ],
+    iconPaths: ["M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"],
     metricsPool: [
       "98% da população com água tratada",
       "86% de acesso à água limpa",
@@ -33,12 +31,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     tagline: "Combate à fome e segurança alimentar",
     accent: "#f97316",
     scale: ["#fef08a", "#fde047", "#fb923c", "#f97316", "#c2410c"],
-    iconPaths: [
-      "M3 11h18a9 9 0 0 1-18 0Z",
-      "M12 3v4",
-      "M8 4v3",
-      "M16 4v3",
-    ],
+    iconPaths: ["M3 11h18a9 9 0 0 1-18 0Z", "M12 3v4", "M8 4v3", "M16 4v3"],
     metricsPool: [
       "Segurança alimentar consolidada",
       "5% em vulnerabilidade nutricional",
@@ -53,10 +46,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     tagline: "Preservação de matas e combate ao desmatamento",
     accent: "#16a34a",
     scale: ["#d9f99d", "#86efac", "#22c55e", "#16a34a", "#14532d"],
-    iconPaths: [
-      "M12 3L5 12h4l-3 6h12l-3-6h4L12 3z",
-      "M12 18v3",
-    ],
+    iconPaths: ["M12 3L5 12h4l-3 6h12l-3-6h4L12 3z", "M12 18v3"],
     metricsPool: [
       "91% da cobertura nativa protegida",
       "73% de áreas florestais estáveis",
@@ -96,9 +86,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     tagline: "Transição para energia solar, eólica e renovável",
     accent: "#eab308",
     scale: ["#fef9c3", "#fde047", "#facc15", "#eab308", "#a16207"],
-    iconPaths: [
-      "M13 2L3 14h9l-1 8 10-12h-9l1-8z",
-    ],
+    iconPaths: ["M13 2L3 14h9l-1 8 10-12h-9l1-8z"],
     metricsPool: [
       "84% de energia renovável na rede",
       "61% em transição energética limpa",
@@ -148,10 +136,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     tagline: "Segurança no dia a dia, paz e liberdade de expressão",
     accent: "#4f46e5",
     scale: ["#e0e7ff", "#a5b4fc", "#818cf8", "#4f46e5", "#312e81"],
-    iconPaths: [
-      "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z",
-      "m9 12 2 2 4-4",
-    ],
+    iconPaths: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "m9 12 2 2 4-4"],
     metricsPool: [
       "País seguro e com liberdades civis garantidas",
       "Estabilidade social com alertas pontuais",
@@ -186,11 +171,7 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     tagline: "Abrigo seguro, saneamento e cidades inclusivas",
     accent: "#4f46e5",
     scale: ["#e0e7ff", "#a5b4fc", "#818cf8", "#4f46e5", "#312e81"],
-    iconPaths: [
-      "M3 10.5L12 3l9 7.5",
-      "M5 9.5V20h14V9.5",
-      "M9 20v-6h6v6",
-    ],
+    iconPaths: ["M3 10.5L12 3l9 7.5", "M5 9.5V20h14V9.5", "M9 20v-6h6v6"],
     metricsPool: [
       "96% com moradia estruturada e segura",
       "84% com acesso urbano regularizado",

@@ -2,7 +2,7 @@
 import { onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
 import type { GlobalCause } from "../constants/causesCatalog";
-import { setAppLocale, type SupportedLocale } from "../i18n";
+import { type SupportedLocale, setAppLocale } from "../i18n";
 import type { CountryQuickInsight } from "../utils/countryQuickInfo";
 import {
   type CountryFeature,
@@ -85,23 +85,42 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- DESKTOP CONTROLS (>= 768px) -->
-  <div class="bottom-controls desktop-only" :class="{ 'drawer-open': isDrawerOpen }">
+  <div
+    class="bottom-controls desktop-only"
+    :class="{ 'drawer-open': isDrawerOpen }"
+  >
     <nav class="region-bar" aria-label="Zoom by region">
-      <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
-        :class="{ active: activeRegionId === region.id }" @click="emit('focusRegion', region)">
+      <button
+        v-for="region in REGION_PRESETS"
+        :key="region.id"
+        type="button"
+        class="pill-btn"
+        :class="{ active: activeRegionId === region.id }"
+        @click="emit('focusRegion', region)"
+      >
         {{ t(`regions.${region.id}`) }}
       </button>
     </nav>
 
     <div class="legend-bar" role="group">
       <span class="legend-label">{{ t("ui.better") }}</span>
-      <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button" class="legend-swatch"
-        :class="{ active: hoveredLevel === levelIndex }" :style="{ backgroundColor: color }" :aria-label="t('ui.levelCount', {
-          level: levelIndex + 1,
-          count: levelCounts[levelIndex],
-        })
-          " @mouseenter="emit('hoverLevel', levelIndex)" @mouseleave="emit('hoverLevel', null)"
-        @click="emit('toggleLevel', levelIndex)" />
+      <button
+        v-for="(color, levelIndex) in activeCause.scale"
+        :key="levelIndex"
+        type="button"
+        class="legend-swatch"
+        :class="{ active: hoveredLevel === levelIndex }"
+        :style="{ backgroundColor: color }"
+        :aria-label="
+          t('ui.levelCount', {
+            level: levelIndex + 1,
+            count: levelCounts[levelIndex],
+          })
+        "
+        @mouseenter="emit('hoverLevel', levelIndex)"
+        @mouseleave="emit('hoverLevel', null)"
+        @click="emit('toggleLevel', levelIndex)"
+      />
       <span class="legend-label">{{ t("ui.critical") }}</span>
       <span v-if="hoveredLevel !== null" class="legend-count">
         {{
@@ -113,40 +132,84 @@ onBeforeUnmount(() => {
       </span>
     </div>
 
-    <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
+    <MapDiscoveryTools
+      :countries="countries"
+      :insights-map="insightsMap"
+      :active-cause="activeCause"
       @search-state-change="emit('searchStateChange', $event)"
-      @overlay-state-change="emit('overlayStateChange', $event)" @select-country="emit('selectCountry', $event)" />
+      @overlay-state-change="emit('overlayStateChange', $event)"
+      @select-country="emit('selectCountry', $event)"
+    />
 
     <div class="locale-bar" role="group" aria-label="Language selector">
-      <button type="button" class="locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
+      <button
+        type="button"
+        class="locale-btn"
+        :class="{ active: locale === 'pt' }"
+        @click="changeLocale('pt')"
+      >
         PT
       </button>
-      <button type="button" class="locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
+      <button
+        type="button"
+        class="locale-btn"
+        :class="{ active: locale === 'en' }"
+        @click="changeLocale('en')"
+      >
         EN
       </button>
     </div>
   </div>
 
-  <div class="zoom-controls desktop-only" :class="{ 'drawer-open': isDrawerOpen }" role="group">
-    <button type="button" class="zoom-btn" :aria-label="t('ui.zoomIn')" @click="emit('zoomIn')">
+  <div
+    class="zoom-controls desktop-only"
+    :class="{ 'drawer-open': isDrawerOpen }"
+    role="group"
+  >
+    <button
+      type="button"
+      class="zoom-btn"
+      :aria-label="t('ui.zoomIn')"
+      @click="emit('zoomIn')"
+    >
       +
     </button>
-    <button type="button" class="zoom-btn" :aria-label="t('ui.zoomOut')" @click="emit('zoomOut')">
+    <button
+      type="button"
+      class="zoom-btn"
+      :aria-label="t('ui.zoomOut')"
+      @click="emit('zoomOut')"
+    >
       −
     </button>
-    <button type="button" class="zoom-btn reset-btn" :aria-label="t('ui.resetView')" :title="t('ui.resetView')"
-      @click="emit('resetView')">
+    <button
+      type="button"
+      class="zoom-btn reset-btn"
+      :aria-label="t('ui.resetView')"
+      :title="t('ui.resetView')"
+      @click="emit('resetView')"
+    >
       ⟲
     </button>
   </div>
 
   <!-- MOBILE 2-LAYER FOOTER: MAP HUD + THUMB DOCK (<= 767px) -->
-  <div ref="mobileFooterRef" class="mobile-footer-stack mobile-only" :class="{ 'drawer-open': isDrawerOpen }">
+  <div
+    ref="mobileFooterRef"
+    class="mobile-footer-stack mobile-only"
+    :class="{ 'drawer-open': isDrawerOpen }"
+  >
     <!-- Popover de Regiões (abre acima do HUD) -->
     <Transition name="popover-up">
       <div v-if="isRegionsOpen" class="mobile-regions-popover" role="group">
-        <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="region-chip"
-          :class="{ active: activeRegionId === region.id }" @click="handleMobileRegionSelect(region)">
+        <button
+          v-for="region in REGION_PRESETS"
+          :key="region.id"
+          type="button"
+          class="region-chip"
+          :class="{ active: activeRegionId === region.id }"
+          @click="handleMobileRegionSelect(region)"
+        >
           {{ t(`regions.${region.id}`) }}
         </button>
       </div>
@@ -157,12 +220,21 @@ onBeforeUnmount(() => {
       <div class="hud-legend-pill" role="group">
         <span class="hud-legend-text">{{ t("ui.better") }}</span>
         <div class="hud-swatches">
-          <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button" class="hud-swatch"
-            :class="{ active: hoveredLevel === levelIndex }" :style="{ backgroundColor: color }" :aria-label="t('ui.levelCount', {
-              level: levelIndex + 1,
-              count: levelCounts[levelIndex],
-            })
-              " @click="emit('toggleLevel', levelIndex)" />
+          <button
+            v-for="(color, levelIndex) in activeCause.scale"
+            :key="levelIndex"
+            type="button"
+            class="hud-swatch"
+            :class="{ active: hoveredLevel === levelIndex }"
+            :style="{ backgroundColor: color }"
+            :aria-label="
+              t('ui.levelCount', {
+                level: levelIndex + 1,
+                count: levelCounts[levelIndex],
+              })
+            "
+            @click="emit('toggleLevel', levelIndex)"
+          />
         </div>
         <span class="hud-legend-text">{{ t("ui.critical") }}</span>
         <span v-if="hoveredLevel !== null" class="hud-level-badge">
@@ -172,15 +244,30 @@ onBeforeUnmount(() => {
 
       <div class="hud-utils-group">
         <div class="hud-locale-pill" role="group" aria-label="Language">
-          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
+          <button
+            type="button"
+            class="hud-locale-btn"
+            :class="{ active: locale === 'pt' }"
+            @click="changeLocale('pt')"
+          >
             PT
           </button>
-          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
+          <button
+            type="button"
+            class="hud-locale-btn"
+            :class="{ active: locale === 'en' }"
+            @click="changeLocale('en')"
+          >
             EN
           </button>
         </div>
 
-        <button type="button" class="hud-reset-btn" :aria-label="t('ui.resetView')" @click="emit('resetView')">
+        <button
+          type="button"
+          class="hud-reset-btn"
+          :aria-label="t('ui.resetView')"
+          @click="emit('resetView')"
+        >
           ⟲
         </button>
       </div>
@@ -190,24 +277,44 @@ onBeforeUnmount(() => {
     <nav class="mobile-thumb-dock" aria-label="Map navigation">
       <!-- Colunas 1 e 2: Buscar e Panorama (vindos do MapDiscoveryTools) -->
       <div class="discovery-grid-bridge">
-        <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
+        <MapDiscoveryTools
+          :countries="countries"
+          :insights-map="insightsMap"
+          :active-cause="activeCause"
           @search-state-change="
             isRegionsOpen = false;
-          emit('searchStateChange', $event);
-          " @overlay-state-change="
+            emit('searchStateChange', $event);
+          "
+          @overlay-state-change="
             isRegionsOpen = false;
-          emit('overlayStateChange', $event);
-          " @select-country="emit('selectCountry', $event)" />
+            emit('overlayStateChange', $event);
+          "
+          @select-country="emit('selectCountry', $event)"
+        />
       </div>
 
       <!-- Coluna 3: Seletor de Região -->
-      <button type="button" class="dock-tab-btn" :class="{ active: isRegionsOpen || activeRegionId !== 'world' }"
-        @click.stop="toggleRegionsPopover">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <button
+        type="button"
+        class="dock-tab-btn"
+        :class="{ active: isRegionsOpen || activeRegionId !== 'world' }"
+        @click.stop="toggleRegionsPopover"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="10" />
           <path
-            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+          />
         </svg>
 
         <span class="dock-tab-label">
@@ -217,8 +324,17 @@ onBeforeUnmount(() => {
 
       <!-- Coluna 4: Descoberta Aleatória -->
       <button type="button" class="dock-tab-btn" @click="handleRandomExplore">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="18"
+          height="18"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+          aria-hidden="true"
+        >
           <rect width="18" height="18" x="3" y="3" rx="3" />
           <circle cx="8.5" cy="8.5" r="1" fill="currentColor" />
           <circle cx="15.5" cy="8.5" r="1" fill="currentColor" />

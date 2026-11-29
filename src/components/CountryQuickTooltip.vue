@@ -54,15 +54,23 @@ onUnmounted(() => {
     <div v-if="isMobile && isVisible && insight" class="mobile-peek-card">
       <div class="quick-header">
         <span class="quick-country">
-          <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-sm" />
+          <img
+            v-if="insight.flagUrl"
+            :src="insight.flagUrl"
+            :alt="insight.displayName"
+            class="rect-flag-sm"
+          />
           <span v-else class="quick-flag">{{ insight.flag }}</span>
           <strong>{{ insight.displayName }}</strong>
         </span>
 
-        <span class="quick-level-badge" :style="{
-          backgroundColor: insight.hasData ? fillColor : '#475569',
-          color: insight.hasData ? '#0f172a' : '#f8fafc',
-        }">
+        <span
+          class="quick-level-badge"
+          :style="{
+            backgroundColor: insight.hasData ? fillColor : '#475569',
+            color: insight.hasData ? '#0f172a' : '#f8fafc',
+          }"
+        >
           {{ insight.levelLabel }}
         </span>
       </div>
@@ -74,12 +82,21 @@ onUnmounted(() => {
           {{ insight.trendLabel }}
         </span>
         <div v-if="insight.hasData" class="mini-meter" aria-hidden="true">
-          <span v-for="(color, idx) in activeCause.scale" :key="idx" class="meter-seg"
-            :class="{ filled: idx <= insight.level }" :style="{
+          <span
+            v-for="(color, idx) in activeCause.scale"
+            :key="idx"
+            class="meter-seg"
+            :class="{ filled: idx <= insight.level }"
+            :style="{
               backgroundColor: idx <= insight.level ? color : undefined,
-            }" />
+            }"
+          />
         </div>
-        <button type="button" class="peek-detail-btn" @click="emit('openDetails')">
+        <button
+          type="button"
+          class="peek-detail-btn"
+          @click="emit('openDetails')"
+        >
           {{ t("ui.detailsBtn") }}
         </button>
       </div>
@@ -87,11 +104,20 @@ onUnmounted(() => {
   </Transition>
 
   <!-- Desktop Floating Tooltip -->
-  <div v-show="!isMobile && isVisible && insight" ref="tooltipRef" class="tooltip">
+  <div
+    v-show="!isMobile && isVisible && insight"
+    ref="tooltipRef"
+    class="tooltip"
+  >
     <template v-if="insight">
       <div class="quick-header">
         <span class="quick-country">
-          <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-sm" />
+          <img
+            v-if="insight.flagUrl"
+            :src="insight.flagUrl"
+            :alt="insight.displayName"
+            class="rect-flag-sm"
+          />
           <span v-else class="quick-flag">{{ insight.flag }}</span>
           <strong>{{ insight.displayName }}</strong>
         </span>
@@ -104,10 +130,15 @@ onUnmounted(() => {
           {{ insight.trendLabel }}
         </span>
         <div v-if="insight.hasData" class="mini-meter" aria-hidden="true">
-          <span v-for="(color, idx) in activeCause.scale" :key="idx" class="meter-seg"
-            :class="{ filled: idx <= insight.level }" :style="{
+          <span
+            v-for="(color, idx) in activeCause.scale"
+            :key="idx"
+            class="meter-seg"
+            :class="{ filled: idx <= insight.level }"
+            :style="{
               backgroundColor: idx <= insight.level ? color : undefined,
-            }" />
+            }"
+          />
         </div>
         <span class="level-tag">{{ insight.levelLabel }}</span>
       </div>

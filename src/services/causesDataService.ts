@@ -99,7 +99,10 @@ export async function fetchCountriesProfiles(): Promise<
   try {
     const response = await fetch("/data/countries-profile.json");
     if (!response.ok) return {};
-    profilesCache = (await response.json()) as Record<string, CountryBasicProfile>;
+    profilesCache = (await response.json()) as Record<
+      string,
+      CountryBasicProfile
+    >;
     return profilesCache;
   } catch {
     return {};
