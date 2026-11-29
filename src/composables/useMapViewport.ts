@@ -131,9 +131,9 @@ export function useMapViewport({
     const visibleWidthRatio =
       isMobile.value && window.innerHeight > 0
         ? Math.min(
-          1,
-          window.innerWidth / window.innerHeight / (MAP_WIDTH / MAP_HEIGHT),
-        )
+            1,
+            window.innerWidth / window.innerHeight / (MAP_WIDTH / MAP_HEIGHT),
+          )
         : 1;
 
     const effectiveMapWidth = MAP_WIDTH * visibleWidthRatio;
