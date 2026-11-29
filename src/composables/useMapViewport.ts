@@ -75,7 +75,7 @@ export function useMapViewport({
       }
 
       if (svgRef.value && Math.abs(t.k - prevTransformK) > 0.001) {
-        const labelScale = (1 / t.k ** 0.55).toFixed(3);
+        const labelScale = (1 / t.k ** 0.72).toFixed(3);
         svgRef.value.style.setProperty("--label-scale", labelScale);
       }
     });
@@ -118,7 +118,7 @@ export function useMapViewport({
         currentZoomK.value = k;
       }
 
-      const shouldShowLabels = k >= 2.1;
+      const shouldShowLabels = k >= 2.25;
       if (showSemanticLabels.value !== shouldShowLabels) {
         showSemanticLabels.value = shouldShowLabels;
       }
@@ -275,9 +275,9 @@ export function useMapViewport({
     const visibleWidthRatio =
       isMobile.value && window.innerHeight > 0
         ? Math.min(
-            1,
-            window.innerWidth / window.innerHeight / (MAP_WIDTH / MAP_HEIGHT),
-          )
+          1,
+          window.innerWidth / window.innerHeight / (MAP_WIDTH / MAP_HEIGHT),
+        )
         : 1;
 
     const effectiveMapWidth = MAP_WIDTH * visibleWidthRatio;

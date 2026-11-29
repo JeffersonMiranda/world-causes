@@ -172,8 +172,8 @@ function filterNonOverlappingLabels(
   const candidates = countries
     .filter(
       (c) =>
-        c.area > 165 &&
-        c.shortLabel.length <= 13 &&
+        c.area > 75 &&
+        c.shortLabel.length <= 14 &&
         c.centroid[0] > 0 &&
         c.centroid[1] > 0,
     )
@@ -184,8 +184,10 @@ function filterNonOverlappingLabels(
 
   for (const country of candidates) {
     const [cx, cy] = country.centroid;
-    const halfW = (country.shortLabel.length * 2.05) / 2 + 1.5;
-    const halfH = 2.4;
+    // Largura real aproximada para font-size 3.6px + stroke 1.05px + margem entre vizinhos
+    const estimatedTextWidth = Math.max(country.shortLabel.length, 5) * 2.25;
+    const halfW = estimatedTextWidth / 2 + 2.2;
+    const halfH = 2.8;
 
     const box: LabelBox = {
       x0: cx - halfW,
