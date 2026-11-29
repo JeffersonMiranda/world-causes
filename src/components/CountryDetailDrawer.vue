@@ -26,22 +26,17 @@ const emit = defineEmits<{
 
 const { t, locale, tm } = useI18n();
 const previewStepIndex = ref<number | null>(null);
-
-const sheetState = ref<"peek" | "full">("peek");
-const dragOffsetY = ref(0);
-const isDragging = ref(false);
+const isExpanded = ref(false);
 const drawerRef = ref<HTMLElement | null>(null);
-let touchStartY = 0;
-let touchStartX = 0;
 
 watch(
   () => props.isOpen,
   (open) => {
     if (open) {
-      sheetState.value = "peek";
-      dragOffsetY.value = 0;
+      isExpanded.value = false;
       window.addEventListener("keydown", handleDrawerKeydown);
     } else {
+      isExpanded.value = false;
       window.removeEventListener("keydown", handleDrawerKeydown);
     }
   },
@@ -58,66 +53,12 @@ watch(
   },
 );
 
-function toggleSheetExpand() {
-  sheetState.value = sheetState.value === "peek" ? "full" : "peek";
-  if (sheetState.value === "peek" && drawerRef.value) {
+function toggleExpanded() {
+  isExpanded.value = !isExpanded.value;
+  if (!isExpanded.value && drawerRef.value) {
     drawerRef.value.scrollTop = 0;
   }
 }
-
-function handleTouchStart(event: TouchEvent) {
-  const touch = event.touches[0];
-  if (!touch) return;
-
-  const scrollTop = drawerRef.value?.scrollTop ?? 0;
-  if (scrollTop > 4) return;
-
-  touchStartY = touch.clientY;
-  touchStartX = touch.clientX;
-  isDragging.value = true;
-  dragOffsetY.value = 0;
-}
-
-function handleTouchMove(event: TouchEvent) {
-  if (!isDragging.value) return;
-  const touch = event.touches[0];
-  if (!touch) return;
-
-  const deltaY = touch.clientY - touchStartY;
-  const deltaX = touch.clientX - touchStartX;
-
-  if (Math.abs(deltaX) > Math.abs(deltaY) && Math.abs(dragOffsetY.value) < 6) {
-    return;
-  }
-
-  dragOffsetY.value = Math.max(-120, deltaY);
-}
-
-function handleTouchEnd() {
-  if (!isDragging.value) return;
-  const delta = dragOffsetY.value;
-  isDragging.value = false;
-  dragOffsetY.value = 0;
-
-  if (delta <= -45) {
-    sheetState.value = "full";
-  } else if (delta >= 55) {
-    if (sheetState.value === "full") {
-      sheetState.value = "peek";
-      if (drawerRef.value) drawerRef.value.scrollTop = 0;
-    } else {
-      emit("close");
-    }
-  }
-}
-
-const sheetDynamicStyle = computed(() => {
-  if (!isDragging.value || dragOffsetY.value === 0) return undefined;
-  return {
-    transform: `translateY(${dragOffsetY.value}px)`,
-    transition: "none",
-  };
-});
 
 const levelLabels = computed(() => (tm("levels") as string[]) ?? []);
 
@@ -321,34 +262,21 @@ onUnmounted(() => {
 </script>
 
 <template>
+  <Transition name="fade">
+    <div
+      v-if="isOpen && insight && isExpanded"
+      class="mobile-modal-backdrop"
+      @click="isExpanded = false"
+    />
+  </Transition>
+
   <Transition name="drawer">
     <aside
       v-if="isOpen && insight"
       ref="drawerRef"
       class="country-drawer"
-      :class="`sheet-${sheetState}`"
-      :style="sheetDynamicStyle"
-      @touchstart.passive="handleTouchStart"
-      @touchmove.passive="handleTouchMove"
-      @touchend="handleTouchEnd"
+      :class="isExpanded ? 'mobile-modal-open' : 'mobile-card-compact'"
     >
-      <button
-        type="button"
-        class="mobile-drag-handle"
-        :aria-label="
-          sheetState === 'peek'
-            ? locale === 'pt'
-              ? 'Expandir detalhes'
-              : 'Expand details'
-            : locale === 'pt'
-              ? 'Recolher detalhes'
-              : 'Collapse details'
-        "
-        @click="toggleSheetExpand"
-      >
-        <span class="drag-pill" />
-      </button>
-
       <header class="drawer-header">
         <div class="drawer-title-group">
           <img
@@ -448,16 +376,16 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="expand-sheet-btn"
-                @click="toggleSheetExpand"
+                @click="toggleExpanded"
               >
                 {{
-                  sheetState === "peek"
+                  isExpanded
                     ? locale === "pt"
-                      ? "Detalhes ▲"
-                      : "Details ▲"
+                      ? "Recolher"
+                      : "Collapse"
                     : locale === "pt"
-                      ? "Recolher ▼"
-                      : "Collapse ▼"
+                      ? "Ver indicadores"
+                      : "View metrics"
                 }}
               </button>
             </div>
@@ -960,6 +888,10 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
+.mobile-modal-backdrop {
+  display: none;
+}
+
 .country-drawer {
   position: fixed;
   top: 102px;
@@ -969,6 +901,7 @@ onUnmounted(() => {
   max-height: calc(100dvh - 122px);
   box-sizing: border-box;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #f1f5f9;
   border: 1px solid #cbd5e1;
   border-radius: 24px;
@@ -983,7 +916,6 @@ onUnmounted(() => {
   scrollbar-width: thin;
 }
 
-.mobile-drag-handle,
 .mobile-only-flex,
 .mobile-peek-badge,
 .mobile-peek-footer {
@@ -1603,47 +1535,58 @@ onUnmounted(() => {
   opacity: 0;
 }
 
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 200ms ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
 @media (max-width: 767px) {
-  .country-drawer {
+  .mobile-modal-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 6, 23, 0.62);
+    backdrop-filter: blur(3px);
+    z-index: 34;
+    overscroll-behavior: contain;
+  }
+
+  /* Estado 1: Card compacto fixo na base (deixa o mapa livre para explorar) */
+  .country-drawer.mobile-card-compact {
     top: auto;
     left: 10px;
     right: 10px;
     bottom: max(10px, env(safe-area-inset-bottom));
     width: auto;
-    border-radius: 24px;
-    padding: 8px 16px 14px;
+    max-height: none;
+    overflow: visible;
+    border-radius: 22px;
+    padding: 14px 16px;
     gap: 10px;
-    transition:
-      max-height 280ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 30;
   }
 
-  .country-drawer.sheet-peek {
-    max-height: 35dvh;
-    overflow: hidden;
-  }
-
-  .country-drawer.sheet-full {
+  /* Estado 2: Modal centralizado completo (zero arraste, scroll isolado) */
+  .country-drawer.mobile-modal-open {
+    top: 50%;
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    transform: translateY(-50%);
+    width: auto;
     max-height: 82dvh;
     overflow-y: auto;
-  }
-
-  .mobile-drag-handle {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    padding: 4px 0 2px;
-    border: none;
-    background: transparent;
-    cursor: grab;
-  }
-
-  .drag-pill {
-    width: 38px;
-    height: 4px;
-    border-radius: 999px;
-    background: #cbd5e1;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    border-radius: 24px;
+    padding: 16px;
+    gap: 12px;
+    z-index: 35;
   }
 
   .mobile-only-flex {
@@ -1701,21 +1644,21 @@ onUnmounted(() => {
     border: none;
     background: #0f172a;
     color: #ffffff;
-    font-size: 11px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 5px 11px;
+    padding: 6px 12px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
   }
 
-  .country-drawer.sheet-peek .expandable-content {
+  .country-drawer.mobile-card-compact .expandable-content {
     display: none;
   }
 
   .drawer-enter-from,
   .drawer-leave-to {
-    transform: translateY(100%);
+    transform: translateY(24px);
     opacity: 0;
   }
 }
