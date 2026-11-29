@@ -1,13 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
 
-interface WorldBankEntry {
-  country: { id: string; value: string };
-  countryiso3code: string;
-  date: string;
-  value: number | null;
-}
-
 interface CountrySeries {
   latest: number;
   latestYear: number;
@@ -37,12 +30,23 @@ interface CauseSummaryPayload {
 const OUTPUT_DIR = path.resolve(process.cwd(), "public/data/causes");
 const CAUSE_ID = "peace-freedom";
 
-const INDICATORS = {
-  voice: "VA.PER.RNK", // Voice & Accountability (0-100 percentile)
-  stability: "PV.PER.RNK", // Political Stability & Absence of Violence (0-100 percentile)
-  ruleOfLaw: "RL.PER.RNK", // Rule of Law (0-100 percentile)
-  homicides: "VC.IHR.PSRC.P5", // Intentional homicides per 100k people
+const OWID_ENDPOINTS = {
+  humanRights:
+    "https://ourworldindata.org/grapher/human-rights-index-vdem.csv?v=1&csvType=full&useColumnShortNames=true",
+  democracy:
+    "https://ourworldindata.org/grapher/liberal-democracy-index.csv?v=1&csvType=full&useColumnShortNames=true",
+  regime:
+    "https://ourworldindata.org/grapher/political-regime.csv?v=1&csvType=full&useColumnShortNames=true",
+  homicides:
+    "https://ourworldindata.org/grapher/homicide-rate-unodc.csv?v=1&csvType=full&useColumnShortNames=true",
 } as const;
+
+const REGIME_LABELS: Record<number, { pt: string; en: string }> = {
+  0: { pt: "Autocracia fechada", en: "Closed autocracy" },
+  1: { pt: "Autocracia eleitoral", en: "Electoral autocracy" },
+  2: { pt: "Democracia eleitoral", en: "Electoral democracy" },
+  3: { pt: "Democracia liberal", en: "Liberal democracy" },
+};
 
 const ISO3_TO_NUMERIC: Record<string, string> = {
   AFG: "004",
@@ -223,32 +227,58 @@ const ISO3_TO_NUMERIC: Record<string, string> = {
   ZWE: "716",
 };
 
-async function fetchIndicatorSeries(indicatorCode: string) {
-  const url = `https://api.worldbank.org/v2/country/all/indicator/${indicatorCode}?format=json&per_page=20000&date=2017:2025`;
+function parseCsvLine(line: string): string[] {
+  const result: string[] = [];
+  let current = "";
+  let inQuotes = false;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '"') {
+      inQuotes = !inQuotes;
+    } else if (ch === "," && !inQuotes) {
+      result.push(current.trim());
+      current = "";
+    } else {
+      current += ch;
+    }
+  }
+  result.push(current.trim());
+  return result;
+}
+
+async function fetchOwidCsv(url: string, scaleToPercent: boolean) {
   const response = await fetch(url);
   if (!response.ok) {
-    throw new Error(
-      `World Bank API error (${indicatorCode}): ${response.status}`,
-    );
+    throw new Error(`OWID HTTP error (${url}): ${response.status}`);
   }
 
-  const json = (await response.json()) as [
-    unknown,
-    WorldBankEntry[] | undefined,
-  ];
-  const entries = json[1] ?? [];
+  const csvText = await response.text();
+  const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
+  if (lines.length < 2) {
+    throw new Error(`Empty CSV returned from ${url}`);
+  }
 
   const grouped = new Map<string, { year: number; value: number }[]>();
-  for (const row of entries) {
-    if (row.value === null || !row.countryiso3code) continue;
-    const numericId = ISO3_TO_NUMERIC[row.countryiso3code];
+
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (!line) continue;
+    const cols = parseCsvLine(line);
+    const iso3 = (cols[1] ?? "").toUpperCase();
+    const numericId = ISO3_TO_NUMERIC[iso3];
     if (!numericId) continue;
 
-    const year = Number.parseInt(row.date, 10);
-    if (Number.isNaN(year)) continue;
+    const year = Number.parseInt(cols[2] ?? "", 10);
+    const rawVal = Number.parseFloat(cols[3] ?? "");
+    if (Number.isNaN(year) || Number.isNaN(rawVal) || year < 2015) continue;
+
+    const value = scaleToPercent
+      ? Math.min(100, Math.max(0, rawVal * 100))
+      : rawVal;
 
     const list = grouped.get(numericId) ?? [];
-    list.push({ year, value: row.value });
+    list.push({ year, value });
     grouped.set(numericId, list);
   }
 
@@ -271,10 +301,10 @@ async function fetchIndicatorSeries(indicatorCode: string) {
 }
 
 function classifyLevel(score: number): 0 | 1 | 2 | 3 | 4 {
-  if (score >= 80) return 0;
-  if (score >= 62) return 1;
-  if (score >= 44) return 2;
-  if (score >= 26) return 3;
+  if (score >= 82) return 0;
+  if (score >= 65) return 1;
+  if (score >= 46) return 2;
+  if (score >= 28) return 3;
   return 4;
 }
 
@@ -284,8 +314,8 @@ function computeTrend(
 ): "improving" | "stable" | "worsening" {
   if (previous === null) return "stable";
   const diff = current - previous;
-  if (diff >= 3.5) return "improving";
-  if (diff <= -3.5) return "worsening";
+  if (diff >= 2.5) return "improving";
+  if (diff <= -2.5) return "worsening";
   return "stable";
 }
 
@@ -299,88 +329,75 @@ function formatNumber(
 }
 
 async function run() {
-  console.log("Fetching Peace & Freedom indicators from World Bank API...");
+  console.log("Fetching Peace & Freedom datasets from Our World in Data...");
 
-  const [voiceMap, stabilityMap, ruleOfLawMap, homicidesMap] =
+  const [humanRightsMap, democracyMap, regimeMap, homicidesMap] =
     await Promise.all([
-      fetchIndicatorSeries(INDICATORS.voice),
-      fetchIndicatorSeries(INDICATORS.stability),
-      fetchIndicatorSeries(INDICATORS.ruleOfLaw),
-      fetchIndicatorSeries(INDICATORS.homicides),
+      fetchOwidCsv(OWID_ENDPOINTS.humanRights, true),
+      fetchOwidCsv(OWID_ENDPOINTS.democracy, true),
+      fetchOwidCsv(OWID_ENDPOINTS.regime, false),
+      fetchOwidCsv(OWID_ENDPOINTS.homicides, false),
     ]);
 
-  const allCountryIds = new Set<string>([
-    ...voiceMap.keys(),
-    ...stabilityMap.keys(),
-    ...ruleOfLawMap.keys(),
-  ]);
+  console.log(
+    `  -> Mapped: Human Rights (${humanRightsMap.size}), Democracy (${democracyMap.size}), Regime (${regimeMap.size}), Homicides (${homicidesMap.size})`,
+  );
 
   const ptCountries: Record<string, CountryCauseRecord> = {};
   const enCountries: Record<string, CountryCauseRecord> = {};
 
-  for (const numericId of allCountryIds) {
-    const voice = voiceMap.get(numericId);
-    const stability = stabilityMap.get(numericId);
-    const ruleOfLaw = ruleOfLawMap.get(numericId);
+  for (const [numericId, humanRights] of humanRightsMap.entries()) {
+    const democracy = democracyMap.get(numericId);
+    const regime = regimeMap.get(numericId);
     const homicides = homicidesMap.get(numericId);
 
-    const availableScores = [
-      voice?.latest,
-      stability?.latest,
-      ruleOfLaw?.latest,
-    ].filter((v): v is number => typeof v === "number");
-    if (availableScores.length < 2) continue;
+    const civilRightsScore = humanRights.latest;
 
-    const avgAvailable =
-      availableScores.reduce((a, b) => a + b, 0) / availableScores.length;
-    const wVoice = (voice ? voice.latest : avgAvailable) * 0.45;
-    const wStab = (stability ? stability.latest : avgAvailable) * 0.35;
-    const wLaw = (ruleOfLaw ? ruleOfLaw.latest : avgAvailable) * 0.2;
+    // Cor do mapa considera direitos civis + penalização leve se houver violência letal alta
+    const homicidePenalty = homicides
+      ? Math.min(18, Math.max(0, (homicides.latest - 4) * 0.4))
+      : 0;
+    const mapScore = Math.min(
+      100,
+      Math.max(0, civilRightsScore - homicidePenalty),
+    );
 
-    const compositeScore = Math.min(100, Math.max(0, wVoice + wStab + wLaw));
+    const level = classifyLevel(mapScore);
+    const trend = computeTrend(civilRightsScore, humanRights.previous);
 
-    const prevScores = [
-      voice?.previous,
-      stability?.previous,
-      ruleOfLaw?.previous,
-    ].filter((v): v is number => typeof v === "number");
-    const prevComposite =
-      prevScores.length >= 2
-        ? prevScores.reduce((a, b) => a + b, 0) / prevScores.length
-        : null;
-
-    const level = classifyLevel(compositeScore);
-    const trend = computeTrend(compositeScore, prevComposite);
-
-    const scorePt = formatNumber(compositeScore, 0, "pt");
-    const scoreEn = formatNumber(compositeScore, 0, "en");
+    const headlinePt = `${formatNumber(civilRightsScore, 0, "pt")}% de garantia de direitos civis`;
+    const headlineEn = `${formatNumber(civilRightsScore, 0, "en")}% civil rights protection`;
 
     const ptMetrics: CauseMetricItem[] = [];
     const enMetrics: CauseMetricItem[] = [];
 
-    if (voice) {
-      ptMetrics.push({
-        label: "Liberdade civil e voz",
-        value: `${formatNumber(voice.latest, 0, "pt")}%`,
-        source: `WGI ${voice.latestYear}`,
-      });
-      enMetrics.push({
-        label: "Civil liberty & voice",
-        value: `${formatNumber(voice.latest, 0, "en")}%`,
-        source: `WGI ${voice.latestYear}`,
-      });
+    if (regime) {
+      const code = Math.round(regime.latest);
+      const labelObj = REGIME_LABELS[code];
+      if (labelObj) {
+        ptMetrics.push({
+          label: "Regime político",
+          value: labelObj.pt,
+          source: `V-Dem ${regime.latestYear}`,
+        });
+        enMetrics.push({
+          label: "Political regime",
+          value: labelObj.en,
+          source: `V-Dem ${regime.latestYear}`,
+        });
+      }
     }
 
-    if (stability) {
+    if (democracy) {
       ptMetrics.push({
-        label: "Estabilidade e paz",
-        value: `${formatNumber(stability.latest, 0, "pt")}%`,
-        source: `WGI ${stability.latestYear}`,
+        label: "Índice de democracia liberal",
+        value: `${formatNumber(democracy.latest, 0, "pt")}%`,
+        source: `V-Dem ${democracy.latestYear}`,
       });
       enMetrics.push({
-        label: "Stability & peace",
-        value: `${formatNumber(stability.latest, 0, "en")}%`,
-        source: `WGI ${stability.latestYear}`,
+        label: "Liberal democracy index",
+        value: `${formatNumber(democracy.latest, 0, "en")}%`,
+        source: `V-Dem ${democracy.latestYear}`,
       });
     }
 
@@ -395,30 +412,19 @@ async function run() {
         value: `${formatNumber(homicides.latest, 1, "en")} / 100k`,
         source: `UNODC ${homicides.latestYear}`,
       });
-    } else if (ruleOfLaw) {
-      ptMetrics.push({
-        label: "Estado de Direito",
-        value: `${formatNumber(ruleOfLaw.latest, 0, "pt")}%`,
-        source: `WGI ${ruleOfLaw.latestYear}`,
-      });
-      enMetrics.push({
-        label: "Rule of law",
-        value: `${formatNumber(ruleOfLaw.latest, 0, "en")}%`,
-        source: `WGI ${ruleOfLaw.latestYear}`,
-      });
     }
 
     ptCountries[numericId] = {
       level,
       trend,
-      headlineMetric: `${scorePt}% no índice de paz e liberdades civis`,
+      headlineMetric: headlinePt,
       metrics: ptMetrics,
     };
 
     enCountries[numericId] = {
       level,
       trend,
-      headlineMetric: `${scoreEn}% on peace & civil liberties index`,
+      headlineMetric: headlineEn,
       metrics: enMetrics,
     };
   }

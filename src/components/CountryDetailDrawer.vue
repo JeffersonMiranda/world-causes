@@ -186,6 +186,7 @@ function getMetricIconType(
   | "nature"
   | "education"
   | "health"
+  | "governance"
   | "default" {
   const lower = label.toLowerCase();
 
@@ -268,6 +269,17 @@ function getMetricIconType(
     lower.includes("agricult")
   ) {
     return "nature";
+  }
+
+  if (lower.includes("homicídio") || lower.includes("homicide")) {
+    return "stress";
+  }
+  if (
+    lower.includes("regime") ||
+    lower.includes("democracia") ||
+    lower.includes("democracy")
+  ) {
+    return "governance";
   }
 
   return "default";

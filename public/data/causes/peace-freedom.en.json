@@ -1,6 +1,2704 @@
 {
   "causeId": "peace-freedom",
   "locale": "en",
-  "updatedAt": "2026-11-29T19:04:41.413Z",
-  "countries": {}
+  "updatedAt": "2026-11-29T19:23:26.391Z",
+  "countries": {
+    "100": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "85% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "50%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "104": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "10% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "2%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "108": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "27% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "5.6 / 100k",
+          "source": "UNODC 2016"
+        }
+      ]
+    },
+    "112": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "22% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "4%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.4 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "116": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "26% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "5%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "120": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "51% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "11%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "6.8 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "124": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "90% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "74%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.0 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "132": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "63%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "7.0 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "140": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "44% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "144": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "82% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "61%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "3.3 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "148": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "28% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "152": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "93% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "78%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "6.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "156": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "18% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "4%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.5 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "158": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "93% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "70%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "170": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "77% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "56%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "24.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "174": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "48% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "178": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "33% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "12%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "180": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "42% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "12%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "188": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "93% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "81%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "17.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "191": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "89% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "59%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "192": {
+      "level": 3,
+      "trend": "improving",
+      "headlineMetric": "30% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.5 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "196": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "90% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "66%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.0 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "203": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "79%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "204": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "32%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "208": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "96% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "88%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "214": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "51%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "10.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "218": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "69% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "39%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "45.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "222": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "51% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "9%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "7.9 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "226": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "17% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "5%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "231": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "30% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "232": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "5% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "1%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "233": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "96% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "84%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "242": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "77% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "40%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "246": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "81%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.0 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "250": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "92% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "80%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.3 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "262": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "40% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "12%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "266": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "79% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "18%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "268": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "70% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "28%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.0 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "270": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "276": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "94% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "78%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "288": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "61%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.8 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "300": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "57%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "320": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "77% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "23.4 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "324": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "35% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "328": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "85% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "33%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "19.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "332": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "74% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "41.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "340": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "82% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "38%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "31.4 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "348": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "79% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "32%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "352": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "72%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "356": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "53% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "26%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.8 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "360": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "63% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "30%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.3 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "364": {
+      "level": 4,
+      "trend": "improving",
+      "headlineMetric": "25% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "368": {
+      "level": 2,
+      "trend": "improving",
+      "headlineMetric": "52% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "22%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "372": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "96% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "82%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "376": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "79% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "59%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.6 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "380": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "90% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "64%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "384": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "70% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "23%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "388": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "68%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "49.4 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "392": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "93% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "73%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "398": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "51% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.6 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "400": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "67% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "27%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.0 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "404": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "74% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "45%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.9 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "408": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "2% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "1%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "410": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "74%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "414": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "49% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.2 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "417": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "48% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "18%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "418": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "14% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "11%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "422": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "69% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "27%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.2 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "426": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "51%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "428": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "94% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "75%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "430": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "42%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "434": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "32% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "440": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "71%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "442": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "78%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.5 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "450": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "65% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "19%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "454": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "81% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "46%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "458": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "74% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "36%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "462": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "72% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "42%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.6 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "466": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "61% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "15%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "470": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "92% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "62%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "478": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "51% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.0 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "480": {
+      "level": 0,
+      "trend": "improving",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "64%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.3 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "484": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "63% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "22%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "24.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "496": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "80% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "42%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "5.6 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "498": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "45%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "499": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "50%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "504": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "65% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "25%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.7 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "508": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "48% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "18%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "512": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "45% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "14%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "516": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "11.2 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "524": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "74% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "51%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.1 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "528": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "77%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "548": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "62%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.3 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "554": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "79%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.5 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "558": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "8% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "2%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "11.3 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "562": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "65% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "18%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "566": {
+      "level": 2,
+      "trend": "improving",
+      "headlineMetric": "67% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "31%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "15.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "578": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "85%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "586": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "47% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "18%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "591": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "57%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "11.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "598": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "81% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "38%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "600": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "81% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "38%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "6.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "604": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "80% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "51%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "8.6 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "608": {
+      "level": 2,
+      "trend": "improving",
+      "headlineMetric": "56% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "29%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "616": {
+      "level": 0,
+      "trend": "improving",
+      "headlineMetric": "92% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "65%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "620": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "72%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "624": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "56% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2017"
+        }
+      ]
+    },
+    "626": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "55%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.1 / 100k",
+          "source": "UNODC 2015"
+        }
+      ]
+    },
+    "634": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "36% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "9%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.1 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "642": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "46%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "643": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "27% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "7.8 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "646": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "19% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "9%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "3.6 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "678": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "89% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "682": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "18% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "5%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.9 / 100k",
+          "source": "UNODC 2019"
+        }
+      ]
+    },
+    "686": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "81% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "48%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "688": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "73% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "21%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "694": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "79% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "35%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.2 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "702": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "72% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "36%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "703": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "86% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "57%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "704": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "38% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "705": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "88% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "59%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "706": {
+      "level": 3,
+      "trend": "improving",
+      "headlineMetric": "45% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "710": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "86% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "63%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "43.7 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "716": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "38% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "15%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "6.8 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "724": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "94% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "74%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "728": {
+      "level": 4,
+      "trend": "improving",
+      "headlineMetric": "23% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "729": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "17% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "3%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "740": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "63%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "6.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "748": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "21% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "12.5 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "752": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "96% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "85%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "756": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "95% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "84%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.6 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "760": {
+      "level": 3,
+      "trend": "improving",
+      "headlineMetric": "32% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "5%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "762": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "17% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "4%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.9 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "764": {
+      "level": 2,
+      "trend": "improving",
+      "headlineMetric": "48% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "31%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "768": {
+      "level": 2,
+      "trend": "worsening",
+      "headlineMetric": "60% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "16%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "780": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "89% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "67%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "40.4 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "784": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "34% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "8%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.7 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "788": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "69% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "27%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.7 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "792": {
+      "level": 3,
+      "trend": "improving",
+      "headlineMetric": "40% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "11%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "3.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "795": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "11% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "3%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.0 / 100k",
+          "source": "UNODC 2015"
+        }
+      ]
+    },
+    "800": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "32% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "17%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "9.0 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "804": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "58% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "24%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "3.8 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "807": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "79% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "37%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "818": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "23% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "12%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.3 / 100k",
+          "source": "UNODC 2017"
+        }
+      ]
+    },
+    "826": {
+      "level": 0,
+      "trend": "worsening",
+      "headlineMetric": "84% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "69%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "834": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "67% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "30%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "3.7 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "840": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "83% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "57%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "5.8 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "854": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "46% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "10%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "858": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "93% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "79%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "11.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "860": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "37% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "8%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.4 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "862": {
+      "level": 4,
+      "trend": "worsening",
+      "headlineMetric": "31% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "4%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "12.6 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "887": {
+      "level": 4,
+      "trend": "improving",
+      "headlineMetric": "19% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "4%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    },
+    "894": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "77% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "38%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "5.2 / 100k",
+          "source": "UNODC 2015"
+        }
+      ]
+    },
+    "004": {
+      "level": 4,
+      "trend": "stable",
+      "headlineMetric": "4% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "2%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.0 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "008": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "38%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.8 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "012": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "42% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "13%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "024": {
+      "level": 2,
+      "trend": "stable",
+      "headlineMetric": "62% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "16%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.1 / 100k",
+          "source": "UNODC 2016"
+        }
+      ]
+    },
+    "032": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "82% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.5 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "051": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "80% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "37%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "036": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "79%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "040": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "91% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "76%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.9 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "031": {
+      "level": 3,
+      "trend": "worsening",
+      "headlineMetric": "29% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "5%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.0 / 100k",
+          "source": "UNODC 2024"
+        }
+      ]
+    },
+    "048": {
+      "level": 3,
+      "trend": "stable",
+      "headlineMetric": "30% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "6%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "0.2 / 100k",
+          "source": "UNODC 2022"
+        }
+      ]
+    },
+    "050": {
+      "level": 2,
+      "trend": "improving",
+      "headlineMetric": "63% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "12%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.3 / 100k",
+          "source": "UNODC 2018"
+        }
+      ]
+    },
+    "056": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "96% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "79%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.1 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "064": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "70% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "46%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "2.5 / 100k",
+          "source": "UNODC 2020"
+        }
+      ]
+    },
+    "068": {
+      "level": 1,
+      "trend": "worsening",
+      "headlineMetric": "74% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "35%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "4.4 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "070": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "81% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "34%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "1.2 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "072": {
+      "level": 1,
+      "trend": "stable",
+      "headlineMetric": "85% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "52%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "11.4 / 100k",
+          "source": "UNODC 2021"
+        }
+      ]
+    },
+    "076": {
+      "level": 1,
+      "trend": "improving",
+      "headlineMetric": "87% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "70%",
+          "source": "V-Dem 2025"
+        },
+        {
+          "label": "Homicides / 100k pop.",
+          "value": "19.3 / 100k",
+          "source": "UNODC 2023"
+        }
+      ]
+    },
+    "090": {
+      "level": 0,
+      "trend": "stable",
+      "headlineMetric": "86% civil rights protection",
+      "metrics": [
+        {
+          "label": "Liberal democracy index",
+          "value": "54%",
+          "source": "V-Dem 2025"
+        }
+      ]
+    }
+  }
 }

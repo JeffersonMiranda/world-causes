@@ -32,13 +32,7 @@
     "closePanel": "Close panel",
     "switchLanguage": "Switch language"
   },
-  "levels": [
-    "Very good",
-    "Good",
-    "Moderate",
-    "Concerning",
-    "Critical"
-  ],
+  "levels": ["Very good", "Good", "Moderate", "Concerning", "Critical"],
   "trends": {
     "worsening": "↘ Worsening",
     "improving": "↗ Improving",
@@ -91,7 +85,7 @@
     },
     "peace-freedom": {
       "label": "Peace & Freedom",
-      "description": "Institutional stability, physical safety, and civil rights."
+      "tagline": "Civil rights protection, political regime, and physical safety."
     },
     "safe-shelter": {
       "label": "Safe Housing",
