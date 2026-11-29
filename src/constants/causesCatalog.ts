@@ -134,8 +134,8 @@ export const GLOBAL_CAUSES: GlobalCause[] = [
     id: "peace-freedom",
     label: "Paz & Liberdade",
     tagline: "Segurança no dia a dia, paz e liberdade de expressão",
-    accent: "#4f46e5",
-    scale: ["#e0e7ff", "#a5b4fc", "#818cf8", "#4f46e5", "#312e81"],
+    accent: "#6366f1",
+    scale: ["#e0e7ff", "#a5b4fc", "#6366f1", "#4338ca", "#1e1b4b"],
     iconPaths: ["M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z", "m9 12 2 2 4-4"],
     metricsPool: [
       "País seguro e com liberdades civis garantidas",
