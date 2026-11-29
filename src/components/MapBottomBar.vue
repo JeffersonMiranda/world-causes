@@ -37,9 +37,45 @@ const { t, locale } = useI18n();
 
 const isRegionsOpen = ref(false);
 const mobileFooterRef = ref<HTMLElement | null>(null);
+const pointerInsideSwatches = ref(false);
+const pinnedLevel = ref<number | null>(null);
 
 function changeLocale(nextLocale: SupportedLocale) {
   setAppLocale(nextLocale);
+}
+
+function handleSwatchEnter(levelIndex: number) {
+  pointerInsideSwatches.value = true;
+  if (props.hoveredLevel !== levelIndex) {
+    emit("hoverLevel", levelIndex);
+  }
+}
+
+function handleSwatchesLeave() {
+  pointerInsideSwatches.value = false;
+  emit("hoverLevel", pinnedLevel.value);
+}
+
+function handleSwatchClick(levelIndex: number) {
+  pinnedLevel.value = pinnedLevel.value === levelIndex ? null : levelIndex;
+  emit("toggleLevel", levelIndex);
+  emit("hoverLevel", pinnedLevel.value);
+}
+
+function handleSwatchFocus(levelIndex: number) {
+  if (props.hoveredLevel !== levelIndex) {
+    emit("hoverLevel", levelIndex);
+  }
+}
+
+function handleSwatchBlur(event: FocusEvent) {
+  const nextTarget = event.relatedTarget as HTMLElement | null;
+  if (
+    !pointerInsideSwatches.value &&
+    !nextTarget?.closest(".legend-swatches")
+  ) {
+    emit("hoverLevel", pinnedLevel.value);
+  }
 }
 
 function toggleRegionsPopover() {
@@ -85,43 +121,34 @@ onBeforeUnmount(() => {
 
 <template>
   <!-- DESKTOP CONTROLS (>= 768px) -->
-  <div
-    class="bottom-controls desktop-only"
-    :class="{ 'drawer-open': isDrawerOpen }"
-  >
+  <div class="bottom-controls desktop-only" :class="{ 'drawer-open': isDrawerOpen }">
     <nav class="region-bar" aria-label="Zoom by region">
-      <button
-        v-for="region in REGION_PRESETS"
-        :key="region.id"
-        type="button"
-        class="pill-btn"
-        :class="{ active: activeRegionId === region.id }"
-        @click="emit('focusRegion', region)"
-      >
+      <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="pill-btn"
+        :class="{ active: activeRegionId === region.id }" @click="emit('focusRegion', region)">
         {{ t(`regions.${region.id}`) }}
       </button>
     </nav>
 
-    <div class="legend-bar" role="group">
+    <div class="legend-bar" role="group" :aria-label="t('ui.better')">
       <span class="legend-label">{{ t("ui.better") }}</span>
-      <button
-        v-for="(color, levelIndex) in activeCause.scale"
-        :key="levelIndex"
-        type="button"
-        class="legend-swatch"
-        :class="{ active: hoveredLevel === levelIndex }"
-        :style="{ backgroundColor: color }"
-        :aria-label="
-          t('ui.levelCount', {
+
+      <div class="legend-swatches" @mouseenter="pointerInsideSwatches = true" @mouseleave="handleSwatchesLeave">
+        <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button"
+          class="legend-swatch-btn" :class="{
+            active: hoveredLevel === levelIndex || pinnedLevel === levelIndex,
+            pinned: pinnedLevel === levelIndex,
+          }" :aria-label="t('ui.levelCount', {
             level: levelIndex + 1,
             count: levelCounts[levelIndex],
           })
-        "
-        @mouseenter="emit('hoverLevel', levelIndex)"
-        @mouseleave="emit('hoverLevel', null)"
-        @click="emit('toggleLevel', levelIndex)"
-      />
+            " :aria-pressed="pinnedLevel === levelIndex" @mouseenter="handleSwatchEnter(levelIndex)"
+          @focus="handleSwatchFocus(levelIndex)" @blur="handleSwatchBlur" @click="handleSwatchClick(levelIndex)">
+          <span class="legend-swatch-chip" :style="{ backgroundColor: color }" />
+        </button>
+      </div>
+
       <span class="legend-label">{{ t("ui.critical") }}</span>
+
       <span v-if="hoveredLevel !== null" class="legend-count">
         {{
           t("ui.levelCount", {
@@ -132,84 +159,40 @@ onBeforeUnmount(() => {
       </span>
     </div>
 
-    <MapDiscoveryTools
-      :countries="countries"
-      :insights-map="insightsMap"
-      :active-cause="activeCause"
+    <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
       @search-state-change="emit('searchStateChange', $event)"
-      @overlay-state-change="emit('overlayStateChange', $event)"
-      @select-country="emit('selectCountry', $event)"
-    />
+      @overlay-state-change="emit('overlayStateChange', $event)" @select-country="emit('selectCountry', $event)" />
 
     <div class="locale-bar" role="group" aria-label="Language selector">
-      <button
-        type="button"
-        class="locale-btn"
-        :class="{ active: locale === 'pt' }"
-        @click="changeLocale('pt')"
-      >
+      <button type="button" class="locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
         PT
       </button>
-      <button
-        type="button"
-        class="locale-btn"
-        :class="{ active: locale === 'en' }"
-        @click="changeLocale('en')"
-      >
+      <button type="button" class="locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
         EN
       </button>
     </div>
   </div>
 
-  <div
-    class="zoom-controls desktop-only"
-    :class="{ 'drawer-open': isDrawerOpen }"
-    role="group"
-  >
-    <button
-      type="button"
-      class="zoom-btn"
-      :aria-label="t('ui.zoomIn')"
-      @click="emit('zoomIn')"
-    >
+  <div class="zoom-controls desktop-only" :class="{ 'drawer-open': isDrawerOpen }" role="group">
+    <button type="button" class="zoom-btn" :aria-label="t('ui.zoomIn')" @click="emit('zoomIn')">
       +
     </button>
-    <button
-      type="button"
-      class="zoom-btn"
-      :aria-label="t('ui.zoomOut')"
-      @click="emit('zoomOut')"
-    >
+    <button type="button" class="zoom-btn" :aria-label="t('ui.zoomOut')" @click="emit('zoomOut')">
       −
     </button>
-    <button
-      type="button"
-      class="zoom-btn reset-btn"
-      :aria-label="t('ui.resetView')"
-      :title="t('ui.resetView')"
-      @click="emit('resetView')"
-    >
+    <button type="button" class="zoom-btn reset-btn" :aria-label="t('ui.resetView')" :title="t('ui.resetView')"
+      @click="emit('resetView')">
       ⟲
     </button>
   </div>
 
   <!-- MOBILE 2-LAYER FOOTER: MAP HUD + THUMB DOCK (<= 767px) -->
-  <div
-    ref="mobileFooterRef"
-    class="mobile-footer-stack mobile-only"
-    :class="{ 'drawer-open': isDrawerOpen }"
-  >
+  <div ref="mobileFooterRef" class="mobile-footer-stack mobile-only" :class="{ 'drawer-open': isDrawerOpen }">
     <!-- Popover de Regiões (abre acima do HUD) -->
     <Transition name="popover-up">
       <div v-if="isRegionsOpen" class="mobile-regions-popover" role="group">
-        <button
-          v-for="region in REGION_PRESETS"
-          :key="region.id"
-          type="button"
-          class="region-chip"
-          :class="{ active: activeRegionId === region.id }"
-          @click="handleMobileRegionSelect(region)"
-        >
+        <button v-for="region in REGION_PRESETS" :key="region.id" type="button" class="region-chip"
+          :class="{ active: activeRegionId === region.id }" @click="handleMobileRegionSelect(region)">
           {{ t(`regions.${region.id}`) }}
         </button>
       </div>
@@ -220,21 +203,12 @@ onBeforeUnmount(() => {
       <div class="hud-legend-pill" role="group">
         <span class="hud-legend-text">{{ t("ui.better") }}</span>
         <div class="hud-swatches">
-          <button
-            v-for="(color, levelIndex) in activeCause.scale"
-            :key="levelIndex"
-            type="button"
-            class="hud-swatch"
-            :class="{ active: hoveredLevel === levelIndex }"
-            :style="{ backgroundColor: color }"
-            :aria-label="
-              t('ui.levelCount', {
-                level: levelIndex + 1,
-                count: levelCounts[levelIndex],
-              })
-            "
-            @click="emit('toggleLevel', levelIndex)"
-          />
+          <button v-for="(color, levelIndex) in activeCause.scale" :key="levelIndex" type="button" class="hud-swatch"
+            :class="{ active: hoveredLevel === levelIndex }" :style="{ backgroundColor: color }" :aria-label="t('ui.levelCount', {
+              level: levelIndex + 1,
+              count: levelCounts[levelIndex],
+            })
+              " @click="handleSwatchClick(levelIndex)" />
         </div>
         <span class="hud-legend-text">{{ t("ui.critical") }}</span>
         <span v-if="hoveredLevel !== null" class="hud-level-badge">
@@ -244,30 +218,15 @@ onBeforeUnmount(() => {
 
       <div class="hud-utils-group">
         <div class="hud-locale-pill" role="group" aria-label="Language">
-          <button
-            type="button"
-            class="hud-locale-btn"
-            :class="{ active: locale === 'pt' }"
-            @click="changeLocale('pt')"
-          >
+          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'pt' }" @click="changeLocale('pt')">
             PT
           </button>
-          <button
-            type="button"
-            class="hud-locale-btn"
-            :class="{ active: locale === 'en' }"
-            @click="changeLocale('en')"
-          >
+          <button type="button" class="hud-locale-btn" :class="{ active: locale === 'en' }" @click="changeLocale('en')">
             EN
           </button>
         </div>
 
-        <button
-          type="button"
-          class="hud-reset-btn"
-          :aria-label="t('ui.resetView')"
-          @click="emit('resetView')"
-        >
+        <button type="button" class="hud-reset-btn" :aria-label="t('ui.resetView')" @click="emit('resetView')">
           ⟲
         </button>
       </div>
@@ -277,44 +236,24 @@ onBeforeUnmount(() => {
     <nav class="mobile-thumb-dock" aria-label="Map navigation">
       <!-- Colunas 1 e 2: Buscar e Panorama (vindos do MapDiscoveryTools) -->
       <div class="discovery-grid-bridge">
-        <MapDiscoveryTools
-          :countries="countries"
-          :insights-map="insightsMap"
-          :active-cause="activeCause"
+        <MapDiscoveryTools :countries="countries" :insights-map="insightsMap" :active-cause="activeCause"
           @search-state-change="
             isRegionsOpen = false;
-            emit('searchStateChange', $event);
-          "
-          @overlay-state-change="
+          emit('searchStateChange', $event);
+          " @overlay-state-change="
             isRegionsOpen = false;
-            emit('overlayStateChange', $event);
-          "
-          @select-country="emit('selectCountry', $event)"
-        />
+          emit('overlayStateChange', $event);
+          " @select-country="emit('selectCountry', $event)" />
       </div>
 
       <!-- Coluna 3: Seletor de Região -->
-      <button
-        type="button"
-        class="dock-tab-btn"
-        :class="{ active: isRegionsOpen || activeRegionId !== 'world' }"
-        @click.stop="toggleRegionsPopover"
-      >
-        <svg
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+      <button type="button" class="dock-tab-btn" :class="{ active: isRegionsOpen || activeRegionId !== 'world' }"
+        @click.stop="toggleRegionsPopover">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="12" cy="12" r="10" />
           <path
-            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
-          />
+            d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
         </svg>
 
         <span class="dock-tab-label">
@@ -324,17 +263,8 @@ onBeforeUnmount(() => {
 
       <!-- Coluna 4: Descoberta Aleatória -->
       <button type="button" class="dock-tab-btn" @click="handleRandomExplore">
-        <svg
-          viewBox="0 0 24 24"
-          width="18"
-          height="18"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <rect width="18" height="18" x="3" y="3" rx="3" />
           <circle cx="8.5" cy="8.5" r="1" fill="currentColor" />
           <circle cx="15.5" cy="8.5" r="1" fill="currentColor" />
@@ -381,8 +311,12 @@ onBeforeUnmount(() => {
   border: 1px solid rgba(255, 255, 255, 0.9);
   box-shadow: 0 8px 24px rgba(2, 6, 23, 0.35);
   max-width: 100%;
-  overflow-x: auto;
   scrollbar-width: none;
+}
+
+.region-bar,
+.locale-bar {
+  overflow-x: auto;
 }
 
 .region-bar::-webkit-scrollbar,
@@ -424,8 +358,10 @@ onBeforeUnmount(() => {
 }
 
 .legend-bar {
-  padding: 7px 14px;
+  padding: 5px 14px;
   gap: 6px;
+  flex-shrink: 0;
+  user-select: none;
 }
 
 .legend-label {
@@ -434,6 +370,7 @@ onBeforeUnmount(() => {
   color: #475569;
   text-transform: uppercase;
   letter-spacing: 0.4px;
+  white-space: nowrap;
 }
 
 .legend-count {
@@ -444,24 +381,62 @@ onBeforeUnmount(() => {
   font-weight: 700;
   color: #0f172a;
   white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
 }
 
-.legend-swatch {
+/* Container contínuo sem gaps mortos entre os botões */
+.legend-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 0;
+}
+
+/* Hitbox fixa e contínua: impede perda de hover ao mover entre swatches */
+.legend-swatch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Apenas o visual interno escala, mantendo a área de colisão do botão intacta */
+.legend-swatch-chip {
+  display: block;
   width: 22px;
   height: 14px;
   border-radius: 4px;
   border: 1.5px solid rgba(15, 23, 42, 0.25);
-  cursor: pointer;
+  pointer-events: none;
   transition:
     transform 150ms ease,
+    border-color 150ms ease,
     box-shadow 150ms ease;
 }
 
-.legend-swatch:hover,
-.legend-swatch.active {
+.legend-swatch-btn:hover .legend-swatch-chip,
+.legend-swatch-btn:focus-visible .legend-swatch-chip,
+.legend-swatch-btn.active .legend-swatch-chip {
   transform: scale(1.22);
   border-color: #0f172a;
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.25);
+}
+
+.legend-swatch-btn.pinned .legend-swatch-chip {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.legend-swatch-btn:focus-visible .legend-swatch-chip {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .pill-btn {
