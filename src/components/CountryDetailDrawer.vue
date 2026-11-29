@@ -17,7 +17,6 @@ const emit = defineEmits<{
   close: [];
   prevCountry: [];
   nextCountry: [];
-  randomCountry: [];
 }>();
 
 const { t, locale, tm } = useI18n();
@@ -343,7 +342,7 @@ onUnmounted(() => {
         <span class="drag-pill" />
       </button>
 
-      <!-- Cabeçalho alinhado à esquerda com bandeira maior -->
+      <!-- Cabeçalho com bandeira alinhada diretamente ao nome do país -->
       <header class="drawer-header">
         <div class="drawer-title-group">
           <img
@@ -354,21 +353,14 @@ onUnmounted(() => {
           />
           <span v-else class="drawer-flag">{{ insight.flag }}</span>
 
-          <div class="drawer-title-text">
+          <div class="drawer-title-row">
             <h2>{{ insight.displayName }}</h2>
-            <span class="drawer-cause-subtitle">
-              <span
-                class="cause-inline-dot"
-                :style="{ backgroundColor: activeCause.accent }"
-              />
-              {{ t(`causes.${activeCause.id}.label`) }}
-              <span
-                v-if="insight.hasData"
-                class="mobile-peek-badge"
-                :style="{ backgroundColor: fillColor }"
-              >
-                {{ insight.levelLabel }}
-              </span>
+            <span
+              v-if="insight.hasData"
+              class="mobile-peek-badge"
+              :style="{ backgroundColor: fillColor }"
+            >
+              {{ insight.levelLabel }}
             </span>
           </div>
         </div>
@@ -842,31 +834,6 @@ onUnmounted(() => {
               </strong>
             </div>
           </section>
-
-          <!-- Rodapé Fixo de Exploração Rápida no Mobile (Estado 3) -->
-          <footer class="mobile-sheet-footer">
-            <button
-              type="button"
-              class="sheet-nav-pill"
-              @click="emit('prevCountry')"
-            >
-              ‹ {{ locale === "pt" ? "Anterior" : "Previous" }}
-            </button>
-            <button
-              type="button"
-              class="sheet-nav-pill random"
-              @click="emit('randomCountry')"
-            >
-              🎲 {{ locale === "pt" ? "Aleatório" : "Random" }}
-            </button>
-            <button
-              type="button"
-              class="sheet-nav-pill"
-              @click="emit('nextCountry')"
-            >
-              {{ locale === "pt" ? "Próximo" : "Next" }} ›
-            </button>
-          </footer>
         </div>
       </template>
 
@@ -923,7 +890,6 @@ onUnmounted(() => {
 .mobile-only-flex,
 .mobile-peek-badge,
 .mobile-peek-footer,
-.mobile-sheet-footer,
 .metric-source-inline {
   display: none;
 }
@@ -968,46 +934,25 @@ onUnmounted(() => {
   flex-shrink: 0;
 }
 
-.drawer-title-text {
+.drawer-title-row {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  text-align: left;
-  gap: 4px;
+  align-items: center;
+  gap: 8px;
   min-width: 0;
   flex: 1;
 }
 
 .drawer-header h2 {
   margin: 0;
-  width: 100%;
   text-align: left;
   font-size: 20px;
   font-weight: 800;
-  line-height: 1.15;
+  line-height: 1.2;
   color: #0f172a;
   letter-spacing: -0.02em;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-}
-
-.drawer-cause-subtitle {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 12px;
-  font-weight: 600;
-  color: #475569;
-  line-height: 1.2;
-}
-
-.cause-inline-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  flex-shrink: 0;
 }
 
 .header-actions {
@@ -1546,7 +1491,7 @@ onUnmounted(() => {
 
   .mobile-peek-badge {
     display: inline-block;
-    margin-left: 4px;
+    flex-shrink: 0;
     padding: 2px 7px;
     border-radius: 999px;
     font-size: 10px;
@@ -1647,40 +1592,6 @@ onUnmounted(() => {
   .metric-mini-bar {
     width: 64px;
     margin-top: 0;
-  }
-
-  /* Rodapé fixo de navegação rápida dentro do Full Sheet */
-  .mobile-sheet-footer {
-    position: sticky;
-    bottom: -14px;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    padding: 10px 0 4px;
-    margin-top: 2px;
-    background: linear-gradient(
-      to top,
-      #f1f5f9 78%,
-      rgba(241, 245, 249, 0) 100%
-    );
-  }
-
-  .sheet-nav-pill {
-    border: 1px solid #cbd5e1;
-    background: #ffffff;
-    color: #0f172a;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 9px 6px;
-    border-radius: 12px;
-    cursor: pointer;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-  }
-
-  .sheet-nav-pill.random {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
   }
 
   .drawer-enter-from,

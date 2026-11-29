@@ -1,8 +1,8 @@
 import {
   type GeoPermissibleObjects,
   geoDistance,
-  geoEquirectangular,
   geoGraticule10,
+  geoMercator,
   geoPath,
 } from "d3-geo";
 import { feature } from "topojson-client";
@@ -49,21 +49,21 @@ interface LabelBox {
 }
 
 export const MAP_WIDTH = 960;
-export const MAP_HEIGHT = 480;
+export const MAP_HEIGHT = 560;
 
 const DEFAULT_FALLBACK_REGION: RegionPreset = {
   id: "americas",
   label: "Américas",
-  center: [-62, -10],
+  center: [-64, -12],
   desktopScale: 2.0,
-  mobileScale: 2.7,
+  mobileScale: 2.6,
 };
 
 export const REGION_PRESETS: RegionPreset[] = [
   {
     id: "world",
     label: "Mundo",
-    center: [10, 14],
+    center: [10, 20],
     desktopScale: 1,
     mobileScale: 1.7,
   },
@@ -73,28 +73,28 @@ export const REGION_PRESETS: RegionPreset[] = [
     label: "Europa",
     center: [14, 50],
     desktopScale: 2.8,
-    mobileScale: 3.5,
+    mobileScale: 3.4,
   },
   {
     id: "africa",
     label: "África",
     center: [20, 2],
     desktopScale: 2.3,
-    mobileScale: 2.9,
+    mobileScale: 2.8,
   },
   {
     id: "asia",
     label: "Ásia",
     center: [92, 28],
     desktopScale: 2.1,
-    mobileScale: 2.7,
+    mobileScale: 2.6,
   },
   {
     id: "oceania",
     label: "Oceania",
     center: [138, -24],
     desktopScale: 2.6,
-    mobileScale: 3.2,
+    mobileScale: 3.1,
   },
 ];
 
@@ -115,10 +115,10 @@ const SHORT_LABEL_ALIASES: Record<string, string> = {
 
 const ANTARCTICA_ISO_NUMERIC = "010";
 
-// Projeção retangular contínua (sem borda oval de globo)
-const mapProjection = geoEquirectangular()
-  .scale(152)
-  .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 24]);
+// Projeção Mercator conforme: preserva ângulos e orientação norte-sul real dos países
+const mapProjection = geoMercator()
+  .scale(152.8)
+  .translate([MAP_WIDTH / 2, MAP_HEIGHT * 0.665]);
 
 let cachedScene: MapScene | null = null;
 

@@ -1,7 +1,12 @@
 import { easeCubicInOut } from "d3-ease";
 import { select } from "d3-selection";
 import "d3-transition";
-import { type D3ZoomEvent, zoom, zoomIdentity } from "d3-zoom";
+import {
+  type D3ZoomEvent,
+  zoom,
+  zoomIdentity,
+  type ZoomTransform,
+} from "d3-zoom";
 import { onMounted, onUnmounted, type Ref, ref } from "vue";
 import {
   type CountryFeature,
@@ -11,7 +16,7 @@ import {
   projectGeoPoint,
   REGION_PRESETS,
   type RegionPreset,
-} from "../utils/mapGeometry";
+} from "./../utils/mapGeometry";
 
 interface UseMapViewportOptions {
   svgRef: Ref<SVGSVGElement | null>;
@@ -19,6 +24,9 @@ interface UseMapViewportOptions {
   onClearHover: () => void;
   onEscapeKey: () => void;
 }
+
+// Amplifica a resposta do arraste por toque no mobile (compensa o aspect slice + zoom)
+const MOBILE_TOUCH_PAN_EXTRA = 0.85;
 
 export function useMapViewport({
   svgRef,
@@ -32,6 +40,47 @@ export function useMapViewport({
   const currentZoomK = ref(1);
   const showSemanticLabels = ref(false);
 
+  let pendingTransform: ZoomTransform | null = null;
+  let rafTransformId: number | null = null;
+  let inertiaRafId: number | null = null;
+
+  let prevTouchX: number | null = null;
+  let prevTouchY: number | null = null;
+  let prevTouchTime = 0;
+  let velocityX = 0;
+  let velocityY = 0;
+  let prevTransformX = 0;
+  let prevTransformY = 0;
+  let prevTransformK = 1;
+  let isApplyingBoost = false;
+
+  function stopInertia() {
+    if (inertiaRafId !== null) {
+      cancelAnimationFrame(inertiaRafId);
+      inertiaRafId = null;
+    }
+  }
+
+  function scheduleTransformRender(transform: ZoomTransform) {
+    pendingTransform = transform;
+    if (rafTransformId !== null) return;
+
+    rafTransformId = requestAnimationFrame(() => {
+      rafTransformId = null;
+      const t = pendingTransform;
+      if (!t) return;
+
+      if (mapGroupRef.value) {
+        mapGroupRef.value.setAttribute("transform", t.toString());
+      }
+
+      if (svgRef.value && Math.abs(t.k - prevTransformK) > 0.001) {
+        const labelScale = (1 / t.k ** 0.55).toFixed(3);
+        svgRef.value.style.setProperty("--label-scale", labelScale);
+      }
+    });
+  }
+
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
     .scaleExtent([1, 5])
     .clickDistance(8)
@@ -44,31 +93,125 @@ export function useMapViewport({
       [-MAP_WIDTH * 0.45, -MAP_HEIGHT * 0.25],
       [MAP_WIDTH * 1.45, MAP_HEIGHT * 1.25],
     ])
+    .on("start", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+      stopInertia();
+      prevTransformX = event.transform.x;
+      prevTransformY = event.transform.y;
+      prevTransformK = event.transform.k;
+      velocityX = 0;
+      velocityY = 0;
+
+      const src = event.sourceEvent as TouchEvent | undefined;
+      if (src?.touches?.length === 1 && src.touches[0]) {
+        prevTouchX = src.touches[0].clientX;
+        prevTouchY = src.touches[0].clientY;
+        prevTouchTime = performance.now();
+      } else {
+        prevTouchX = null;
+        prevTouchY = null;
+      }
+    })
     .on("zoom", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
-      currentZoomK.value = event.transform.k;
+      const { x, y, k } = event.transform;
 
-      if (mapGroupRef.value) {
-        mapGroupRef.value.setAttribute("transform", event.transform.toString());
+      if (currentZoomK.value !== k) {
+        currentZoomK.value = k;
       }
 
-      if (svgRef.value) {
-        const labelScale = (1 / event.transform.k ** 0.55).toFixed(3);
-        svgRef.value.style.setProperty("--label-scale", labelScale);
-      }
-
-      const shouldShowLabels = event.transform.k >= 2.1;
+      const shouldShowLabels = k >= 2.1;
       if (showSemanticLabels.value !== shouldShowLabels) {
         showSemanticLabels.value = shouldShowLabels;
       }
 
-      if (event.sourceEvent) {
-        isPanning.value = true;
-        onClearHover();
-        activeRegionId.value = "";
+      scheduleTransformRender(event.transform);
+
+      if (event.sourceEvent && !isApplyingBoost) {
+        if (!isPanning.value) {
+          isPanning.value = true;
+          onClearHover();
+        }
+        if (activeRegionId.value !== "") {
+          activeRegionId.value = "";
+        }
+
+        // Acelera o arraste com 1 dedo no mobile e registra velocidade para inércia
+        const src = event.sourceEvent as TouchEvent;
+        if (
+          isMobile.value &&
+          src.touches?.length === 1 &&
+          src.touches[0] &&
+          Math.abs(k - prevTransformK) < 0.0001 &&
+          svgRef.value
+        ) {
+          const touch = src.touches[0];
+          const now = performance.now();
+          if (prevTouchX !== null && prevTouchY !== null) {
+            const dxScreen = touch.clientX - prevTouchX;
+            const dyScreen = touch.clientY - prevTouchY;
+            const dt = Math.max(8, now - prevTouchTime);
+
+            const stepDx = x - prevTransformX;
+            const stepDy = y - prevTransformY;
+
+            const vx = (stepDx * (1 + MOBILE_TOUCH_PAN_EXTRA)) / dt;
+            const vy = (stepDy * (1 + MOBILE_TOUCH_PAN_EXTRA)) / dt;
+            velocityX = velocityX * 0.45 + vx * 0.55;
+            velocityY = velocityY * 0.45 + vy * 0.55;
+
+            if (Math.abs(dxScreen) > 0.2 || Math.abs(dyScreen) > 0.2) {
+              isApplyingBoost = true;
+              zoomBehavior.translateBy(
+                select(svgRef.value),
+                (stepDx * MOBILE_TOUCH_PAN_EXTRA) / k,
+                (stepDy * MOBILE_TOUCH_PAN_EXTRA) / k,
+              );
+              isApplyingBoost = false;
+            }
+          }
+          prevTouchX = touch.clientX;
+          prevTouchY = touch.clientY;
+          prevTouchTime = now;
+        }
       }
+
+      prevTransformX = event.transform.x;
+      prevTransformY = event.transform.y;
+      prevTransformK = event.transform.k;
     })
-    .on("end", () => {
-      isPanning.value = false;
+    .on("end", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
+      prevTouchX = null;
+      prevTouchY = null;
+
+      const speed = Math.hypot(velocityX, velocityY);
+      if (isMobile.value && event.sourceEvent && speed > 0.18 && svgRef.value) {
+        const selection = select(svgRef.value);
+        let vx = velocityX * 16;
+        let vy = velocityY * 16;
+
+        const stepInertia = () => {
+          vx *= 0.91;
+          vy *= 0.91;
+
+          if (Math.hypot(vx, vy) < 0.35) {
+            inertiaRafId = null;
+            isPanning.value = false;
+            return;
+          }
+
+          isApplyingBoost = true;
+          zoomBehavior.translateBy(
+            selection,
+            vx / currentZoomK.value,
+            vy / currentZoomK.value,
+          );
+          isApplyingBoost = false;
+          inertiaRafId = requestAnimationFrame(stepInertia);
+        };
+
+        inertiaRafId = requestAnimationFrame(stepInertia);
+      } else {
+        isPanning.value = false;
+      }
     });
 
   function computeRegionTransform(region: RegionPreset) {
@@ -90,16 +233,18 @@ export function useMapViewport({
 
   function animateTransform(transform: ReturnType<typeof zoomIdentity.scale>) {
     if (!svgRef.value) return;
+    stopInertia();
     select(svgRef.value)
       .interrupt()
       .transition()
-      .duration(600)
+      .duration(520)
       .ease(easeCubicInOut)
       .call(zoomBehavior.transform, transform);
   }
 
   function zoomByFactor(factor: number) {
     if (!svgRef.value) return;
+    stopInertia();
     activeRegionId.value = "";
     select(svgRef.value)
       .interrupt()
@@ -127,7 +272,6 @@ export function useMapViewport({
     const cx = (x0 + x1) / 2;
     const cy = (y0 + y1) / 2;
 
-    // No mobile com preserveAspectRatio="slice", a largura útil visível é menor que MAP_WIDTH
     const visibleWidthRatio =
       isMobile.value && window.innerHeight > 0
         ? Math.min(
@@ -191,6 +335,10 @@ export function useMapViewport({
   });
 
   onUnmounted(() => {
+    stopInertia();
+    if (rafTransformId !== null) {
+      cancelAnimationFrame(rafTransformId);
+    }
     window.removeEventListener("resize", handleResize);
     window.removeEventListener("keydown", handleKeyDown);
   });

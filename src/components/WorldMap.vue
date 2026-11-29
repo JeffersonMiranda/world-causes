@@ -62,7 +62,9 @@ const {
   svgRef,
   mapGroupRef,
   onClearHover: () => {
-    hoveredCountry.value = null;
+    if (hoveredCountry.value) {
+      hoveredCountry.value = null;
+    }
   },
   onEscapeKey: () => {
     if (selectedCountry.value) {
@@ -237,26 +239,11 @@ function handleCountryClick(country: CountryFeature) {
 
 function closeDrawer() {
   selectedCountry.value = null;
-  resetToDefaultRegion();
 }
 
 function handleMouseMove(event: MouseEvent) {
   if (isMobile.value) return;
   tooltipComponentRef.value?.updatePosition(event.clientX, event.clientY);
-}
-
-function selectRandomCountry() {
-  const candidates = scene.value.countries.filter((c) => {
-    return (
-      countryInsightsMap.value.get(c.id)?.hasData &&
-      c.id !== selectedCountry.value?.id
-    );
-  });
-  const pool = candidates.length > 0 ? candidates : scene.value.countries;
-  if (pool.length === 0) return;
-
-  const next = pool[Math.floor(Math.random() * pool.length)]!;
-  selectAndFocusCountry(next);
 }
 </script>
 
@@ -313,7 +300,7 @@ function selectRandomCountry() {
       :class="{ 'is-panning': isPanning }"
       role="img"
     >
-      <g ref="mapGroupRef">
+      <g ref="mapGroupRef" class="map-viewport-group">
         <path :d="scene.graticulePath" class="graticule-lines" />
 
         <g
@@ -376,15 +363,6 @@ function selectRandomCountry() {
             }}
           </text>
         </g>
-
-        <g
-          v-if="selectedCountry"
-          :transform="`translate(${selectedCountry.centroid[0]}, ${selectedCountry.centroid[1]})`"
-          class="radar-marker"
-        >
-          <circle r="4" class="radar-ring" />
-          <circle r="2.2" class="radar-core" />
-        </g>
       </g>
     </svg>
 
@@ -398,7 +376,6 @@ function selectRandomCountry() {
       "
       @prev-country="stepGeoTour(-1)"
       @next-country="stepGeoTour(1)"
-      @random-country="selectRandomCountry"
       @close="closeDrawer"
     />
   </div>
@@ -449,6 +426,11 @@ function selectRandomCountry() {
   display: block;
   cursor: default;
   touch-action: none;
+  user-select: none;
+}
+
+.map-viewport-group {
+  will-change: transform;
 }
 
 .countries-layer {
@@ -461,7 +443,11 @@ function selectRandomCountry() {
 
 .world-svg.is-panning .countries-layer {
   pointer-events: none;
-  filter: none;
+}
+
+.world-svg.is-panning .country-path {
+  vector-effect: none;
+  transition: none;
 }
 
 .world-svg.is-panning .country-path.critical {
@@ -573,42 +559,11 @@ function selectRandomCountry() {
   user-select: none;
 }
 
-.radar-marker {
-  pointer-events: none;
-}
-
-.radar-core {
-  fill: #ffffff;
-  stroke: #0f172a;
-  stroke-width: 1px;
-}
-
-.radar-ring {
-  fill: none;
-  stroke: #ffffff;
-  stroke-width: 1.4px;
-  transform-origin: center;
-  animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-
-@keyframes radar-ping {
-  0% {
-    transform: scale(0.6);
-    opacity: 0.95;
-  }
-
-  100% {
-    transform: scale(3.4);
-    opacity: 0;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .map-shell::before,
   .graticule-lines,
   .country-path.selected,
-  .country-path.critical,
-  .radar-ring {
+  .country-path.critical {
     animation: none !important;
   }
 }
