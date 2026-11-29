@@ -7,7 +7,7 @@ import {
   zoomIdentity,
   type ZoomTransform,
 } from "d3-zoom";
-import { onMounted, onUnmounted, type Ref, ref } from "vue";
+import { onMounted, onUnmounted, type Ref, ref, watch } from "vue";
 import {
   type CountryFeature,
   detectUserRegion,
@@ -16,7 +16,32 @@ import {
   projectGeoPoint,
   REGION_PRESETS,
   type RegionPreset,
-} from "./../utils/mapGeometry";
+} from "../utils/mapGeometry";
+
+export type TouchSensitivityPreset = "low" | "medium" | "high";
+
+const TOUCH_SENSITIVITY_STORAGE_KEY = "world-causes:touch-sensitivity";
+
+const TOUCH_PRESET_CONFIG: Record<
+  TouchSensitivityPreset,
+  { extraPan: number; inertiaBoost: number; friction: number }
+> = {
+  low: { extraPan: 0, inertiaBoost: 8, friction: 0.88 },
+  medium: { extraPan: 0.25, inertiaBoost: 12, friction: 0.9 },
+  high: { extraPan: 0.55, inertiaBoost: 15, friction: 0.91 },
+};
+
+function loadSavedTouchSensitivity(): TouchSensitivityPreset {
+  try {
+    const saved = window.localStorage.getItem(TOUCH_SENSITIVITY_STORAGE_KEY);
+    if (saved === "low" || saved === "medium" || saved === "high") {
+      return saved;
+    }
+  } catch {
+    // Fallback silencioso em modo privado/restrito
+  }
+  return "low";
+}
 
 interface UseMapViewportOptions {
   svgRef: Ref<SVGSVGElement | null>;
@@ -24,9 +49,6 @@ interface UseMapViewportOptions {
   onClearHover: () => void;
   onEscapeKey: () => void;
 }
-
-// Amplifica a resposta do arraste por toque no mobile (compensa o aspect slice + zoom)
-const MOBILE_TOUCH_PAN_EXTRA = 0.85;
 
 export function useMapViewport({
   svgRef,
@@ -39,6 +61,17 @@ export function useMapViewport({
   const isMobile = ref(false);
   const currentZoomK = ref(1);
   const showSemanticLabels = ref(false);
+  const touchSensitivity = ref<TouchSensitivityPreset>(
+    loadSavedTouchSensitivity(),
+  );
+
+  watch(touchSensitivity, (nextPreset) => {
+    try {
+      window.localStorage.setItem(TOUCH_SENSITIVITY_STORAGE_KEY, nextPreset);
+    } catch {
+      // Ignora falhas de storage
+    }
+  });
 
   let pendingTransform: ZoomTransform | null = null;
   let rafTransformId: number | null = null;
@@ -83,15 +116,17 @@ export function useMapViewport({
 
   const zoomBehavior = zoom<SVGSVGElement, unknown>()
     .scaleExtent([1, 5])
-    .clickDistance(8)
+    .clickDistance(6)
     .filter((event: Event) => {
       if (event.type === "dblclick") return false;
-      if (isMobile.value) return true;
-      return currentZoomK.value > 1.02;
+      if ("button" in event && (event as MouseEvent).button !== 0) {
+        return false;
+      }
+      return true;
     })
     .translateExtent([
-      [-MAP_WIDTH * 0.45, -MAP_HEIGHT * 0.25],
-      [MAP_WIDTH * 1.45, MAP_HEIGHT * 1.25],
+      [-MAP_WIDTH * 0.25, -MAP_HEIGHT * 0.2],
+      [MAP_WIDTH * 1.25, MAP_HEIGHT * 1.2],
     ])
     .on("start", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       stopInertia();
@@ -134,7 +169,6 @@ export function useMapViewport({
           activeRegionId.value = "";
         }
 
-        // Acelera o arraste com 1 dedo no mobile e registra velocidade para inércia
         const src = event.sourceEvent as TouchEvent;
         if (
           isMobile.value &&
@@ -143,6 +177,7 @@ export function useMapViewport({
           Math.abs(k - prevTransformK) < 0.0001 &&
           svgRef.value
         ) {
+          const preset = TOUCH_PRESET_CONFIG[touchSensitivity.value];
           const touch = src.touches[0];
           const now = performance.now();
           if (prevTouchX !== null && prevTouchY !== null) {
@@ -153,17 +188,20 @@ export function useMapViewport({
             const stepDx = x - prevTransformX;
             const stepDy = y - prevTransformY;
 
-            const vx = (stepDx * (1 + MOBILE_TOUCH_PAN_EXTRA)) / dt;
-            const vy = (stepDy * (1 + MOBILE_TOUCH_PAN_EXTRA)) / dt;
-            velocityX = velocityX * 0.45 + vx * 0.55;
-            velocityY = velocityY * 0.45 + vy * 0.55;
+            const vx = (stepDx * (1 + preset.extraPan)) / dt;
+            const vy = (stepDy * (1 + preset.extraPan)) / dt;
+            velocityX = velocityX * 0.5 + vx * 0.5;
+            velocityY = velocityY * 0.5 + vy * 0.5;
 
-            if (Math.abs(dxScreen) > 0.2 || Math.abs(dyScreen) > 0.2) {
+            if (
+              preset.extraPan > 0 &&
+              (Math.abs(dxScreen) > 0.2 || Math.abs(dyScreen) > 0.2)
+            ) {
               isApplyingBoost = true;
               zoomBehavior.translateBy(
                 select(svgRef.value),
-                (stepDx * MOBILE_TOUCH_PAN_EXTRA) / k,
-                (stepDy * MOBILE_TOUCH_PAN_EXTRA) / k,
+                (stepDx * preset.extraPan) / k,
+                (stepDy * preset.extraPan) / k,
               );
               isApplyingBoost = false;
             }
@@ -182,15 +220,16 @@ export function useMapViewport({
       prevTouchX = null;
       prevTouchY = null;
 
+      const preset = TOUCH_PRESET_CONFIG[touchSensitivity.value];
       const speed = Math.hypot(velocityX, velocityY);
-      if (isMobile.value && event.sourceEvent && speed > 0.18 && svgRef.value) {
+      if (isMobile.value && event.sourceEvent && speed > 0.22 && svgRef.value) {
         const selection = select(svgRef.value);
-        let vx = velocityX * 16;
-        let vy = velocityY * 16;
+        let vx = velocityX * preset.inertiaBoost;
+        let vy = velocityY * preset.inertiaBoost;
 
         const stepInertia = () => {
-          vx *= 0.91;
-          vy *= 0.91;
+          vx *= preset.friction;
+          vy *= preset.friction;
 
           if (Math.hypot(vx, vy) < 0.35) {
             inertiaRafId = null;
@@ -348,6 +387,7 @@ export function useMapViewport({
     isPanning,
     isMobile,
     showSemanticLabels,
+    touchSensitivity,
     zoomByFactor,
     resetToDefaultRegion,
     focusRegion,

@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import { useI18n } from "vue-i18n";
+import type { TouchSensitivityPreset } from "../composables/useMapViewport";
 import type { GlobalCause } from "../constants/causesCatalog";
 import { type SupportedLocale, setAppLocale } from "../i18n";
 import type { CountryQuickInsight } from "../utils/countryQuickInfo";
@@ -19,6 +20,7 @@ const props = defineProps<{
   countries: CountryFeature[];
   insightsMap: Map<string, CountryQuickInsight>;
   isDrawerOpen: boolean;
+  touchSensitivity: TouchSensitivityPreset;
 }>();
 
 const emit = defineEmits<{
@@ -28,6 +30,7 @@ const emit = defineEmits<{
   searchStateChange: [isOpen: boolean];
   overlayStateChange: [isOpen: boolean];
   selectCountry: [country: CountryFeature];
+  "update:touchSensitivity": [preset: TouchSensitivityPreset];
   zoomIn: [];
   zoomOut: [];
   resetView: [];
@@ -36,9 +39,25 @@ const emit = defineEmits<{
 const { t, locale } = useI18n();
 
 const isRegionsOpen = ref(false);
+const isSettingsOpen = ref(false);
 const mobileFooterRef = ref<HTMLElement | null>(null);
 const pointerInsideSwatches = ref(false);
 const pinnedLevel = ref<number | null>(null);
+
+const touchOptions = computed<{ id: TouchSensitivityPreset; label: string }[]>(
+  () =>
+    locale.value === "pt"
+      ? [
+          { id: "low", label: "Suave" },
+          { id: "medium", label: "Média" },
+          { id: "high", label: "Rápida" },
+        ]
+      : [
+          { id: "low", label: "Smooth" },
+          { id: "medium", label: "Medium" },
+          { id: "high", label: "Fast" },
+        ],
+);
 
 function changeLocale(nextLocale: SupportedLocale) {
   setAppLocale(nextLocale);
@@ -79,7 +98,20 @@ function handleSwatchBlur(event: FocusEvent) {
 }
 
 function toggleRegionsPopover() {
-  isRegionsOpen.value = !isRegionsOpen.value;
+  const next = !isRegionsOpen.value;
+  isRegionsOpen.value = next;
+  if (next) isSettingsOpen.value = false;
+}
+
+function toggleSettingsPopover() {
+  const next = !isSettingsOpen.value;
+  isSettingsOpen.value = next;
+  if (next) isRegionsOpen.value = false;
+}
+
+function closeMobilePopovers() {
+  isRegionsOpen.value = false;
+  isSettingsOpen.value = false;
 }
 
 function handleMobileRegionSelect(region: RegionPreset) {
@@ -88,7 +120,7 @@ function handleMobileRegionSelect(region: RegionPreset) {
 }
 
 function handleRandomExplore() {
-  isRegionsOpen.value = false;
+  closeMobilePopovers();
   const candidates = props.countries.filter((c) => {
     const id = String(c.id ?? "").padStart(3, "0");
     return props.insightsMap.has(id);
@@ -102,11 +134,11 @@ function handleRandomExplore() {
 
 function handleClickOutside(event: MouseEvent) {
   if (
-    isRegionsOpen.value &&
+    (isRegionsOpen.value || isSettingsOpen.value) &&
     mobileFooterRef.value &&
     !mobileFooterRef.value.contains(event.target as Node)
   ) {
-    isRegionsOpen.value = false;
+    closeMobilePopovers();
   }
 }
 
@@ -269,7 +301,63 @@ onBeforeUnmount(() => {
       </div>
     </Transition>
 
-    <!-- Camada 1: HUD Contextual do Mapa (Legenda Interativa + Idioma + Reset) -->
+    <!-- Popover de Configurações (Idioma + Sensibilidade ao Toque) -->
+    <Transition name="popover-up">
+      <div
+        v-if="isSettingsOpen"
+        class="mobile-settings-popover"
+        role="dialog"
+        :aria-label="locale === 'pt' ? 'Configurações' : 'Settings'"
+      >
+        <div class="settings-row">
+          <span class="settings-label">
+            {{ locale === "pt" ? "Idioma" : "Language" }}
+          </span>
+          <div class="settings-segmented" role="group">
+            <button
+              type="button"
+              class="settings-seg-btn"
+              :class="{ active: locale === 'pt' }"
+              @click="changeLocale('pt')"
+            >
+              Português
+            </button>
+            <button
+              type="button"
+              class="settings-seg-btn"
+              :class="{ active: locale === 'en' }"
+              @click="changeLocale('en')"
+            >
+              English
+            </button>
+          </div>
+        </div>
+
+        <div class="settings-divider" />
+
+        <div class="settings-row">
+          <span class="settings-label">
+            {{
+              locale === "pt" ? "Sensibilidade do toque" : "Touch sensitivity"
+            }}
+          </span>
+          <div class="settings-segmented" role="group">
+            <button
+              v-for="opt in touchOptions"
+              :key="opt.id"
+              type="button"
+              class="settings-seg-btn"
+              :class="{ active: touchSensitivity === opt.id }"
+              @click="emit('update:touchSensitivity', opt.id)"
+            >
+              {{ opt.label }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </Transition>
+
+    <!-- Camada 1: HUD Contextual do Mapa (Legenda Interativa + Configurações + Reset) -->
     <div class="mobile-hud-row">
       <div class="hud-legend-pill" role="group">
         <span class="hud-legend-text">{{ t("ui.better") }}</span>
@@ -297,24 +385,32 @@ onBeforeUnmount(() => {
       </div>
 
       <div class="hud-utils-group">
-        <div class="hud-locale-pill" role="group" aria-label="Language">
-          <button
-            type="button"
-            class="hud-locale-btn"
-            :class="{ active: locale === 'pt' }"
-            @click="changeLocale('pt')"
+        <button
+          type="button"
+          class="hud-settings-btn"
+          :class="{ active: isSettingsOpen }"
+          :aria-label="locale === 'pt' ? 'Configurações' : 'Settings'"
+          :aria-expanded="isSettingsOpen"
+          @click.stop="toggleSettingsPopover"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="15"
+            height="15"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.1"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
           >
-            PT
-          </button>
-          <button
-            type="button"
-            class="hud-locale-btn"
-            :class="{ active: locale === 'en' }"
-            @click="changeLocale('en')"
-          >
-            EN
-          </button>
-        </div>
+            <circle cx="12" cy="12" r="3" />
+            <path
+              d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+            />
+          </svg>
+          <span>{{ locale === "pt" ? "Configurações" : "Settings" }}</span>
+        </button>
 
         <button
           type="button"
@@ -336,11 +432,11 @@ onBeforeUnmount(() => {
           :insights-map="insightsMap"
           :active-cause="activeCause"
           @search-state-change="
-            isRegionsOpen = false;
+            closeMobilePopovers();
             emit('searchStateChange', $event);
           "
           @overlay-state-change="
-            isRegionsOpen = false;
+            closeMobilePopovers();
             emit('overlayStateChange', $event);
           "
           @select-country="emit('selectCountry', $event)"
@@ -509,14 +605,12 @@ onBeforeUnmount(() => {
   pointer-events: none;
 }
 
-/* Container contínuo sem gaps mortos entre os botões */
 .legend-swatches {
   display: inline-flex;
   align-items: center;
   gap: 0;
 }
 
-/* Hitbox fixa e contínua: impede perda de hover ao mover entre swatches */
 .legend-swatch-btn {
   display: inline-flex;
   align-items: center;
@@ -531,7 +625,6 @@ onBeforeUnmount(() => {
   outline: none;
 }
 
-/* Apenas o visual interno escala, mantendo a área de colisão do botão intacta */
 .legend-swatch-chip {
   display: block;
   width: 22px;
@@ -705,6 +798,68 @@ onBeforeUnmount(() => {
     color: #ffffff;
   }
 
+  /* Popover de Configurações */
+  .mobile-settings-popover {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.98);
+    padding: 12px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.38);
+  }
+
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .settings-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1e293b;
+    white-space: nowrap;
+  }
+
+  .settings-segmented {
+    display: inline-flex;
+    align-items: center;
+    background: #f1f5f9;
+    padding: 3px;
+    border-radius: 999px;
+    gap: 2px;
+  }
+
+  .settings-seg-btn {
+    border: none;
+    background: transparent;
+    color: #475569;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+  }
+
+  .settings-seg-btn.active {
+    background: var(--accent);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
+  }
+
+  .settings-divider {
+    height: 1px;
+    background: #e2e8f0;
+  }
+
   /* Camada 1: HUD Contextual */
   .mobile-hud-row {
     display: flex;
@@ -780,34 +935,30 @@ onBeforeUnmount(() => {
     flex-shrink: 0;
   }
 
-  .hud-locale-pill {
+  .hud-settings-btn {
     height: 36px;
     display: inline-flex;
     align-items: center;
-    background: rgba(255, 255, 255, 0.95);
-    padding: 3px;
+    gap: 5px;
+    padding: 0 11px;
     border-radius: 999px;
     border: 1px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.95);
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 700;
     box-shadow: 0 6px 18px rgba(2, 6, 23, 0.28);
-  }
-
-  .hud-locale-btn {
-    border: none;
-    background: transparent;
-    color: #475569;
-    font-size: 10.5px;
-    font-weight: 800;
-    height: 28px;
-    padding: 0 8px;
-    border-radius: 999px;
     cursor: pointer;
+    white-space: nowrap;
     transition:
       background-color 150ms ease,
-      color 150ms ease;
+      color 150ms ease,
+      border-color 150ms ease;
   }
 
-  .hud-locale-btn.active {
+  .hud-settings-btn.active {
     background: var(--accent);
+    border-color: var(--accent);
     color: #ffffff;
   }
 
@@ -853,7 +1004,6 @@ onBeforeUnmount(() => {
     pointer-events: none;
   }
 
-  /* Integra os 2 botões do MapDiscoveryTools como colunas 1 e 2 da grade */
   .discovery-grid-bridge,
   .discovery-grid-bridge :deep(> div) {
     display: contents;

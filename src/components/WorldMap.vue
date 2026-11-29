@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
-import { useMapViewport } from "./../composables/useMapViewport";
+import {
+  type TouchSensitivityPreset,
+  useMapViewport,
+} from "./../composables/useMapViewport";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
 import type { SupportedLocale } from "../i18n";
@@ -54,6 +57,7 @@ const {
   isPanning,
   isMobile,
   showSemanticLabels,
+  touchSensitivity,
   zoomByFactor,
   resetToDefaultRegion,
   focusRegion,
@@ -72,6 +76,15 @@ const {
     }
   },
 });
+
+const TOUCH_SENSITIVITY_OPTIONS: {
+  id: TouchSensitivityPreset;
+  label: string;
+}[] = [
+  { id: "low", label: "Suave" },
+  { id: "medium", label: "Média" },
+  { id: "high", label: "Rápida" },
+];
 
 watchEffect((onCleanup) => {
   let isCancelled = false;
@@ -249,61 +262,133 @@ function handleMouseMove(event: MouseEvent) {
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
-    <CausesMenu v-show="!isSearchModalOpen" :active-cause="activeCause" @select="activeCause = $event" />
+    <CausesMenu
+      v-show="!isSearchModalOpen"
+      :active-cause="activeCause"
+      @select="activeCause = $event"
+    />
+
+    <!-- Menu temporário para calibrar a sensibilidade do arraste no Mobile -->
+    <div
+      v-if="isMobile && !isSearchModalOpen"
+      class="touch-sensitivity-debug"
+      role="group"
+      aria-label="Touch sensitivity test"
+    >
+      <span class="debug-tag">Toque:</span>
+      <button
+        v-for="opt in TOUCH_SENSITIVITY_OPTIONS"
+        :key="opt.id"
+        type="button"
+        class="debug-pill-btn"
+        :class="{ active: touchSensitivity === opt.id }"
+        @click="touchSensitivity = opt.id"
+      >
+        {{ opt.label }}
+      </button>
+    </div>
 
     <!-- Tooltip apenas no Desktop; no Mobile o toque abre direto o Bottom Sheet -->
-    <CountryQuickTooltip v-if="!isMobile" ref="tooltipComponentRef" :is-mobile="false" :is-visible="Boolean(hoveredCountry) && !isPanning && !isOverlayBlockingMap
-      " :insight="desktopHoveredInsight" :active-cause="activeCause"
-      :fill-color="hoveredCountry ? getCountryFill(hoveredCountry) : '#475569'" />
+    <CountryQuickTooltip
+      v-if="!isMobile"
+      ref="tooltipComponentRef"
+      :is-mobile="false"
+      :is-visible="
+        Boolean(hoveredCountry) && !isPanning && !isOverlayBlockingMap
+      "
+      :insight="desktopHoveredInsight"
+      :active-cause="activeCause"
+      :fill-color="hoveredCountry ? getCountryFill(hoveredCountry) : '#475569'"
+    />
 
-    <MapBottomBar :active-region-id="activeRegionId" :active-cause="activeCause" :hovered-level="hoveredLevel"
-      :level-counts="levelCounts" :countries="scene.countries" :insights-map="countryInsightsMap"
-      :is-drawer-open="Boolean(selectedCountry)" @focus-region="handleFocusRegion" @hover-level="hoveredLevel = $event"
+    <MapBottomBar
+      :active-region-id="activeRegionId"
+      :active-cause="activeCause"
+      :hovered-level="hoveredLevel"
+      :level-counts="levelCounts"
+      :countries="scene.countries"
+      :insights-map="countryInsightsMap"
+      :is-drawer-open="Boolean(selectedCountry)"
+      :touch-sensitivity="touchSensitivity"
+      @update:touch-sensitivity="touchSensitivity = $event"
+      @focus-region="handleFocusRegion"
+      @hover-level="hoveredLevel = $event"
       @toggle-level="hoveredLevel = hoveredLevel === $event ? null : $event"
-      @search-state-change="isSearchModalOpen = $event" @overlay-state-change="
+      @search-state-change="isSearchModalOpen = $event"
+      @overlay-state-change="
         (open) => {
           isOverlayBlockingMap = open;
           if (open) hoveredCountry = null;
         }
-      " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
-      @reset-view="resetView" />
+      "
+      @select-country="selectAndFocusCountry"
+      @zoom-in="zoomByFactor(1.45)"
+      @zoom-out="zoomByFactor(0.68)"
+      @reset-view="resetView"
+    />
 
-    <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'" class="world-svg"
-      :class="{ 'is-panning': isPanning }" role="img">
+    <svg
+      ref="svgRef"
+      :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
+      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'"
+      class="world-svg"
+      :class="{ 'is-panning': isPanning }"
+      role="img"
+    >
       <g ref="mapGroupRef" class="map-viewport-group">
         <path :d="scene.graticulePath" class="graticule-lines" />
 
-        <g class="countries-layer" :class="{
-          'blocked-by-overlay': isOverlayBlockingMap,
-          'has-focus':
-            !isPanning &&
-            !isOverlayBlockingMap &&
-            Boolean(
-              hoveredCountry || selectedCountry || hoveredLevel !== null,
-            ),
-          'level-filter': hoveredLevel !== null,
-        }">
-          <path v-for="country in scene.countries" :key="country.id" v-memo="[
-            getCountryFill(country),
-            selectedCountry?.id === country.id,
-            hoveredCountry?.id === country.id,
-            hoveredLevel,
-            activeCause.id,
-            locale,
-          ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
+        <g
+          class="countries-layer"
+          :class="{
+            'blocked-by-overlay': isOverlayBlockingMap,
+            'has-focus':
+              !isPanning &&
+              !isOverlayBlockingMap &&
+              Boolean(
+                hoveredCountry || selectedCountry || hoveredLevel !== null,
+              ),
+            'level-filter': hoveredLevel !== null,
+          }"
+        >
+          <path
+            v-for="country in scene.countries"
+            :key="country.id"
+            v-memo="[
+              getCountryFill(country),
+              selectedCountry?.id === country.id,
+              hoveredCountry?.id === country.id,
+              hoveredLevel,
+              activeCause.id,
+              locale,
+            ]"
+            :d="country.pathData"
+            :style="{ fill: getCountryFill(country) }"
+            class="country-path"
+            :class="{
               'no-data': !getInsight(country).hasData,
               selected: selectedCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               highlighted: isCountryHighlighted(country),
               critical: getInsight(country).level === 4,
-            }" @mouseenter="!isMobile && (hoveredCountry = country)" @mouseleave="!isMobile && (hoveredCountry = null)"
-            @click="handleCountryClick(country)" />
+            }"
+            @mouseenter="!isMobile && (hoveredCountry = country)"
+            @mouseleave="!isMobile && (hoveredCountry = null)"
+            @click="handleCountryClick(country)"
+          />
         </g>
 
-        <g class="labels-layer" :class="{ visible: showSemanticLabels && !isPanning }">
-          <text v-for="country in scene.labelableCountries" :key="`label-${country.id}`" :x="country.centroid[0]"
-            :y="country.centroid[1]" class="country-label">
+        <g
+          class="labels-layer"
+          :class="{ visible: showSemanticLabels && !isPanning }"
+        >
+          <text
+            v-for="country in scene.labelableCountries"
+            :key="`label-${country.id}`"
+            :x="country.centroid[0]"
+            :y="country.centroid[1]"
+            class="country-label"
+          >
             {{
               getShortLocalizedLabel(
                 country.id,
@@ -316,9 +401,18 @@ function handleMouseMove(event: MouseEvent) {
       </g>
     </svg>
 
-    <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
-      :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
-        " @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
+    <CountryDetailDrawer
+      :is-open="Boolean(selectedCountry)"
+      :insight="selectedCountryInsight"
+      :profile="selectedCountryProfile"
+      :active-cause="activeCause"
+      :fill-color="
+        selectedCountry ? getCountryFill(selectedCountry) : '#475569'
+      "
+      @prev-country="stepGeoTour(-1)"
+      @next-country="stepGeoTour(1)"
+      @close="closeDrawer"
+    />
   </div>
 </template>
 
@@ -342,20 +436,68 @@ function handleMouseMove(event: MouseEvent) {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 42%,
-      rgba(56, 189, 248, 0.22) 0%,
-      transparent 65%);
+  background: radial-gradient(
+    circle at 50% 42%,
+    rgba(56, 189, 248, 0.22) 0%,
+    transparent 65%
+  );
   opacity: 0.7;
   pointer-events: none;
+}
+
+.touch-sensitivity-debug {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.4);
+}
+
+.debug-tag {
+  padding-left: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #94a3b8;
+}
+
+.debug-pill-btn {
+  border: none;
+  background: transparent;
+  color: #e2e8f0;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.debug-pill-btn.active {
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .world-svg {
   width: 100%;
   height: 100%;
   display: block;
-  cursor: default;
+  cursor: grab;
   touch-action: none;
   user-select: none;
+}
+
+.world-svg:active,
+.world-svg.is-panning {
+  cursor: grabbing;
 }
 
 .map-viewport-group {
