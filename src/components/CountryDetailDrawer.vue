@@ -3,13 +3,17 @@ import { computed, onUnmounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import type { GlobalCause } from "../constants/causesCatalog";
 import type { CountryBasicProfile } from "../services/causesDataService";
-import type { CountryQuickInsight } from "../utils/countryQuickInfo";
+import type {
+  CountryQuickInsight,
+  MetricBenchmark,
+} from "../utils/countryQuickInfo";
 
 const props = defineProps<{
   isOpen: boolean;
   insight: CountryQuickInsight | null;
   profile: CountryBasicProfile | null;
   activeCause: GlobalCause;
+  benchmarks?: Record<string, MetricBenchmark>;
   fillColor: string;
 }>();
 
@@ -17,12 +21,12 @@ const emit = defineEmits<{
   close: [];
   prevCountry: [];
   nextCountry: [];
+  selectCountryId: [countryId: string];
 }>();
 
 const { t, locale, tm } = useI18n();
 const previewStepIndex = ref<number | null>(null);
 
-// Estágio do Bottom Sheet no mobile: "peek" (compacto) ou "full" (expandido)
 const sheetState = ref<"peek" | "full">("peek");
 const dragOffsetY = ref(0);
 const isDragging = ref(false);
@@ -172,6 +176,10 @@ function extractSinglePct(value: string): number | null {
   if (!match?.[1]) return null;
   const num = Number.parseFloat(match[1].replace(",", "."));
   return Number.isNaN(num) ? null : Math.min(100, Math.max(0, num));
+}
+
+function getMetricBenchmark(label: string): MetricBenchmark | null {
+  return props.benchmarks?.[label] ?? null;
 }
 
 function getMetricIconType(
@@ -324,7 +332,6 @@ onUnmounted(() => {
       @touchmove.passive="handleTouchMove"
       @touchend="handleTouchEnd"
     >
-      <!-- Alça de arraste visível apenas no mobile -->
       <button
         type="button"
         class="mobile-drag-handle"
@@ -342,7 +349,6 @@ onUnmounted(() => {
         <span class="drag-pill" />
       </button>
 
-      <!-- Cabeçalho com bandeira alinhada diretamente ao nome do país -->
       <header class="drawer-header">
         <div class="drawer-title-group">
           <img
@@ -404,9 +410,7 @@ onUnmounted(() => {
         </div>
       </header>
 
-      <!-- Conteúdo Principal da Causa -->
       <template v-if="insight.hasData">
-        <!-- Hero Card: Sempre visível no Peek e no Full -->
         <section
           class="hero-metric-card"
           :style="{
@@ -460,17 +464,16 @@ onUnmounted(() => {
           </div>
         </section>
 
-        <!-- Blocos expandidos (Estado 3 no mobile / sempre visível no desktop) -->
         <div class="expandable-content">
-          <!-- Subcards de Indicadores Complementares -->
+          <!-- Subcards Empilhados com Extremos Globais (Melhor e Pior País) -->
           <section v-if="insight.metrics?.length" class="metrics-section">
-            <div class="metrics-grid">
+            <div class="metrics-list">
               <article
                 v-for="metric in insight.metrics"
                 :key="metric.label"
                 class="metric-card"
               >
-                <div class="metric-card-top">
+                <div class="metric-header-row">
                   <span
                     class="metric-icon-badge"
                     :class="getMetricIconType(metric.label)"
@@ -478,8 +481,8 @@ onUnmounted(() => {
                     <svg
                       v-if="getMetricIconType(metric.label) === 'rural'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -496,8 +499,8 @@ onUnmounted(() => {
                         getMetricIconType(metric.label) === 'sanitation'
                       "
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -510,8 +513,8 @@ onUnmounted(() => {
                     <svg
                       v-else-if="getMetricIconType(metric.label) === 'nature'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -529,8 +532,8 @@ onUnmounted(() => {
                     <svg
                       v-else-if="getMetricIconType(metric.label) === 'stress'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -547,8 +550,8 @@ onUnmounted(() => {
                         getMetricIconType(metric.label) === 'education'
                       "
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -562,8 +565,8 @@ onUnmounted(() => {
                     <svg
                       v-else-if="getMetricIconType(metric.label) === 'food'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -579,8 +582,8 @@ onUnmounted(() => {
                     <svg
                       v-else-if="getMetricIconType(metric.label) === 'health'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -595,8 +598,8 @@ onUnmounted(() => {
                     <svg
                       v-else-if="getMetricIconType(metric.label) === 'energy'"
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -609,8 +612,8 @@ onUnmounted(() => {
                     <svg
                       v-else
                       viewBox="0 0 24 24"
-                      width="13"
-                      height="13"
+                      width="14"
+                      height="14"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
@@ -620,29 +623,123 @@ onUnmounted(() => {
                       <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
                     </svg>
                   </span>
-                  <span class="metric-source">{{ metric.source }}</span>
-                </div>
 
-                <div class="metric-body">
-                  <span class="metric-label">{{ metric.label }}</span>
-                  <span class="metric-source-inline">{{ metric.source }}</span>
-                </div>
+                  <div class="metric-title-wrap">
+                    <span class="metric-label">{{ metric.label }}</span>
+                    <span class="metric-source">{{ metric.source }}</span>
+                  </div>
 
-                <div class="metric-right">
                   <strong class="metric-value">{{ metric.value }}</strong>
-                  <div
-                    v-if="extractSinglePct(metric.value) !== null"
-                    class="metric-mini-bar"
-                    aria-hidden="true"
-                  >
+                </div>
+
+                <!-- Barra de Posição Relativa (0 = pior global, 100 = melhor global) -->
+                <div
+                  v-if="
+                    getMetricBenchmark(metric.label)?.positionPct !== null &&
+                    getMetricBenchmark(metric.label)?.positionPct !== undefined
+                  "
+                  class="benchmark-track-wrap"
+                  aria-hidden="true"
+                >
+                  <div class="benchmark-track">
                     <div
-                      class="metric-mini-fill"
+                      class="benchmark-fill"
+                      :style="{
+                        width: `${getMetricBenchmark(metric.label)!.positionPct}%`,
+                        backgroundColor: activeCause.accent,
+                      }"
+                    />
+                    <span
+                      class="benchmark-marker"
+                      :style="{
+                        left: `${getMetricBenchmark(metric.label)!.positionPct}%`,
+                        borderColor: activeCause.accent,
+                      }"
+                    />
+                  </div>
+                </div>
+                <div
+                  v-else-if="extractSinglePct(metric.value) !== null"
+                  class="benchmark-track-wrap"
+                  aria-hidden="true"
+                >
+                  <div class="benchmark-track">
+                    <div
+                      class="benchmark-fill"
                       :style="{
                         width: `${extractSinglePct(metric.value)}%`,
                         backgroundColor: activeCause.accent,
                       }"
                     />
                   </div>
+                </div>
+
+                <!-- Extremos: Melhor e Pior país do mundo neste indicador -->
+                <div
+                  v-if="getMetricBenchmark(metric.label)"
+                  class="metric-extremes-row"
+                >
+                  <button
+                    type="button"
+                    class="extreme-chip best"
+                    :title="`${locale === 'pt' ? 'Melhor' : 'Best'}: ${getMetricBenchmark(metric.label)!.best.name} (${getMetricBenchmark(metric.label)!.best.formattedValue})`"
+                    @click="
+                      emit(
+                        'selectCountryId',
+                        getMetricBenchmark(metric.label)!.best.countryId,
+                      )
+                    "
+                  >
+                    <span class="extreme-arrow">▲</span>
+                    <img
+                      v-if="getMetricBenchmark(metric.label)!.best.flagUrl"
+                      :src="getMetricBenchmark(metric.label)!.best.flagUrl"
+                      :alt="getMetricBenchmark(metric.label)!.best.name"
+                      class="extreme-flag-img"
+                    />
+                    <span v-else class="extreme-flag-emoji">
+                      {{ getMetricBenchmark(metric.label)!.best.flag }}
+                    </span>
+                    <span class="extreme-name">
+                      {{ getMetricBenchmark(metric.label)!.best.name }}
+                    </span>
+                    <strong class="extreme-val">
+                      {{
+                        getMetricBenchmark(metric.label)!.best.formattedValue
+                      }}
+                    </strong>
+                  </button>
+
+                  <button
+                    type="button"
+                    class="extreme-chip worst"
+                    :title="`${locale === 'pt' ? 'Pior' : 'Worst'}: ${getMetricBenchmark(metric.label)!.worst.name} (${getMetricBenchmark(metric.label)!.worst.formattedValue})`"
+                    @click="
+                      emit(
+                        'selectCountryId',
+                        getMetricBenchmark(metric.label)!.worst.countryId,
+                      )
+                    "
+                  >
+                    <span class="extreme-arrow">▼</span>
+                    <img
+                      v-if="getMetricBenchmark(metric.label)!.worst.flagUrl"
+                      :src="getMetricBenchmark(metric.label)!.worst.flagUrl"
+                      :alt="getMetricBenchmark(metric.label)!.worst.name"
+                      class="extreme-flag-img"
+                    />
+                    <span v-else class="extreme-flag-emoji">
+                      {{ getMetricBenchmark(metric.label)!.worst.flag }}
+                    </span>
+                    <span class="extreme-name">
+                      {{ getMetricBenchmark(metric.label)!.worst.name }}
+                    </span>
+                    <strong class="extreme-val">
+                      {{
+                        getMetricBenchmark(metric.label)!.worst.formattedValue
+                      }}
+                    </strong>
+                  </button>
                 </div>
               </article>
             </div>
@@ -889,8 +986,7 @@ onUnmounted(() => {
 .mobile-drag-handle,
 .mobile-only-flex,
 .mobile-peek-badge,
-.mobile-peek-footer,
-.metric-source-inline {
+.mobile-peek-footer {
   display: none;
 }
 
@@ -989,59 +1085,7 @@ onUnmounted(() => {
   transform: rotate(90deg);
 }
 
-/* Subcards de Perfil Básico */
-.country-facts-strip {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-}
-
-.fact-cell {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 10px 11px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-  transition:
-    border-color 160ms ease,
-    transform 160ms ease;
-}
-
-.fact-cell:hover {
-  border-color: #94a3b8;
-  transform: translateY(-1px);
-}
-
-.fact-top {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.fact-icon {
-  color: #64748b;
-  display: inline-flex;
-  align-items: center;
-}
-
-.fact-label {
-  font-size: 10px;
-  font-weight: 700;
-  color: #64748b;
-  text-transform: uppercase;
-  letter-spacing: 0.35px;
-}
-
-.fact-value {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: #0f172a;
-}
-
-/* Hero Card Branco com destaque lateral na cor da causa */
+/* Hero Card */
 .hero-metric-card {
   display: flex;
   align-items: center;
@@ -1106,6 +1150,234 @@ onUnmounted(() => {
   line-height: 1.35;
   color: #0f172a;
   text-align: left;
+}
+
+/* Subcards Empilhados de Indicadores Complementares */
+.metrics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metric-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 15px;
+  padding: 11px 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.metric-card:hover {
+  border-color: #94a3b8;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+}
+
+.metric-header-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric-icon-badge {
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #f1f5f9;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.metric-icon-badge.food {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.metric-icon-badge.nature {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.metric-icon-badge.energy {
+  background: #fef9c3;
+  color: #a16207;
+}
+
+.metric-icon-badge.health {
+  background: #ffe4e6;
+  color: #e11d48;
+}
+
+.metric-icon-badge.rural {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.metric-icon-badge.education {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.metric-icon-badge.sanitation {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.metric-icon-badge.stress {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.metric-title-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1px;
+  min-width: 0;
+  flex: 1;
+}
+
+.metric-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1e293b;
+  line-height: 1.25;
+}
+
+.metric-source {
+  font-size: 10px;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.metric-value {
+  font-size: 15px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.1;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Barra de amplitude global com marcador de posição */
+.benchmark-track-wrap {
+  padding: 2px 0;
+}
+
+.benchmark-track {
+  position: relative;
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: #e2e8f0;
+}
+
+.benchmark-fill {
+  height: 100%;
+  border-radius: 999px;
+  opacity: 0.75;
+  transition: width 320ms ease;
+}
+
+.benchmark-marker {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2.5px solid #0f172a;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.25);
+  transition: left 320ms ease;
+}
+
+/* Linha de Extremos (Melhor e Pior país) */
+.metric-extremes-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.extreme-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 9px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 11px;
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 140ms ease,
+    border-color 140ms ease,
+    transform 140ms ease;
+}
+
+.extreme-chip:hover {
+  background: #f1f5f9;
+  border-color: #94a3b8;
+  transform: translateY(-1px);
+}
+
+.extreme-arrow {
+  font-size: 9px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.extreme-chip.best .extreme-arrow {
+  color: #16a34a;
+}
+
+.extreme-chip.worst .extreme-arrow {
+  color: #e11d48;
+}
+
+.extreme-flag-img {
+  width: 15px;
+  height: 11px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.14);
+  flex-shrink: 0;
+}
+
+.extreme-flag-emoji {
+  font-size: 12px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.extreme-name {
+  font-weight: 600;
+  color: #334155;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+  flex: 1;
+}
+
+.extreme-val {
+  font-weight: 800;
+  color: #0f172a;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Subcard de Situação Atual + Degraus Interativos */
@@ -1236,135 +1508,48 @@ onUnmounted(() => {
   color: #64748b;
 }
 
-/* Subcards de Indicadores Complementares (Desktop: 3 colunas) */
-.metrics-grid {
+/* Subcards de Perfil Básico */
+.country-facts-strip {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
-.metric-card {
+.fact-cell {
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-radius: 14px;
-  padding: 11px 10px;
+  padding: 10px 11px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-  transition:
-    transform 180ms ease,
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+  gap: 4px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
 }
 
-.metric-card:hover {
-  transform: translateY(-2px);
-  border-color: #94a3b8;
-  box-shadow: 0 8px 18px rgba(15, 23, 42, 0.09);
-}
-
-.metric-card-top {
+.fact-top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 4px;
+  gap: 5px;
 }
 
-.metric-body {
-  display: contents;
-}
-
-.metric-right {
-  display: contents;
-}
-
-.metric-icon-badge {
-  width: 24px;
-  height: 24px;
-  border-radius: 8px;
+.fact-icon {
+  color: #64748b;
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: #f1f5f9;
-  color: #334155;
-  flex-shrink: 0;
 }
 
-.metric-icon-badge.food {
-  background: #ffedd5;
-  color: #c2410c;
-}
-
-.metric-icon-badge.nature {
-  background: #dcfce7;
-  color: #15803d;
-}
-
-.metric-icon-badge.energy {
-  background: #fef9c3;
-  color: #a16207;
-}
-
-.metric-icon-badge.health {
-  background: #ffe4e6;
-  color: #e11d48;
-}
-
-.metric-icon-badge.rural {
-  background: #e0f2fe;
-  color: #0369a1;
-}
-
-.metric-icon-badge.education {
-  background: #e0e7ff;
-  color: #4338ca;
-}
-
-.metric-icon-badge.sanitation {
-  background: #dcfce7;
-  color: #15803d;
-}
-
-.metric-icon-badge.stress {
-  background: #fef3c7;
-  color: #b45309;
-}
-
-.metric-source {
-  font-size: 9.5px;
-  font-weight: 600;
+.fact-label {
+  font-size: 10px;
+  font-weight: 700;
   color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
 }
 
-.metric-value {
+.fact-value {
   font-size: 13.5px;
   font-weight: 800;
   color: #0f172a;
-  line-height: 1.2;
-  margin-top: 2px;
-}
-
-.metric-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: #475569;
-  line-height: 1.25;
-}
-
-.metric-mini-bar {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  overflow: hidden;
-  margin-top: auto;
-}
-
-.metric-mini-fill {
-  height: 100%;
-  border-radius: 999px;
-  transition: width 350ms ease;
 }
 
 /* Estado Vazio */
@@ -1526,72 +1711,6 @@ onUnmounted(() => {
 
   .country-drawer.sheet-peek .expandable-content {
     display: none;
-  }
-
-  /* Estado 3 Mobile: Lista horizontal compacta para os 3 subcards */
-  .metrics-grid {
-    grid-template-columns: 1fr;
-    gap: 7px;
-  }
-
-  .metric-card {
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 12px;
-  }
-
-  .metric-card-top .metric-source {
-    display: none;
-  }
-
-  .metric-icon-badge {
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-  }
-
-  .metric-body {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    text-align: left;
-    gap: 2px;
-    min-width: 0;
-    flex: 1;
-  }
-
-  .metric-label {
-    font-size: 12px;
-    font-weight: 700;
-    color: #1e293b;
-  }
-
-  .metric-source-inline {
-    display: block;
-    font-size: 10px;
-    font-weight: 600;
-    color: #64748b;
-  }
-
-  .metric-right {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-    flex-shrink: 0;
-    min-width: 72px;
-  }
-
-  .metric-value {
-    margin-top: 0;
-    font-size: 14px;
-    text-align: right;
-  }
-
-  .metric-mini-bar {
-    width: 64px;
-    margin-top: 0;
   }
 
   .drawer-enter-from,

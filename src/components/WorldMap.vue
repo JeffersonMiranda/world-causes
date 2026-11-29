@@ -15,6 +15,7 @@ import { getShortLocalizedLabel } from "../utils/countryNames";
 import {
   type CountryQuickInsight,
   getCountryCauseInsight,
+  type MetricBenchmark,
 } from "../utils/countryQuickInfo";
 import {
   buildGeoTourOrder,
@@ -137,6 +138,162 @@ function getInsight(country: CountryFeature): CountryQuickInsight {
       null,
     )
   );
+}
+
+const LOWER_IS_BETTER_KEYWORDS = [
+  "óbito",
+  "deaths",
+  "estresse",
+  "stress",
+  "poluído",
+  "polluted",
+  "fora da escola",
+  "out of school",
+  "mortalidade",
+  "mortality",
+  "fome",
+  "hunger",
+  "subnutri",
+  "undernourish",
+  "insegurança",
+  "insecurity",
+  "infantil",
+  "stunting",
+  "anemia",
+  "co₂",
+  "co2",
+  "metano",
+  "methane",
+  "emiss",
+  "homicídio",
+  "homicide",
+  "sem acesso",
+  "without access",
+  "déficit",
+  "deficit",
+];
+
+function isLowerBetterMetric(label: string): boolean {
+  const lower = label.toLowerCase();
+  return LOWER_IS_BETTER_KEYWORDS.some((kw) => lower.includes(kw));
+}
+
+function parseMetricNumericValue(raw: string): number | null {
+  // Ignora razões compostas (ex: "45% / 88%")
+  if (raw.includes("/")) return null;
+  const match = raw.match(/-?\d+(?:[.,]\d+)?/);
+  if (!match?.[0]) return null;
+  const normalized = match[0].replace(",", ".");
+  const parsed = Number.parseFloat(normalized);
+  return Number.isNaN(parsed) ? null : parsed;
+}
+
+const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
+  () => {
+    const selected = selectedCountryInsight.value;
+    const currentCountry = selectedCountry.value;
+    if (!selected?.hasData || !selected.metrics?.length || !currentCountry) {
+      return {};
+    }
+
+    const currentLocale = locale.value as SupportedLocale;
+    const benchmarks: Record<string, MetricBenchmark> = {};
+
+    selected.metrics.forEach((targetMetric, metricIndex) => {
+      const lowerIsBetter = isLowerBetterMetric(targetMetric.label);
+      const entries: {
+        country: CountryFeature;
+        insight: CountryQuickInsight;
+        formattedValue: string;
+        numericValue: number;
+      }[] = [];
+
+      for (const country of scene.value.countries) {
+        const insight = countryInsightsMap.value.get(country.id);
+        if (!insight?.hasData || !insight.metrics?.length) continue;
+
+        const candidateMetric =
+          insight.metrics[metricIndex]?.label === targetMetric.label
+            ? insight.metrics[metricIndex]
+            : insight.metrics.find((m) => m.label === targetMetric.label);
+
+        if (!candidateMetric) continue;
+        const num = parseMetricNumericValue(candidateMetric.value);
+        if (num === null) continue;
+
+        entries.push({
+          country,
+          insight,
+          formattedValue: candidateMetric.value,
+          numericValue: num,
+        });
+      }
+
+      if (entries.length < 2) return;
+
+      entries.sort((a, b) =>
+        lowerIsBetter
+          ? a.numericValue - b.numericValue
+          : b.numericValue - a.numericValue,
+      );
+
+      const bestEntry = entries[0]!;
+      const worstEntry = entries[entries.length - 1]!;
+      const currentVal = parseMetricNumericValue(targetMetric.value);
+
+      let positionPct: number | null = null;
+      if (currentVal !== null) {
+        const span = Math.abs(bestEntry.numericValue - worstEntry.numericValue);
+        if (span > 0) {
+          const rawRatio = lowerIsBetter
+            ? (worstEntry.numericValue - currentVal) /
+              (worstEntry.numericValue - bestEntry.numericValue)
+            : (currentVal - worstEntry.numericValue) /
+              (bestEntry.numericValue - worstEntry.numericValue);
+          positionPct = Math.min(100, Math.max(0, rawRatio * 100));
+        } else {
+          positionPct = 100;
+        }
+      }
+
+      benchmarks[targetMetric.label] = {
+        best: {
+          countryId: bestEntry.country.id,
+          name: getShortLocalizedLabel(
+            bestEntry.country.id,
+            bestEntry.country.name,
+            currentLocale,
+          ),
+          flag: bestEntry.insight.flag,
+          flagUrl: bestEntry.insight.flagUrl ?? "",
+          formattedValue: bestEntry.formattedValue,
+          numericValue: bestEntry.numericValue,
+        },
+        worst: {
+          countryId: worstEntry.country.id,
+          name: getShortLocalizedLabel(
+            worstEntry.country.id,
+            worstEntry.country.name,
+            currentLocale,
+          ),
+          flag: worstEntry.insight.flag,
+          flagUrl: worstEntry.insight.flagUrl ?? "",
+          formattedValue: worstEntry.formattedValue,
+          numericValue: worstEntry.numericValue,
+        },
+        positionPct,
+      };
+    });
+
+    return benchmarks;
+  },
+);
+
+function handleSelectCountryById(countryId: string) {
+  const target = scene.value.countries.find((c) => c.id === countryId);
+  if (target) {
+    selectAndFocusCountry(target);
+  }
 }
 
 const levelCounts = computed(() => {
@@ -374,11 +531,13 @@ function handleMouseMove(event: MouseEvent) {
       :insight="selectedCountryInsight"
       :profile="selectedCountryProfile"
       :active-cause="activeCause"
+      :benchmarks="selectedCountryBenchmarks"
       :fill-color="
         selectedCountry ? getCountryFill(selectedCountry) : '#475569'
       "
       @prev-country="stepGeoTour(-1)"
       @next-country="stepGeoTour(1)"
+      @select-country-id="handleSelectCountryById"
       @close="closeDrawer"
     />
   </div>

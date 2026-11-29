@@ -23,6 +23,21 @@ export interface CountryQuickInsight {
   metrics: CauseMetricItem[];
 }
 
+export interface MetricCountryExtreme {
+  countryId: string;
+  name: string;
+  flag: string;
+  flagUrl?: string;
+  formattedValue: string;
+  numericValue: number;
+}
+
+export interface MetricBenchmark {
+  best: MetricCountryExtreme;
+  worst: MetricCountryExtreme;
+  positionPct: number | null; // 0 = pior, 100 = melhor
+}
+
 export function getAlpha2Code(numericIsoId: string): string | null {
   const padded = numericIsoId.padStart(3, "0");
   return NUMERIC_TO_ALPHA2[padded] ?? null;
