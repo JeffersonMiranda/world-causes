@@ -125,8 +125,8 @@ export function useMapViewport({
       return true;
     })
     .translateExtent([
-      [-MAP_WIDTH * 0.25, -MAP_HEIGHT * 0.2],
-      [MAP_WIDTH * 1.25, MAP_HEIGHT * 1.2],
+      [-MAP_WIDTH * 0.55, -MAP_HEIGHT * 0.25],
+      [MAP_WIDTH * 1.55, MAP_HEIGHT * 1.3],
     ])
     .on("start", (event: D3ZoomEvent<SVGSVGElement, unknown>) => {
       stopInertia();

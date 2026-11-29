@@ -54,47 +54,47 @@ export const MAP_HEIGHT = 500;
 const DEFAULT_FALLBACK_REGION: RegionPreset = {
   id: "americas",
   label: "Américas",
-  center: [-64, -12],
-  desktopScale: 2.0,
-  mobileScale: 2.6,
+  center: [-64, -10],
+  desktopScale: 1.9,
+  mobileScale: 2.35,
 };
 
 export const REGION_PRESETS: RegionPreset[] = [
   {
     id: "world",
     label: "Mundo",
-    center: [10, 20],
+    center: [10, 12],
     desktopScale: 1,
-    mobileScale: 1.7,
+    mobileScale: 1.55,
   },
   DEFAULT_FALLBACK_REGION,
   {
     id: "europe",
     label: "Europa",
     center: [14, 50],
-    desktopScale: 2.8,
-    mobileScale: 3.4,
+    desktopScale: 2.75,
+    mobileScale: 3.3,
   },
   {
     id: "africa",
     label: "África",
     center: [20, 2],
-    desktopScale: 2.3,
-    mobileScale: 2.8,
+    desktopScale: 2.2,
+    mobileScale: 2.65,
   },
   {
     id: "asia",
     label: "Ásia",
     center: [92, 28],
-    desktopScale: 2.1,
-    mobileScale: 2.6,
+    desktopScale: 2.05,
+    mobileScale: 2.5,
   },
   {
     id: "oceania",
     label: "Oceania",
-    center: [138, -24],
-    desktopScale: 2.6,
-    mobileScale: 3.1,
+    center: [146, -27],
+    desktopScale: 2.45,
+    mobileScale: 2.8,
   },
 ];
 
@@ -115,6 +115,7 @@ const SHORT_LABEL_ALIASES: Record<string, string> = {
 
 const ANTARCTICA_ISO_NUMERIC = "010";
 
+// Projeção Equal Earth: preserva 100% da área real dos países sem distorcer o Chile
 const mapProjection = geoEqualEarth()
   .scale(182)
   .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 18]);
@@ -183,7 +184,6 @@ function filterNonOverlappingLabels(
 
   for (const country of candidates) {
     const [cx, cy] = country.centroid;
-    // Largura real aproximada para font-size 3.6px + stroke 1.05px + margem entre vizinhos
     const estimatedTextWidth = Math.max(country.shortLabel.length, 5) * 2.25;
     const halfW = estimatedTextWidth / 2 + 2.2;
     const halfH = 2.8;
