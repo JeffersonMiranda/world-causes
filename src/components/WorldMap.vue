@@ -249,111 +249,61 @@ function handleMouseMove(event: MouseEvent) {
 
 <template>
   <div class="map-shell" :style="shellStyles" @mousemove="handleMouseMove">
-    <CausesMenu
-      v-show="!isSearchModalOpen"
-      :active-cause="activeCause"
-      @select="activeCause = $event"
-    />
+    <CausesMenu v-show="!isSearchModalOpen" :active-cause="activeCause" @select="activeCause = $event" />
 
     <!-- Tooltip apenas no Desktop; no Mobile o toque abre direto o Bottom Sheet -->
-    <CountryQuickTooltip
-      v-if="!isMobile"
-      ref="tooltipComponentRef"
-      :is-mobile="false"
-      :is-visible="
-        Boolean(hoveredCountry) && !isPanning && !isOverlayBlockingMap
-      "
-      :insight="desktopHoveredInsight"
-      :active-cause="activeCause"
-      :fill-color="hoveredCountry ? getCountryFill(hoveredCountry) : '#475569'"
-    />
+    <CountryQuickTooltip v-if="!isMobile" ref="tooltipComponentRef" :is-mobile="false" :is-visible="Boolean(hoveredCountry) && !isPanning && !isOverlayBlockingMap
+      " :insight="desktopHoveredInsight" :active-cause="activeCause"
+      :fill-color="hoveredCountry ? getCountryFill(hoveredCountry) : '#475569'" />
 
-    <MapBottomBar
-      :active-region-id="activeRegionId"
-      :active-cause="activeCause"
-      :hovered-level="hoveredLevel"
-      :level-counts="levelCounts"
-      :countries="scene.countries"
-      :insights-map="countryInsightsMap"
-      :is-drawer-open="Boolean(selectedCountry)"
-      @focus-region="handleFocusRegion"
-      @hover-level="hoveredLevel = $event"
+    <MapBottomBar :active-region-id="activeRegionId" :active-cause="activeCause" :hovered-level="hoveredLevel"
+      :level-counts="levelCounts" :countries="scene.countries" :insights-map="countryInsightsMap"
+      :is-drawer-open="Boolean(selectedCountry)" @focus-region="handleFocusRegion" @hover-level="hoveredLevel = $event"
       @toggle-level="hoveredLevel = hoveredLevel === $event ? null : $event"
-      @search-state-change="isSearchModalOpen = $event"
-      @overlay-state-change="
+      @search-state-change="isSearchModalOpen = $event" @overlay-state-change="
         (open) => {
           isOverlayBlockingMap = open;
           if (open) hoveredCountry = null;
         }
-      "
-      @select-country="selectAndFocusCountry"
-      @zoom-in="zoomByFactor(1.45)"
-      @zoom-out="zoomByFactor(0.68)"
-      @reset-view="resetView"
-    />
+      " @select-country="selectAndFocusCountry" @zoom-in="zoomByFactor(1.45)" @zoom-out="zoomByFactor(0.68)"
+      @reset-view="resetView" />
 
-    <svg
-      ref="svgRef"
-      :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
-      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'"
-      class="world-svg"
-      :class="{ 'is-panning': isPanning }"
-      role="img"
-    >
+    <svg ref="svgRef" :viewBox="`0 0 ${MAP_WIDTH} ${MAP_HEIGHT}`"
+      :preserveAspectRatio="isMobile ? 'xMidYMid slice' : 'xMidYMid meet'" class="world-svg"
+      :class="{ 'is-panning': isPanning }" role="img">
       <g ref="mapGroupRef" class="map-viewport-group">
         <path :d="scene.graticulePath" class="graticule-lines" />
 
-        <g
-          class="countries-layer"
-          :class="{
-            'blocked-by-overlay': isOverlayBlockingMap,
-            'has-focus':
-              !isPanning &&
-              !isOverlayBlockingMap &&
-              Boolean(
-                hoveredCountry || selectedCountry || hoveredLevel !== null,
-              ),
-            'level-filter': hoveredLevel !== null,
-          }"
-        >
-          <path
-            v-for="country in scene.countries"
-            :key="country.id"
-            v-memo="[
-              getCountryFill(country),
-              selectedCountry?.id === country.id,
-              hoveredCountry?.id === country.id,
-              hoveredLevel,
-              activeCause.id,
-              locale,
-            ]"
-            :d="country.pathData"
-            :style="{ fill: getCountryFill(country) }"
-            class="country-path"
-            :class="{
+        <g class="countries-layer" :class="{
+          'blocked-by-overlay': isOverlayBlockingMap,
+          'has-focus':
+            !isPanning &&
+            !isOverlayBlockingMap &&
+            Boolean(
+              hoveredCountry || selectedCountry || hoveredLevel !== null,
+            ),
+          'level-filter': hoveredLevel !== null,
+        }">
+          <path v-for="country in scene.countries" :key="country.id" v-memo="[
+            getCountryFill(country),
+            selectedCountry?.id === country.id,
+            hoveredCountry?.id === country.id,
+            hoveredLevel,
+            activeCause.id,
+            locale,
+          ]" :d="country.pathData" :style="{ fill: getCountryFill(country) }" class="country-path" :class="{
               'no-data': !getInsight(country).hasData,
               selected: selectedCountry?.id === country.id,
               hovered: hoveredCountry?.id === country.id,
               highlighted: isCountryHighlighted(country),
               critical: getInsight(country).level === 4,
-            }"
-            @mouseenter="!isMobile && (hoveredCountry = country)"
-            @mouseleave="!isMobile && (hoveredCountry = null)"
-            @click="handleCountryClick(country)"
-          />
+            }" @mouseenter="!isMobile && (hoveredCountry = country)" @mouseleave="!isMobile && (hoveredCountry = null)"
+            @click="handleCountryClick(country)" />
         </g>
 
-        <g
-          class="labels-layer"
-          :class="{ visible: showSemanticLabels && !isPanning }"
-        >
-          <text
-            v-for="country in scene.labelableCountries"
-            :key="`label-${country.id}`"
-            :x="country.centroid[0]"
-            :y="country.centroid[1]"
-            class="country-label"
-          >
+        <g class="labels-layer" :class="{ visible: showSemanticLabels && !isPanning }">
+          <text v-for="country in scene.labelableCountries" :key="`label-${country.id}`" :x="country.centroid[0]"
+            :y="country.centroid[1]" class="country-label">
             {{
               getShortLocalizedLabel(
                 country.id,
@@ -366,18 +316,9 @@ function handleMouseMove(event: MouseEvent) {
       </g>
     </svg>
 
-    <CountryDetailDrawer
-      :is-open="Boolean(selectedCountry)"
-      :insight="selectedCountryInsight"
-      :profile="selectedCountryProfile"
-      :active-cause="activeCause"
-      :fill-color="
-        selectedCountry ? getCountryFill(selectedCountry) : '#475569'
-      "
-      @prev-country="stepGeoTour(-1)"
-      @next-country="stepGeoTour(1)"
-      @close="closeDrawer"
-    />
+    <CountryDetailDrawer :is-open="Boolean(selectedCountry)" :insight="selectedCountryInsight"
+      :profile="selectedCountryProfile" :active-cause="activeCause" :fill-color="selectedCountry ? getCountryFill(selectedCountry) : '#475569'
+        " @prev-country="stepGeoTour(-1)" @next-country="stepGeoTour(1)" @close="closeDrawer" />
   </div>
 </template>
 
@@ -401,23 +342,11 @@ function handleMouseMove(event: MouseEvent) {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(
-    circle at 50% 42%,
-    rgba(56, 189, 248, 0.22) 0%,
-    transparent 65%
-  );
+  background: radial-gradient(circle at 50% 42%,
+      rgba(56, 189, 248, 0.22) 0%,
+      transparent 65%);
+  opacity: 0.7;
   pointer-events: none;
-  animation: ocean-breathe 10s ease-in-out infinite alternate;
-}
-
-@keyframes ocean-breathe {
-  0% {
-    opacity: 0.35;
-  }
-
-  100% {
-    opacity: 0.95;
-  }
 }
 
 .world-svg {
@@ -433,10 +362,6 @@ function handleMouseMove(event: MouseEvent) {
   will-change: transform;
 }
 
-.countries-layer {
-  filter: drop-shadow(0 6px 14px rgba(2, 6, 23, 0.42));
-}
-
 .countries-layer.blocked-by-overlay {
   pointer-events: none;
 }
@@ -450,10 +375,6 @@ function handleMouseMove(event: MouseEvent) {
   transition: none;
 }
 
-.world-svg.is-panning .country-path.critical {
-  animation: none;
-}
-
 .graticule-lines {
   fill: none;
   stroke: var(--graticule-stroke);
@@ -461,13 +382,6 @@ function handleMouseMove(event: MouseEvent) {
   stroke-opacity: 0.16;
   pointer-events: none;
   stroke-dasharray: 4 4;
-  animation: graticule-drift 28s linear infinite;
-}
-
-@keyframes graticule-drift {
-  to {
-    stroke-dashoffset: -48;
-  }
 }
 
 .countries-layer.has-focus .country-path {
@@ -486,28 +400,13 @@ function handleMouseMove(event: MouseEvent) {
   stroke-linecap: round;
   vector-effect: non-scaling-stroke;
   transition:
-    fill 280ms ease,
-    opacity 180ms ease;
+    fill 220ms ease,
+    opacity 160ms ease;
   cursor: pointer;
 }
 
 .country-path.no-data {
   fill-opacity: 0.62;
-}
-
-.country-path.critical {
-  animation: critical-pulse 3s ease-in-out infinite;
-}
-
-@keyframes critical-pulse {
-  0%,
-  100% {
-    fill-opacity: 1;
-  }
-
-  50% {
-    fill-opacity: 0.75;
-  }
 }
 
 .countries-layer.has-focus .country-path.highlighted,
@@ -525,14 +424,6 @@ function handleMouseMove(event: MouseEvent) {
   stroke: var(--country-selected-stroke);
   stroke-width: 2.4px;
   stroke-opacity: 1;
-  stroke-dasharray: 5 3;
-  animation: selected-outline-flow 14s linear infinite;
-}
-
-@keyframes selected-outline-flow {
-  to {
-    stroke-dashoffset: -48;
-  }
 }
 
 .labels-layer {
@@ -557,14 +448,5 @@ function handleMouseMove(event: MouseEvent) {
   dominant-baseline: central;
   letter-spacing: 0.08px;
   user-select: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .map-shell::before,
-  .graticule-lines,
-  .country-path.selected,
-  .country-path.critical {
-    animation: none !important;
-  }
 }
 </style>
