@@ -1,8 +1,8 @@
 import {
   type GeoPermissibleObjects,
   geoDistance,
+  geoEqualEarth,
   geoGraticule10,
-  geoMercator,
   geoPath,
 } from "d3-geo";
 import { feature } from "topojson-client";
@@ -49,7 +49,7 @@ interface LabelBox {
 }
 
 export const MAP_WIDTH = 960;
-export const MAP_HEIGHT = 560;
+export const MAP_HEIGHT = 500;
 
 const DEFAULT_FALLBACK_REGION: RegionPreset = {
   id: "americas",
@@ -115,10 +115,9 @@ const SHORT_LABEL_ALIASES: Record<string, string> = {
 
 const ANTARCTICA_ISO_NUMERIC = "010";
 
-// Projeção Mercator conforme: preserva ângulos e orientação norte-sul real dos países
-const mapProjection = geoMercator()
-  .scale(152.8)
-  .translate([MAP_WIDTH / 2, MAP_HEIGHT * 0.665]);
+const mapProjection = geoEqualEarth()
+  .scale(182)
+  .translate([MAP_WIDTH / 2, MAP_HEIGHT / 2 + 18]);
 
 let cachedScene: MapScene | null = null;
 
