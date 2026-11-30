@@ -121,14 +121,6 @@ function formatGdp(gdp: number | null | undefined): string {
   return isPt ? `US$ ${gdp}` : `$${gdp}`;
 }
 
-function extractSinglePct(value: string): number | null {
-  if (value.includes("/")) return null;
-  const match = value.match(/(\d+(?:[.,]\d+)?)\s*%/);
-  if (!match?.[1]) return null;
-  const num = Number.parseFloat(match[1].replace(",", "."));
-  return Number.isNaN(num) ? null : Math.min(100, Math.max(0, num));
-}
-
 function getMetricBenchmark(label: string): MetricBenchmark | null {
   return props.benchmarks?.[label] ?? null;
 }
@@ -274,15 +266,28 @@ onUnmounted(() => {
 <template>
   <div class="drawer-root">
     <Transition name="fade">
-      <div v-if="isOpen && insight && isExpanded" class="mobile-modal-backdrop" @click="isExpanded = false" />
+      <div
+        v-if="isOpen && insight && isExpanded"
+        class="mobile-modal-backdrop"
+        @click="isExpanded = false"
+      />
     </Transition>
 
     <Transition name="drawer">
-      <aside v-if="isOpen && insight" ref="drawerRef" class="country-drawer"
-        :class="isExpanded ? 'mobile-modal-open' : 'mobile-card-compact'">
+      <aside
+        v-if="isOpen && insight"
+        ref="drawerRef"
+        class="country-drawer"
+        :class="isExpanded ? 'mobile-modal-open' : 'mobile-card-compact'"
+      >
         <header class="drawer-header">
           <div class="drawer-title-group">
-            <img v-if="insight.flagUrl" :src="insight.flagUrl" :alt="insight.displayName" class="rect-flag-lg" />
+            <img
+              v-if="insight.flagUrl"
+              :src="insight.flagUrl"
+              :alt="insight.displayName"
+              class="rect-flag-lg"
+            />
             <span v-else class="drawer-flag">{{ insight.flag }}</span>
 
             <div class="drawer-title-row">
@@ -291,18 +296,40 @@ onUnmounted(() => {
           </div>
 
           <div class="header-actions">
-            <button type="button" class="tour-nav-btn mobile-only-flex" :aria-label="locale === 'pt' ? 'País anterior' : 'Previous country'
-              " @click="emit('prevCountry')">
+            <button
+              type="button"
+              class="tour-nav-btn mobile-only-flex"
+              :aria-label="
+                locale === 'pt' ? 'País anterior' : 'Previous country'
+              "
+              @click="emit('prevCountry')"
+            >
               ‹
             </button>
-            <button type="button" class="tour-nav-btn mobile-only-flex"
-              :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'" @click="emit('nextCountry')">
+            <button
+              type="button"
+              class="tour-nav-btn mobile-only-flex"
+              :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'"
+              @click="emit('nextCountry')"
+            >
               ›
             </button>
 
-            <button type="button" class="close-btn" :aria-label="t('ui.closePanel')" @click="emit('close')">
-              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.6"
-                stroke-linecap="round">
+            <button
+              type="button"
+              class="close-btn"
+              :aria-label="t('ui.closePanel')"
+              @click="emit('close')"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
+              >
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
             </button>
@@ -311,18 +338,36 @@ onUnmounted(() => {
 
         <template v-if="insight.hasData">
           <!-- Card Unificado Compacto: Índice Composto + Situação Atual + Tendência + Escala -->
-          <section class="hero-unified-card" :style="{
-            '--level-color': activeStepColor,
-            '--cause-color': activeCause.accent,
-          }">
+          <section
+            class="hero-unified-card"
+            :style="{
+              '--level-color': activeStepColor,
+              '--cause-color': activeCause.accent,
+            }"
+          >
             <div class="hero-top-row">
-              <div v-if="radialPercentage !== null" class="radial-gauge" aria-hidden="true">
+              <div
+                v-if="radialPercentage !== null"
+                class="radial-gauge"
+                aria-hidden="true"
+              >
                 <svg viewBox="0 0 64 64" class="radial-svg">
-                  <circle cx="32" cy="32" :r="RING_RADIUS" class="radial-track" />
-                  <circle cx="32" cy="32" :r="RING_RADIUS" class="radial-progress" :style="{
-                    strokeDasharray: RING_CIRCUMFERENCE,
-                    strokeDashoffset: ringDashOffset,
-                  }" />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    :r="RING_RADIUS"
+                    class="radial-track"
+                  />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    :r="RING_RADIUS"
+                    class="radial-progress"
+                    :style="{
+                      strokeDasharray: RING_CIRCUMFERENCE,
+                      strokeDashoffset: ringDashOffset,
+                    }"
+                  />
                 </svg>
 
                 <span class="radial-value">
@@ -347,7 +392,11 @@ onUnmounted(() => {
                     }}
                   </span>
 
-                  <button type="button" class="expand-sheet-btn" @click="toggleExpanded">
+                  <button
+                    type="button"
+                    class="expand-sheet-btn"
+                    @click="toggleExpanded"
+                  >
                     {{
                       isExpanded
                         ? locale === "pt"
@@ -362,22 +411,51 @@ onUnmounted(() => {
 
                 <div class="hero-status-main-row">
                   <div class="status-badge-row">
-                    <span class="status-dot-lg" :style="{ backgroundColor: activeStepColor }" />
+                    <span
+                      class="status-dot-lg"
+                      :style="{ backgroundColor: activeStepColor }"
+                    />
                     <strong class="status-title">{{ activeStepLabel }}</strong>
                   </div>
 
                   <span class="trend-pill compact" :class="insight.trend">
-                    <svg v-if="insight.trend === 'improving'" viewBox="0 0 24 24" width="11" height="11" fill="none"
-                      stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      v-if="insight.trend === 'improving'"
+                      viewBox="0 0 24 24"
+                      width="11"
+                      height="11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M7 17 17 7M7 7h10v10" />
                     </svg>
-                    <svg v-else-if="insight.trend === 'worsening'" viewBox="0 0 24 24" width="11" height="11"
-                      fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"
-                      stroke-linejoin="round">
+                    <svg
+                      v-else-if="insight.trend === 'worsening'"
+                      viewBox="0 0 24 24"
+                      width="11"
+                      height="11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="m7 7 10 10M17 7v10H7" />
                     </svg>
-                    <svg v-else viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor"
-                      stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      v-else
+                      viewBox="0 0 24 24"
+                      width="11"
+                      height="11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M5 12h14m-5-5 5 5-5 5" />
                     </svg>
                     {{ insight.trendLabel.replace(/^[↗↘→]\s*/, "") }}
@@ -387,20 +465,34 @@ onUnmounted(() => {
             </div>
 
             <div class="hero-scale-block">
-              <div class="scale-steps" role="group" :aria-label="t('ui.currentSituation')">
-                <button v-for="(color, idx) in activeCause.scale" :key="idx" type="button" class="scale-step-btn"
+              <div
+                class="scale-steps"
+                role="group"
+                :aria-label="t('ui.currentSituation')"
+              >
+                <button
+                  v-for="(color, idx) in activeCause.scale"
+                  :key="idx"
+                  type="button"
+                  class="scale-step-btn"
                   :class="{
                     current: idx === insight.level,
                     previewing: previewStepIndex === idx,
-                  }" :title="levelLabels[idx]" :style="{
+                  }"
+                  :title="levelLabels[idx]"
+                  :style="{
                     backgroundColor: color,
                     opacity:
                       idx === insight.level || previewStepIndex === idx
                         ? 1
                         : 0.72,
-                  }" @mouseenter="previewStepIndex = idx" @mouseleave="previewStepIndex = null" @click="
+                  }"
+                  @mouseenter="previewStepIndex = idx"
+                  @mouseleave="previewStepIndex = null"
+                  @click="
                     previewStepIndex = previewStepIndex === idx ? null : idx
-                    " />
+                  "
+                />
               </div>
 
               <div class="scale-extremes">
@@ -414,9 +506,16 @@ onUnmounted(() => {
             <!-- Subcards Empilhados com Extremos Globais (Melhor e Pior País) -->
             <section v-if="insight.metrics?.length" class="metrics-section">
               <div class="metrics-list">
-                <article v-for="metric in insight.metrics" :key="metric.label" class="metric-card">
+                <article
+                  v-for="metric in insight.metrics"
+                  :key="metric.label"
+                  class="metric-card"
+                >
                   <div class="metric-header-row">
-                    <span class="metric-icon-badge" :class="getMetricIconType(metric.label)">
+                    <span
+                      class="metric-icon-badge"
+                      :class="getMetricIconType(metric.label)"
+                    >
                       <!-- ... ícones SVG mantidos iguais ... -->
                     </span>
 
@@ -429,19 +528,29 @@ onUnmounted(() => {
                   </div>
 
                   <!-- Extremos Empilhados em 2 Linhas: Máx. e Mín. -->
-                  <div v-if="getMetricBenchmark(metric.label)" class="metric-extremes-stack">
-                    <button type="button" class="extreme-row-btn" @click="
-                      emit(
-                        'selectCountryId',
-                        getMetricBenchmark(metric.label)!.max.countryId,
-                      )
-                      ">
+                  <div
+                    v-if="getMetricBenchmark(metric.label)"
+                    class="metric-extremes-stack"
+                  >
+                    <button
+                      type="button"
+                      class="extreme-row-btn"
+                      @click="
+                        emit(
+                          'selectCountryId',
+                          getMetricBenchmark(metric.label)!.max.countryId,
+                        )
+                      "
+                    >
                       <span class="extreme-tag">
                         {{ locale === "pt" ? "Máx." : "Max" }}
                       </span>
-                      <img v-if="getMetricBenchmark(metric.label)!.max.flagUrl"
+                      <img
+                        v-if="getMetricBenchmark(metric.label)!.max.flagUrl"
                         :src="getMetricBenchmark(metric.label)!.max.flagUrl!"
-                        :alt="getMetricBenchmark(metric.label)!.max.name" class="extreme-flag-img" />
+                        :alt="getMetricBenchmark(metric.label)!.max.name"
+                        class="extreme-flag-img"
+                      />
                       <span v-else class="extreme-flag-emoji">
                         {{ getMetricBenchmark(metric.label)!.max.flag }}
                       </span>
@@ -455,18 +564,25 @@ onUnmounted(() => {
                       </strong>
                     </button>
 
-                    <button type="button" class="extreme-row-btn" @click="
-                      emit(
-                        'selectCountryId',
-                        getMetricBenchmark(metric.label)!.min.countryId,
-                      )
-                      ">
+                    <button
+                      type="button"
+                      class="extreme-row-btn"
+                      @click="
+                        emit(
+                          'selectCountryId',
+                          getMetricBenchmark(metric.label)!.min.countryId,
+                        )
+                      "
+                    >
                       <span class="extreme-tag">
                         {{ locale === "pt" ? "Mín." : "Min" }}
                       </span>
-                      <img v-if="getMetricBenchmark(metric.label)!.min.flagUrl"
+                      <img
+                        v-if="getMetricBenchmark(metric.label)!.min.flagUrl"
                         :src="getMetricBenchmark(metric.label)!.min.flagUrl!"
-                        :alt="getMetricBenchmark(metric.label)!.min.name" class="extreme-flag-img" />
+                        :alt="getMetricBenchmark(metric.label)!.min.name"
+                        class="extreme-flag-img"
+                      />
                       <span v-else class="extreme-flag-emoji">
                         {{ getMetricBenchmark(metric.label)!.min.flag }}
                       </span>
@@ -489,11 +605,21 @@ onUnmounted(() => {
               <div class="fact-cell">
                 <div class="fact-top">
                   <span class="fact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
                       <circle cx="9" cy="7" r="4" />
-                      <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+                      <path
+                        d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                      />
                     </svg>
                   </span>
                   <span class="fact-label">{{ t("ui.population") }}</span>
@@ -506,9 +632,19 @@ onUnmounted(() => {
               <div class="fact-cell">
                 <div class="fact-top">
                   <span class="fact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01" />
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"
+                      />
                     </svg>
                   </span>
                   <span class="fact-label">{{ t("ui.urbanPop") }}</span>
@@ -521,10 +657,20 @@ onUnmounted(() => {
               <div class="fact-cell">
                 <div class="fact-top">
                   <span class="fact-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"
-                      stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <circle cx="12" cy="12" r="9" />
-                      <path d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11" />
+                      <path
+                        d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11"
+                      />
                     </svg>
                   </span>
                   <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
@@ -540,8 +686,16 @@ onUnmounted(() => {
         <template v-else>
           <div class="empty-state-box">
             <div class="empty-icon">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2"
-                stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <circle cx="12" cy="12" r="10" />
                 <path d="M12 16v-4M12 8h.01" />
               </svg>
@@ -1037,7 +1191,6 @@ onUnmounted(() => {
   transition: left 320ms ease;
 }
 
-
 /* Barra de Composição (Fatia global) */
 .share-composition-wrap {
   display: flex;
@@ -1141,7 +1294,6 @@ onUnmounted(() => {
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
 }
-
 
 .extreme-arrow {
   font-size: 9px;
