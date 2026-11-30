@@ -201,16 +201,23 @@ const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
 
       let positionPct: number | null = null;
       if (currentVal !== null) {
-        const span = Math.abs(bestEntry.numericValue - worstEntry.numericValue);
-        if (span > 0) {
-          const rawRatio = lowerIsBetter
-            ? (worstEntry.numericValue - currentVal) /
-              (worstEntry.numericValue - bestEntry.numericValue)
-            : (currentVal - worstEntry.numericValue) /
-              (bestEntry.numericValue - worstEntry.numericValue);
-          positionPct = Math.min(100, Math.max(0, rawRatio * 100));
+        const isPercentageMetric = targetMetric.value.includes("%");
+        if (isPercentageMetric && currentVal >= 0 && currentVal <= 100) {
+          positionPct = lowerIsBetter ? 100 - currentVal : currentVal;
         } else {
-          positionPct = 100;
+          const span = Math.abs(
+            bestEntry.numericValue - worstEntry.numericValue,
+          );
+          if (span > 0) {
+            const rawRatio = lowerIsBetter
+              ? (worstEntry.numericValue - currentVal) /
+                (worstEntry.numericValue - bestEntry.numericValue)
+              : (currentVal - worstEntry.numericValue) /
+                (bestEntry.numericValue - worstEntry.numericValue);
+            positionPct = Math.min(100, Math.max(0, rawRatio * 100));
+          } else {
+            positionPct = 100;
+          }
         }
       }
 
