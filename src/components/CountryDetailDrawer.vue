@@ -70,6 +70,9 @@ const activeStepLabel = computed(() => {
 });
 
 const radialPercentage = computed<number | null>(() => {
+  if (typeof props.insight?.compositeScore === "number") {
+    return Math.min(100, Math.max(0, props.insight.compositeScore));
+  }
   const metric = props.insight?.headlineMetric ?? "";
   const match = metric.match(/(\d+(?:[.,]\d+)?)\s*%/);
   if (!match?.[1]) return null;
@@ -364,11 +367,29 @@ onUnmounted(() => {
                 }"
               />
             </svg>
-            <span class="radial-value">{{ radialPercentage.toFixed(0) }}%</span>
+            <span class="radial-value">
+              <template v-if="typeof insight.compositeScore === 'number'">
+                {{ radialPercentage.toFixed(0) }}<small>/100</small>
+              </template>
+              <template v-else> {{ radialPercentage.toFixed(0) }}% </template>
+            </span>
           </div>
 
           <div class="hero-metric-copy">
             <strong class="hero-headline">{{ insight.headlineMetric }}</strong>
+            <span
+              v-if="
+                typeof insight.compositeScore === 'number' &&
+                insight.metrics?.length
+              "
+              class="hero-subcaption"
+            >
+              {{
+                locale === "pt"
+                  ? `Consolidado de ${insight.metrics.length} indicadores`
+                  : `Consolidated from ${insight.metrics.length} indicators`
+              }}
+            </span>
             <div class="mobile-peek-footer">
               <span class="trend-pill compact" :class="insight.trend">
                 {{ insight.trendLabel }}
@@ -1066,6 +1087,19 @@ onUnmounted(() => {
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
+}
+
+.radial-value small {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #64748b;
+}
+
+.hero-subcaption {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: -4px;
 }
 
 .hero-metric-copy {

@@ -1,26 +1,28 @@
 import type { GlobalCause } from "../constants/causesCatalog";
 import { i18n, type SupportedLocale } from "../i18n";
-import type {
-  CauseMetricItem,
-  DynamicCountrySummary,
-} from "../services/causesDataService";
+import type { DynamicCountrySummary } from "../services/causesDataService";
 import { getLocalizedCountryName, NUMERIC_TO_ALPHA2 } from "./countryNames";
 
 export type TrendDirection = "worsening" | "stable" | "improving";
 
 export interface CountryQuickInsight {
   hasData: boolean;
-  alpha2: string | null;
-  flagUrl: string | null;
+  alpha2?: string | null;
   displayName: string;
   flag: string;
+  flagUrl?: string | null;
   level: number;
   levelLabel: string;
   headlineMetric: string;
-  trend: TrendDirection;
+  compositeScore?: number;
+  trend: "improving" | "worsening" | "stable";
   trendLabel: string;
-  isTrending: boolean;
-  metrics: CauseMetricItem[];
+  isTrending?: boolean;
+  metrics?: {
+    label: string;
+    value: string;
+    source: string;
+  }[];
 }
 
 export interface MetricCountryExtreme {

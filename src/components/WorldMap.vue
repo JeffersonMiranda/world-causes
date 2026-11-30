@@ -1,6 +1,11 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watchEffect } from "vue";
 import { useI18n } from "vue-i18n";
+import {
+  buildCompositeInsightsMap,
+  isLowerBetterMetric,
+  parseMetricNumericValue,
+} from "../utils/compositeIndex";
 import { useMapViewport } from "./../composables/useMapViewport";
 import { GLOBAL_CAUSES, type GlobalCause } from "../constants/causesCatalog";
 import { MAP_SURFACE_PALETTE } from "../constants/mapPalette";
@@ -109,11 +114,11 @@ const currentTourIndex = computed(() => {
 const countryInsightsMap = computed(() => {
   const currentLocale = locale.value as SupportedLocale;
   const countriesRecord = activeCausePayload.value?.countries ?? {};
-  const map = new Map<string, CountryQuickInsight>();
+  const rawMap = new Map<string, CountryQuickInsight>();
 
   for (const country of scene.value.countries) {
     const paddedId = country.id.padStart(3, "0");
-    map.set(
+    rawMap.set(
       country.id,
       getCountryCauseInsight(
         country.id,
@@ -124,7 +129,8 @@ const countryInsightsMap = computed(() => {
       ),
     );
   }
-  return map;
+
+  return buildCompositeInsightsMap(rawMap, activeCause.value, currentLocale);
 });
 
 function getInsight(country: CountryFeature): CountryQuickInsight {
@@ -138,54 +144,6 @@ function getInsight(country: CountryFeature): CountryQuickInsight {
       null,
     )
   );
-}
-
-const LOWER_IS_BETTER_KEYWORDS = [
-  "óbito",
-  "deaths",
-  "estresse",
-  "stress",
-  "poluído",
-  "polluted",
-  "fora da escola",
-  "out of school",
-  "mortalidade",
-  "mortality",
-  "fome",
-  "hunger",
-  "subnutri",
-  "undernourish",
-  "insegurança",
-  "insecurity",
-  "infantil",
-  "stunting",
-  "anemia",
-  "co₂",
-  "co2",
-  "metano",
-  "methane",
-  "emiss",
-  "homicídio",
-  "homicide",
-  "sem acesso",
-  "without access",
-  "déficit",
-  "deficit",
-];
-
-function isLowerBetterMetric(label: string): boolean {
-  const lower = label.toLowerCase();
-  return LOWER_IS_BETTER_KEYWORDS.some((kw) => lower.includes(kw));
-}
-
-function parseMetricNumericValue(raw: string): number | null {
-  // Ignora razões compostas (ex: "45% / 88%")
-  if (raw.includes("/")) return null;
-  const match = raw.match(/-?\d+(?:[.,]\d+)?/);
-  if (!match?.[0]) return null;
-  const normalized = match[0].replace(",", ".");
-  const parsed = Number.parseFloat(normalized);
-  return Number.isNaN(parsed) ? null : parsed;
 }
 
 const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
