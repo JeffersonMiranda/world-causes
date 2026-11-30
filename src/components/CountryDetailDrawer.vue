@@ -69,6 +69,13 @@ const activeStepLabel = computed(() => {
   return props.insight?.levelLabel ?? "";
 });
 
+const activeStepColor = computed(() => {
+  if (previewStepIndex.value !== null) {
+    return props.activeCause.scale[previewStepIndex.value] ?? props.fillColor;
+  }
+  return props.fillColor;
+});
+
 const radialPercentage = computed<number | null>(() => {
   if (typeof props.insight?.compositeScore === "number") {
     return Math.min(100, Math.max(0, props.insight.compositeScore));
@@ -81,7 +88,7 @@ const radialPercentage = computed<number | null>(() => {
   return Math.min(100, Math.max(0, parsed));
 });
 
-const RING_RADIUS = 23;
+const RING_RADIUS = 26;
 const RING_CIRCUMFERENCE = 2 * Math.PI * RING_RADIUS;
 
 const ringDashOffset = computed(() => {
@@ -265,647 +272,633 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <Transition name="fade">
-    <div
-      v-if="isOpen && insight && isExpanded"
-      class="mobile-modal-backdrop"
-      @click="isExpanded = false"
-    />
-  </Transition>
+  <div class="drawer-root">
+    <Transition name="fade">
+      <div
+        v-if="isOpen && insight && isExpanded"
+        class="mobile-modal-backdrop"
+        @click="isExpanded = false"
+      />
+    </Transition>
 
-  <Transition name="drawer">
-    <aside
-      v-if="isOpen && insight"
-      ref="drawerRef"
-      class="country-drawer"
-      :class="isExpanded ? 'mobile-modal-open' : 'mobile-card-compact'"
-    >
-      <header class="drawer-header">
-        <div class="drawer-title-group">
-          <img
-            v-if="insight.flagUrl"
-            :src="insight.flagUrl"
-            :alt="insight.displayName"
-            class="rect-flag-lg"
-          />
-          <span v-else class="drawer-flag">{{ insight.flag }}</span>
+    <Transition name="drawer">
+      <aside
+        v-if="isOpen && insight"
+        ref="drawerRef"
+        class="country-drawer"
+        :class="isExpanded ? 'mobile-modal-open' : 'mobile-card-compact'"
+      >
+        <header class="drawer-header">
+          <div class="drawer-title-group">
+            <img
+              v-if="insight.flagUrl"
+              :src="insight.flagUrl"
+              :alt="insight.displayName"
+              class="rect-flag-lg"
+            />
+            <span v-else class="drawer-flag">{{ insight.flag }}</span>
 
-          <div class="drawer-title-row">
-            <h2>{{ insight.displayName }}</h2>
-            <span
-              v-if="insight.hasData"
-              class="mobile-peek-badge"
-              :style="{ backgroundColor: fillColor }"
-            >
-              {{ insight.levelLabel }}
-            </span>
-          </div>
-        </div>
-
-        <div class="header-actions">
-          <button
-            type="button"
-            class="tour-nav-btn mobile-only-flex"
-            :aria-label="locale === 'pt' ? 'País anterior' : 'Previous country'"
-            @click="emit('prevCountry')"
-          >
-            ‹
-          </button>
-          <button
-            type="button"
-            class="tour-nav-btn mobile-only-flex"
-            :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'"
-            @click="emit('nextCountry')"
-          >
-            ›
-          </button>
-
-          <button
-            type="button"
-            class="close-btn"
-            :aria-label="t('ui.closePanel')"
-            @click="emit('close')"
-          >
-            <svg
-              viewBox="0 0 24 24"
-              width="15"
-              height="15"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.6"
-              stroke-linecap="round"
-            >
-              <path d="M18 6 6 18M6 6l12 12" />
-            </svg>
-          </button>
-        </div>
-      </header>
-
-      <template v-if="insight.hasData">
-        <section
-          class="hero-metric-card"
-          :style="{
-            '--level-color': fillColor,
-            '--cause-color': activeCause.accent,
-          }"
-        >
-          <div
-            v-if="radialPercentage !== null"
-            class="radial-gauge"
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 56 56" class="radial-svg">
-              <circle cx="28" cy="28" :r="RING_RADIUS" class="radial-track" />
-              <circle
-                cx="28"
-                cy="28"
-                :r="RING_RADIUS"
-                class="radial-progress"
-                :style="{
-                  strokeDasharray: RING_CIRCUMFERENCE,
-                  strokeDashoffset: ringDashOffset,
-                }"
-              />
-            </svg>
-            <span class="radial-value">
-              <template v-if="typeof insight.compositeScore === 'number'">
-                {{ radialPercentage.toFixed(0) }}<small>/100</small>
-              </template>
-              <template v-else> {{ radialPercentage.toFixed(0) }}% </template>
-            </span>
-          </div>
-
-          <div class="hero-metric-copy">
-            <strong class="hero-headline">{{ insight.headlineMetric }}</strong>
-            <span
-              v-if="
-                typeof insight.compositeScore === 'number' &&
-                insight.metrics?.length
-              "
-              class="hero-subcaption"
-            >
-              {{
-                locale === "pt"
-                  ? `Consolidado de ${insight.metrics.length} indicadores`
-                  : `Consolidated from ${insight.metrics.length} indicators`
-              }}
-            </span>
-            <div class="mobile-peek-footer">
-              <span class="trend-pill compact" :class="insight.trend">
-                {{ insight.trendLabel }}
-              </span>
-              <button
-                type="button"
-                class="expand-sheet-btn"
-                @click="toggleExpanded"
-              >
-                {{
-                  isExpanded
-                    ? locale === "pt"
-                      ? "Recolher"
-                      : "Collapse"
-                    : locale === "pt"
-                      ? "Ver indicadores"
-                      : "View metrics"
-                }}
-              </button>
+            <div class="drawer-title-row">
+              <h2>{{ insight.displayName }}</h2>
             </div>
           </div>
-        </section>
 
-        <div class="expandable-content">
-          <!-- Subcards Empilhados com Extremos Globais (Melhor e Pior País) -->
-          <section v-if="insight.metrics?.length" class="metrics-section">
-            <div class="metrics-list">
-              <article
-                v-for="metric in insight.metrics"
-                :key="metric.label"
-                class="metric-card"
+          <div class="header-actions">
+            <button
+              type="button"
+              class="tour-nav-btn mobile-only-flex"
+              :aria-label="
+                locale === 'pt' ? 'País anterior' : 'Previous country'
+              "
+              @click="emit('prevCountry')"
+            >
+              ‹
+            </button>
+            <button
+              type="button"
+              class="tour-nav-btn mobile-only-flex"
+              :aria-label="locale === 'pt' ? 'Próximo país' : 'Next country'"
+              @click="emit('nextCountry')"
+            >
+              ›
+            </button>
+
+            <button
+              type="button"
+              class="close-btn"
+              :aria-label="t('ui.closePanel')"
+              @click="emit('close')"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                width="15"
+                height="15"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.6"
+                stroke-linecap="round"
               >
-                <div class="metric-header-row">
-                  <span
-                    class="metric-icon-badge"
-                    :class="getMetricIconType(metric.label)"
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <template v-if="insight.hasData">
+          <!-- Card Unificado Compacto: Índice Composto + Situação Atual + Tendência + Escala -->
+          <section
+            class="hero-unified-card"
+            :style="{
+              '--level-color': activeStepColor,
+              '--cause-color': activeCause.accent,
+            }"
+          >
+            <div class="hero-top-row">
+              <div
+                v-if="radialPercentage !== null"
+                class="radial-gauge"
+                aria-hidden="true"
+              >
+                <svg viewBox="0 0 64 64" class="radial-svg">
+                  <circle
+                    cx="32"
+                    cy="32"
+                    :r="RING_RADIUS"
+                    class="radial-track"
+                  />
+                  <circle
+                    cx="32"
+                    cy="32"
+                    :r="RING_RADIUS"
+                    class="radial-progress"
+                    :style="{
+                      strokeDasharray: RING_CIRCUMFERENCE,
+                      strokeDashoffset: ringDashOffset,
+                    }"
+                  />
+                </svg>
+
+                <span class="radial-value">
+                  <template v-if="typeof insight.compositeScore === 'number'">
+                    {{ radialPercentage.toFixed(0) }}<small>/100</small>
+                  </template>
+                  <template v-else>
+                    {{ radialPercentage.toFixed(0) }}%
+                  </template>
+                </span>
+              </div>
+
+              <div class="hero-status-copy">
+                <div class="hero-status-header">
+                  <span class="status-caption">
+                    {{
+                      typeof insight.compositeScore === "number"
+                        ? locale === "pt"
+                          ? "Índice composto"
+                          : "Composite index"
+                        : t("ui.currentSituation")
+                    }}
+                  </span>
+
+                  <button
+                    type="button"
+                    class="expand-sheet-btn"
+                    @click="toggleExpanded"
                   >
+                    {{
+                      isExpanded
+                        ? locale === "pt"
+                          ? "Recolher"
+                          : "Collapse"
+                        : locale === "pt"
+                          ? "Ver indicadores"
+                          : "View metrics"
+                    }}
+                  </button>
+                </div>
+
+                <div class="hero-status-main-row">
+                  <div class="status-badge-row">
+                    <span
+                      class="status-dot-lg"
+                      :style="{ backgroundColor: activeStepColor }"
+                    />
+                    <strong class="status-title">{{ activeStepLabel }}</strong>
+                  </div>
+
+                  <span class="trend-pill compact" :class="insight.trend">
                     <svg
-                      v-if="getMetricIconType(metric.label) === 'rural'"
+                      v-if="insight.trend === 'improving'"
                       viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
+                      width="11"
+                      height="11"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.2"
+                      stroke-width="2.6"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
-                      <path
-                        d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
-                      />
+                      <path d="M7 17 17 7M7 7h10v10" />
                     </svg>
-
                     <svg
-                      v-else-if="
-                        getMetricIconType(metric.label) === 'sanitation'
-                      "
+                      v-else-if="insight.trend === 'worsening'"
                       viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
+                      width="11"
+                      height="11"
                       fill="none"
                       stroke="currentColor"
-                      stroke-width="2.2"
+                      stroke-width="2.6"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
-                      <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                      <path d="m7 7 10 10M17 7v10H7" />
                     </svg>
-
-                    <svg
-                      v-else-if="getMetricIconType(metric.label) === 'nature'"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
-                      />
-                      <path
-                        d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
-                      />
-                    </svg>
-
-                    <svg
-                      v-else-if="getMetricIconType(metric.label) === 'stress'"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"
-                      />
-                    </svg>
-
-                    <svg
-                      v-else-if="
-                        getMetricIconType(metric.label) === 'education'
-                      "
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                    </svg>
-
-                    <svg
-                      v-else-if="getMetricIconType(metric.label) === 'food'"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.91 4.91 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"
-                      />
-                      <path d="M10 2c1 .5 2 2 2 5" />
-                    </svg>
-
-                    <svg
-                      v-else-if="getMetricIconType(metric.label) === 'health'"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path
-                        d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
-                      />
-                    </svg>
-
-                    <svg
-                      v-else-if="getMetricIconType(metric.label) === 'energy'"
-                      viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2.2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-                    </svg>
-
                     <svg
                       v-else
                       viewBox="0 0 24 24"
-                      width="14"
-                      height="14"
+                      width="11"
+                      height="11"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M5 12h14m-5-5 5 5-5 5" />
+                    </svg>
+                    {{ insight.trendLabel.replace(/^[↗↘→]\s*/, "") }}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-scale-block">
+              <div
+                class="scale-steps"
+                role="group"
+                :aria-label="t('ui.currentSituation')"
+              >
+                <button
+                  v-for="(color, idx) in activeCause.scale"
+                  :key="idx"
+                  type="button"
+                  class="scale-step-btn"
+                  :class="{
+                    current: idx === insight.level,
+                    previewing: previewStepIndex === idx,
+                  }"
+                  :title="levelLabels[idx]"
+                  :style="{
+                    backgroundColor: color,
+                    opacity:
+                      idx === insight.level || previewStepIndex === idx
+                        ? 1
+                        : 0.72,
+                  }"
+                  @mouseenter="previewStepIndex = idx"
+                  @mouseleave="previewStepIndex = null"
+                  @click="
+                    previewStepIndex = previewStepIndex === idx ? null : idx
+                  "
+                />
+              </div>
+
+              <div class="scale-extremes">
+                <span>{{ t("ui.better") }}</span>
+                <span>{{ t("ui.critical") }}</span>
+              </div>
+            </div>
+          </section>
+
+          <div class="expandable-content">
+            <!-- Subcards Empilhados com Extremos Globais (Melhor e Pior País) -->
+            <section v-if="insight.metrics?.length" class="metrics-section">
+              <div class="metrics-list">
+                <article
+                  v-for="metric in insight.metrics"
+                  :key="metric.label"
+                  class="metric-card"
+                >
+                  <div class="metric-header-row">
+                    <span
+                      class="metric-icon-badge"
+                      :class="getMetricIconType(metric.label)"
+                    >
+                      <svg
+                        v-if="getMetricIconType(metric.label) === 'rural'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+                        />
+                      </svg>
+
+                      <svg
+                        v-else-if="
+                          getMetricIconType(metric.label) === 'sanitation'
+                        "
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
+                      </svg>
+
+                      <svg
+                        v-else-if="getMetricIconType(metric.label) === 'nature'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"
+                        />
+                        <path
+                          d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"
+                        />
+                      </svg>
+
+                      <svg
+                        v-else-if="getMetricIconType(metric.label) === 'stress'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"
+                        />
+                      </svg>
+
+                      <svg
+                        v-else-if="
+                          getMetricIconType(metric.label) === 'education'
+                        "
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                        <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                      </svg>
+
+                      <svg
+                        v-else-if="getMetricIconType(metric.label) === 'food'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.91 4.91 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z"
+                        />
+                        <path d="M10 2c1 .5 2 2 2 5" />
+                      </svg>
+
+                      <svg
+                        v-else-if="getMetricIconType(metric.label) === 'health'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"
+                        />
+                      </svg>
+
+                      <svg
+                        v-else-if="getMetricIconType(metric.label) === 'energy'"
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                      </svg>
+
+                      <svg
+                        v-else
+                        viewBox="0 0 24 24"
+                        width="14"
+                        height="14"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
+                      </svg>
+                    </span>
+
+                    <div class="metric-title-wrap">
+                      <span class="metric-label">{{ metric.label }}</span>
+                      <span class="metric-source">{{ metric.source }}</span>
+                    </div>
+
+                    <strong class="metric-value">{{ metric.value }}</strong>
+                  </div>
+
+                  <!-- Barra de Posição Relativa -->
+                  <div
+                    v-if="
+                      getMetricBenchmark(metric.label)?.positionPct !== null &&
+                      getMetricBenchmark(metric.label)?.positionPct !==
+                        undefined
+                    "
+                    class="benchmark-track-wrap"
+                    aria-hidden="true"
+                  >
+                    <div class="benchmark-track">
+                      <div
+                        class="benchmark-fill"
+                        :style="{
+                          width: `${getMetricBenchmark(metric.label)!.positionPct}%`,
+                          backgroundColor: activeCause.accent,
+                        }"
+                      />
+                      <span
+                        class="benchmark-marker"
+                        :style="{
+                          left: `${getMetricBenchmark(metric.label)!.positionPct}%`,
+                          borderColor: activeCause.accent,
+                        }"
+                      />
+                    </div>
+                  </div>
+                  <div
+                    v-else-if="extractSinglePct(metric.value) !== null"
+                    class="benchmark-track-wrap"
+                    aria-hidden="true"
+                  >
+                    <div class="benchmark-track">
+                      <div
+                        class="benchmark-fill"
+                        :style="{
+                          width: `${extractSinglePct(metric.value)}%`,
+                          backgroundColor: activeCause.accent,
+                        }"
+                      />
+                    </div>
+                  </div>
+
+                  <!-- Extremos: Melhor e Pior país do mundo neste indicador -->
+                  <div
+                    v-if="getMetricBenchmark(metric.label)"
+                    class="metric-extremes-row"
+                  >
+                    <button
+                      type="button"
+                      class="extreme-chip best"
+                      :title="`${locale === 'pt' ? 'Melhor' : 'Best'}: ${getMetricBenchmark(metric.label)!.best.name} (${getMetricBenchmark(metric.label)!.best.formattedValue})`"
+                      @click="
+                        emit(
+                          'selectCountryId',
+                          getMetricBenchmark(metric.label)!.best.countryId,
+                        )
+                      "
+                    >
+                      <span class="extreme-arrow">▲</span>
+                      <img
+                        v-if="getMetricBenchmark(metric.label)!.best.flagUrl"
+                        :src="getMetricBenchmark(metric.label)!.best.flagUrl!"
+                        :alt="getMetricBenchmark(metric.label)!.best.name"
+                        class="extreme-flag-img"
+                      />
+                      <span v-else class="extreme-flag-emoji">
+                        {{ getMetricBenchmark(metric.label)!.best.flag }}
+                      </span>
+                      <span class="extreme-name">
+                        {{ getMetricBenchmark(metric.label)!.best.name }}
+                      </span>
+                      <strong class="extreme-val">
+                        {{
+                          getMetricBenchmark(metric.label)!.best.formattedValue
+                        }}
+                      </strong>
+                    </button>
+
+                    <button
+                      type="button"
+                      class="extreme-chip worst"
+                      :title="`${locale === 'pt' ? 'Pior' : 'Worst'}: ${getMetricBenchmark(metric.label)!.worst.name} (${getMetricBenchmark(metric.label)!.worst.formattedValue})`"
+                      @click="
+                        emit(
+                          'selectCountryId',
+                          getMetricBenchmark(metric.label)!.worst.countryId,
+                        )
+                      "
+                    >
+                      <span class="extreme-arrow">▼</span>
+                      <img
+                        v-if="getMetricBenchmark(metric.label)!.worst.flagUrl"
+                        :src="getMetricBenchmark(metric.label)!.worst.flagUrl!"
+                        :alt="getMetricBenchmark(metric.label)!.worst.name"
+                        class="extreme-flag-img"
+                      />
+                      <span v-else class="extreme-flag-emoji">
+                        {{ getMetricBenchmark(metric.label)!.worst.flag }}
+                      </span>
+                      <span class="extreme-name">
+                        {{ getMetricBenchmark(metric.label)!.worst.name }}
+                      </span>
+                      <strong class="extreme-val">
+                        {{
+                          getMetricBenchmark(metric.label)!.worst.formattedValue
+                        }}
+                      </strong>
+                    </button>
+                  </div>
+                </article>
+              </div>
+            </section>
+
+            <!-- Faixa de Perfil Básico -->
+            <section v-if="profile" class="country-facts-strip">
+              <div class="fact-cell">
+                <div class="fact-top">
+                  <span class="fact-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
                       fill="none"
                       stroke="currentColor"
                       stroke-width="2.2"
                       stroke-linecap="round"
                       stroke-linejoin="round"
                     >
-                      <path d="M3 3v18h18M7 16l4-4 4 4 5-6" />
+                      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                      <circle cx="9" cy="7" r="4" />
+                      <path
+                        d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
+                      />
                     </svg>
                   </span>
-
-                  <div class="metric-title-wrap">
-                    <span class="metric-label">{{ metric.label }}</span>
-                    <span class="metric-source">{{ metric.source }}</span>
-                  </div>
-
-                  <strong class="metric-value">{{ metric.value }}</strong>
+                  <span class="fact-label">{{ t("ui.population") }}</span>
                 </div>
-
-                <!-- Barra de Posição Relativa (0 = pior global, 100 = melhor global) -->
-                <div
-                  v-if="
-                    getMetricBenchmark(metric.label)?.positionPct !== null &&
-                    getMetricBenchmark(metric.label)?.positionPct !== undefined
-                  "
-                  class="benchmark-track-wrap"
-                  aria-hidden="true"
-                >
-                  <div class="benchmark-track">
-                    <div
-                      class="benchmark-fill"
-                      :style="{
-                        width: `${getMetricBenchmark(metric.label)!.positionPct}%`,
-                        backgroundColor: activeCause.accent,
-                      }"
-                    />
-                    <span
-                      class="benchmark-marker"
-                      :style="{
-                        left: `${getMetricBenchmark(metric.label)!.positionPct}%`,
-                        borderColor: activeCause.accent,
-                      }"
-                    />
-                  </div>
-                </div>
-                <div
-                  v-else-if="extractSinglePct(metric.value) !== null"
-                  class="benchmark-track-wrap"
-                  aria-hidden="true"
-                >
-                  <div class="benchmark-track">
-                    <div
-                      class="benchmark-fill"
-                      :style="{
-                        width: `${extractSinglePct(metric.value)}%`,
-                        backgroundColor: activeCause.accent,
-                      }"
-                    />
-                  </div>
-                </div>
-
-                <!-- Extremos: Melhor e Pior país do mundo neste indicador -->
-                <div
-                  v-if="getMetricBenchmark(metric.label)"
-                  class="metric-extremes-row"
-                >
-                  <button
-                    type="button"
-                    class="extreme-chip best"
-                    :title="`${locale === 'pt' ? 'Melhor' : 'Best'}: ${getMetricBenchmark(metric.label)!.best.name} (${getMetricBenchmark(metric.label)!.best.formattedValue})`"
-                    @click="
-                      emit(
-                        'selectCountryId',
-                        getMetricBenchmark(metric.label)!.best.countryId,
-                      )
-                    "
-                  >
-                    <span class="extreme-arrow">▲</span>
-                    <img
-                      v-if="getMetricBenchmark(metric.label)!.best.flagUrl"
-                      :src="getMetricBenchmark(metric.label)!.best.flagUrl"
-                      :alt="getMetricBenchmark(metric.label)!.best.name"
-                      class="extreme-flag-img"
-                    />
-                    <span v-else class="extreme-flag-emoji">
-                      {{ getMetricBenchmark(metric.label)!.best.flag }}
-                    </span>
-                    <span class="extreme-name">
-                      {{ getMetricBenchmark(metric.label)!.best.name }}
-                    </span>
-                    <strong class="extreme-val">
-                      {{
-                        getMetricBenchmark(metric.label)!.best.formattedValue
-                      }}
-                    </strong>
-                  </button>
-
-                  <button
-                    type="button"
-                    class="extreme-chip worst"
-                    :title="`${locale === 'pt' ? 'Pior' : 'Worst'}: ${getMetricBenchmark(metric.label)!.worst.name} (${getMetricBenchmark(metric.label)!.worst.formattedValue})`"
-                    @click="
-                      emit(
-                        'selectCountryId',
-                        getMetricBenchmark(metric.label)!.worst.countryId,
-                      )
-                    "
-                  >
-                    <span class="extreme-arrow">▼</span>
-                    <img
-                      v-if="getMetricBenchmark(metric.label)!.worst.flagUrl"
-                      :src="getMetricBenchmark(metric.label)!.worst.flagUrl"
-                      :alt="getMetricBenchmark(metric.label)!.worst.name"
-                      class="extreme-flag-img"
-                    />
-                    <span v-else class="extreme-flag-emoji">
-                      {{ getMetricBenchmark(metric.label)!.worst.flag }}
-                    </span>
-                    <span class="extreme-name">
-                      {{ getMetricBenchmark(metric.label)!.worst.name }}
-                    </span>
-                    <strong class="extreme-val">
-                      {{
-                        getMetricBenchmark(metric.label)!.worst.formattedValue
-                      }}
-                    </strong>
-                  </button>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <!-- Subcard de Situação Atual + Escala Interativa -->
-          <section class="status-scale-card">
-            <div class="status-scale-header">
-              <div class="status-main">
-                <span class="status-caption">{{
-                  t("ui.currentSituation")
-                }}</span>
-                <div class="status-badge-row">
-                  <span
-                    class="status-dot-lg"
-                    :style="{
-                      backgroundColor:
-                        previewStepIndex !== null
-                          ? activeCause.scale[previewStepIndex]
-                          : fillColor,
-                    }"
-                  />
-                  <strong class="status-title">
-                    {{ activeStepLabel }}
-                  </strong>
-                </div>
+                <strong class="fact-value">
+                  {{ formatPopulation(profile.population) }}
+                </strong>
               </div>
 
-              <div class="trend-box">
-                <span class="status-caption">{{
-                  t("ui.recentDirection")
-                }}</span>
-                <span class="trend-pill" :class="insight.trend">
-                  <svg
-                    v-if="insight.trend === 'improving'"
-                    viewBox="0 0 24 24"
-                    width="12"
-                    height="12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M7 17 17 7M7 7h10v10" />
-                  </svg>
-                  <svg
-                    v-else-if="insight.trend === 'worsening'"
-                    viewBox="0 0 24 24"
-                    width="12"
-                    height="12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="m7 7 10 10M17 7v10H7" />
-                  </svg>
-                  <svg
-                    v-else
-                    viewBox="0 0 24 24"
-                    width="12"
-                    height="12"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.6"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M5 12h14m-5-5 5 5-5 5" />
-                  </svg>
-                  {{ insight.trendLabel.replace(/^[↗↘→]\s*/, "") }}
-                </span>
+              <div class="fact-cell">
+                <div class="fact-top">
+                  <span class="fact-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"
+                      />
+                    </svg>
+                  </span>
+                  <span class="fact-label">{{ t("ui.urbanPop") }}</span>
+                </div>
+                <strong class="fact-value">
+                  {{ profile.urbanPct !== null ? `${profile.urbanPct}%` : "—" }}
+                </strong>
               </div>
-            </div>
 
-            <div
-              class="scale-steps"
-              role="group"
-              :aria-label="t('ui.currentSituation')"
-            >
-              <button
-                v-for="(color, idx) in activeCause.scale"
-                :key="idx"
-                type="button"
-                class="scale-step-btn"
-                :class="{
-                  current: idx === insight.level,
-                  previewing: previewStepIndex === idx,
-                }"
-                :title="levelLabels[idx]"
-                :style="{
-                  backgroundColor: color,
-                  opacity:
-                    idx === insight.level || previewStepIndex === idx ? 1 : 0.3,
-                }"
-                @mouseenter="previewStepIndex = idx"
-                @mouseleave="previewStepIndex = null"
-                @click="
-                  previewStepIndex = previewStepIndex === idx ? null : idx
-                "
-              />
-            </div>
-
-            <div class="scale-extremes">
-              <span>{{ t("ui.better") }}</span>
-              <span>{{ t("ui.critical") }}</span>
-            </div>
-          </section>
-
-          <!-- Faixa de Perfil Básico -->
-          <section v-if="profile" class="country-facts-strip">
-            <div class="fact-cell">
-              <div class="fact-top">
-                <span class="fact-icon" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="13"
-                    height="13"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                    <circle cx="9" cy="7" r="4" />
-                    <path
-                      d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
-                    />
-                  </svg>
-                </span>
-                <span class="fact-label">{{ t("ui.population") }}</span>
+              <div class="fact-cell">
+                <div class="fact-top">
+                  <span class="fact-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="13"
+                      height="13"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11"
+                      />
+                    </svg>
+                  </span>
+                  <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
+                </div>
+                <strong class="fact-value">
+                  {{ formatGdp(profile.gdpPerCapita) }}
+                </strong>
               </div>
-              <strong class="fact-value">
-                {{ formatPopulation(profile.population) }}
-              </strong>
-            </div>
-
-            <div class="fact-cell">
-              <div class="fact-top">
-                <span class="fact-icon" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="13"
-                    height="13"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path
-                      d="M3 21h18M5 21V7l8-4v18M19 21V11l-6-4M9 9v.01M9 13v.01M9 17v.01"
-                    />
-                  </svg>
-                </span>
-                <span class="fact-label">{{ t("ui.urbanPop") }}</span>
-              </div>
-              <strong class="fact-value">
-                {{ profile.urbanPct !== null ? `${profile.urbanPct}%` : "—" }}
-              </strong>
-            </div>
-
-            <div class="fact-cell">
-              <div class="fact-top">
-                <span class="fact-icon" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="13"
-                    height="13"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <circle cx="12" cy="12" r="9" />
-                    <path
-                      d="M14.5 9.5a2.5 2.5 0 0 0-5 0c0 2.5 5 2 5 4.5a2.5 2.5 0 0 1-5 0M12 6.5v11"
-                    />
-                  </svg>
-                </span>
-                <span class="fact-label">{{ t("ui.gdpPerCapita") }}</span>
-              </div>
-              <strong class="fact-value">
-                {{ formatGdp(profile.gdpPerCapita) }}
-              </strong>
-            </div>
-          </section>
-        </div>
-      </template>
-
-      <template v-else>
-        <div class="empty-state-box">
-          <div class="empty-icon">
-            <svg
-              viewBox="0 0 24 24"
-              width="19"
-              height="19"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <path d="M12 16v-4M12 8h.01" />
-            </svg>
+            </section>
           </div>
-          <p class="empty-title">{{ t("ui.emptyStateTitle") }}</p>
-          <p class="drawer-body">{{ t("ui.emptyStateBody") }}</p>
-        </div>
-      </template>
-    </aside>
-  </Transition>
+        </template>
+
+        <template v-else>
+          <div class="empty-state-box">
+            <div class="empty-icon">
+              <svg
+                viewBox="0 0 24 24"
+                width="19"
+                height="19"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <circle cx="12" cy="12" r="10" />
+                <path d="M12 16v-4M12 8h.01" />
+              </svg>
+            </div>
+            <p class="empty-title">{{ t("ui.emptyStateTitle") }}</p>
+            <p class="drawer-body">{{ t("ui.emptyStateBody") }}</p>
+          </div>
+        </template>
+      </aside>
+    </Transition>
+  </div>
 </template>
 
 <style scoped>
@@ -938,8 +931,7 @@ onUnmounted(() => {
 }
 
 .mobile-only-flex,
-.mobile-peek-badge,
-.mobile-peek-footer {
+.expand-sheet-btn {
   display: none;
 }
 
@@ -1038,23 +1030,30 @@ onUnmounted(() => {
   transform: rotate(90deg);
 }
 
-/* Hero Card */
-.hero-metric-card {
+/* Card Unificado de Diagnóstico (Topo) */
+/* Card Unificado de Diagnóstico (Compacto) */
+.hero-unified-card {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: 16px;
+  flex-direction: column;
+  gap: 9px;
+  padding: 11px 14px;
+  border-radius: 15px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
   border-left: 4px solid var(--cause-color);
   box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
 }
 
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .radial-gauge {
   position: relative;
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
@@ -1062,60 +1061,177 @@ onUnmounted(() => {
 }
 
 .radial-svg {
-  width: 54px;
-  height: 54px;
+  width: 60px;
+  height: 60px;
   transform: rotate(-90deg);
 }
 
 .radial-track {
   fill: none;
   stroke: #e2e8f0;
-  stroke-width: 5.5;
+  stroke-width: 4.5;
 }
 
 .radial-progress {
   fill: none;
   stroke: var(--level-color);
-  stroke-width: 5.5;
+  stroke-width: 4.5;
   stroke-linecap: round;
-  transition: stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    stroke-dashoffset 450ms cubic-bezier(0.22, 1, 0.36, 1),
+    stroke 180ms ease;
 }
 
 .radial-value {
   position: absolute;
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: #0f172a;
   letter-spacing: -0.02em;
 }
 
 .radial-value small {
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 700;
   color: #64748b;
 }
 
-.hero-subcaption {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: #64748b;
-  margin-top: -4px;
-}
-
-.hero-metric-copy {
+.hero-status-copy {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 3px;
   min-width: 0;
   flex: 1;
 }
 
-.hero-headline {
-  font-size: 14.5px;
+.hero-status-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.status-caption {
+  font-size: 9.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #64748b;
+}
+
+.hero-status-main-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+}
+
+.status-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.status-dot-lg {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(15, 23, 42, 0.28);
+  flex-shrink: 0;
+  transition: background-color 180ms ease;
+}
+
+.status-title {
+  font-size: 16px;
   font-weight: 800;
-  line-height: 1.35;
   color: #0f172a;
-  text-align: left;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.trend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  flex-shrink: 0;
+}
+
+.trend-pill.improving {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.trend-pill.worsening {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.trend-pill.stable {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.hero-scale-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 7px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.scale-steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  align-items: center;
+  height: 11px;
+}
+
+.scale-step-btn {
+  border: 1px solid rgba(15, 23, 42, 0.24);
+  padding: 0;
+  height: 7px;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  transition:
+    height 160ms ease,
+    opacity 160ms ease,
+    transform 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.scale-step-btn:hover,
+.scale-step-btn.previewing {
+  height: 10px;
+  border-color: rgba(15, 23, 42, 0.45);
+  transform: scaleY(1.04);
+}
+
+.scale-step-btn.current {
+  height: 10px;
+  border-color: #0f172a;
+  box-shadow: 0 0 0 1.5px #0f172a;
+}
+
+.scale-extremes {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.35px;
+  color: #64748b;
 }
 
 /* Subcards Empilhados de Indicadores Complementares */
@@ -1346,134 +1462,6 @@ onUnmounted(() => {
   font-variant-numeric: tabular-nums;
 }
 
-/* Subcard de Situação Atual + Degraus Interativos */
-.status-scale-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-radius: 16px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-}
-
-.status-scale-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
-}
-
-.status-main,
-.trend-box {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.trend-box {
-  align-items: flex-end;
-}
-
-.status-caption {
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.4px;
-  color: #64748b;
-}
-
-.status-badge-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.status-dot-lg {
-  width: 13px;
-  height: 13px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(15, 23, 42, 0.25);
-  flex-shrink: 0;
-  transition: background-color 180ms ease;
-}
-
-.status-title {
-  font-size: 15.5px;
-  font-weight: 800;
-  color: #0f172a;
-}
-
-.trend-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-size: 11.5px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: #e2e8f0;
-  color: #334155;
-}
-
-.trend-pill.improving {
-  background: #dcfce7;
-  color: #166534;
-}
-
-.trend-pill.worsening {
-  background: #ffe4e6;
-  color: #be123c;
-}
-
-.trend-pill.stable {
-  background: #f1f5f9;
-  color: #475569;
-}
-
-.scale-steps {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
-  align-items: center;
-  height: 14px;
-}
-
-.scale-step-btn {
-  border: none;
-  padding: 0;
-  height: 7px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition:
-    height 160ms ease,
-    opacity 160ms ease,
-    transform 160ms ease,
-    box-shadow 160ms ease;
-}
-
-.scale-step-btn:hover,
-.scale-step-btn.previewing {
-  height: 11px;
-  transform: scaleY(1.05);
-}
-
-.scale-step-btn.current {
-  height: 11px;
-  box-shadow: 0 0 0 2px #0f172a;
-}
-
-.scale-extremes {
-  display: flex;
-  justify-content: space-between;
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.35px;
-  color: #64748b;
-}
-
 /* Subcards de Perfil Básico */
 .country-facts-strip {
   display: grid;
@@ -1590,7 +1578,6 @@ onUnmounted(() => {
     overscroll-behavior: contain;
   }
 
-  /* Estado 1: Card compacto fixo na base (deixa o mapa livre para explorar) */
   .country-drawer.mobile-card-compact {
     top: auto;
     left: 10px;
@@ -1605,7 +1592,6 @@ onUnmounted(() => {
     z-index: 30;
   }
 
-  /* Estado 2: Modal centralizado completo (zero arraste, scroll isolado) */
   .country-drawer.mobile-modal-open {
     top: 50%;
     left: 12px;
@@ -1651,30 +1637,8 @@ onUnmounted(() => {
     font-size: 18px;
   }
 
-  .mobile-peek-badge {
-    display: inline-block;
-    flex-shrink: 0;
-    padding: 2px 7px;
-    border-radius: 999px;
-    font-size: 10px;
-    font-weight: 800;
-    color: #0f172a;
-    border: 1px solid rgba(15, 23, 42, 0.15);
-  }
-
-  .mobile-peek-footer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .trend-pill.compact {
-    font-size: 11px;
-    padding: 3px 8px;
-  }
-
   .expand-sheet-btn {
+    display: inline-block;
     border: none;
     background: #0f172a;
     color: #ffffff;
@@ -1686,6 +1650,7 @@ onUnmounted(() => {
     white-space: nowrap;
   }
 
+  .country-drawer.mobile-card-compact .hero-scale-block,
   .country-drawer.mobile-card-compact .expandable-content {
     display: none;
   }
