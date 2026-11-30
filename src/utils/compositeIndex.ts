@@ -2,6 +2,38 @@ import type { GlobalCause } from "../constants/causesCatalog";
 import type { SupportedLocale } from "../i18n";
 import type { CountryQuickInsight } from "./countryQuickInfo";
 
+const HIGHER_IS_BETTER_KEYWORDS = [
+  "vacina",
+  "immunization",
+  "vaccination",
+  "acesso",
+  "access",
+  "cobertura",
+  "coverage",
+  "alfabetiza",
+  "literacy",
+  "conclusão",
+  "completion",
+  "saneamento",
+  "sanitation",
+  "higiene",
+  "hygiene",
+  "renováv",
+  "renewable",
+  "limpa",
+  "clean",
+  "protegid",
+  "protected",
+  "florest",
+  "forest",
+  "expectativa de vida",
+  "life expectancy",
+  "médico",
+  "physician",
+  "eletricidade",
+  "electricity",
+];
+
 const LOWER_IS_BETTER_KEYWORDS = [
   "óbito",
   "deaths",
@@ -19,20 +51,27 @@ const LOWER_IS_BETTER_KEYWORDS = [
   "undernourish",
   "insegurança",
   "insecurity",
-  "infantil",
+  "déficit infantil",
+  "desnutrição infantil",
   "stunting",
+  "wasting",
   "anemia",
   "co₂",
   "co2",
   "metano",
   "methane",
-  "emiss",
+  "emissões",
+  "emissions",
   "homicídio",
   "homicide",
   "sem acesso",
   "without access",
   "déficit",
   "deficit",
+  "pobreza",
+  "poverty",
+  "desemprego",
+  "unemployment",
 ];
 
 const PRIMARY_METRIC_LABELS: Record<string, { pt: string; en: string }> = {
@@ -73,6 +112,9 @@ const FALLBACK_LEVEL_LABELS: Record<SupportedLocale, string[]> = {
 
 export function isLowerBetterMetric(label: string): boolean {
   const lower = label.toLowerCase();
+  if (HIGHER_IS_BETTER_KEYWORDS.some((kw) => lower.includes(kw))) {
+    return false;
+  }
   return LOWER_IS_BETTER_KEYWORDS.some((kw) => lower.includes(kw));
 }
 
