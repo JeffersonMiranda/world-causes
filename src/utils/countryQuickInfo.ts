@@ -29,15 +29,16 @@ export interface MetricCountryExtreme {
   countryId: string;
   name: string;
   flag: string;
-  flagUrl?: string;
+  flagUrl?: string | null;
   formattedValue: string;
   numericValue: number;
 }
 
 export interface MetricBenchmark {
-  best: MetricCountryExtreme;
-  worst: MetricCountryExtreme;
-  positionPct: number | null; // 0 = pior, 100 = melhor
+  max: MetricCountryExtreme;
+  min: MetricCountryExtreme;
+  positionPct: number | null;
+  isShareMetric?: boolean;
 }
 
 export function getAlpha2Code(numericIsoId: string): string | null {

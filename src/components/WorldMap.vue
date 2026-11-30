@@ -159,6 +159,11 @@ const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
 
     selected.metrics.forEach((targetMetric, metricIndex) => {
       const lowerIsBetter = isLowerBetterMetric(targetMetric.label);
+      const lowerLabel = targetMetric.label.toLowerCase();
+      const isShareMetric =
+        lowerLabel.includes("fatia global") ||
+        lowerLabel.includes("global share");
+
       const entries: {
         country: CountryFeature;
         insight: CountryQuickInsight;
@@ -189,14 +194,11 @@ const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
 
       if (entries.length < 2) return;
 
-      entries.sort((a, b) =>
-        lowerIsBetter
-          ? a.numericValue - b.numericValue
-          : b.numericValue - a.numericValue,
-      );
+      // Ordena sempre do maior para o menor valor numérico (Máx. -> Mín.)
+      entries.sort((a, b) => b.numericValue - a.numericValue);
 
-      const bestEntry = entries[0]!;
-      const worstEntry = entries[entries.length - 1]!;
+      const maxEntry = entries[0]!;
+      const minEntry = entries[entries.length - 1]!;
       const currentVal = parseMetricNumericValue(targetMetric.value);
 
       let positionPct: number | null = null;
@@ -205,15 +207,13 @@ const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
         if (isPercentageMetric && currentVal >= 0 && currentVal <= 100) {
           positionPct = lowerIsBetter ? 100 - currentVal : currentVal;
         } else {
-          const span = Math.abs(
-            bestEntry.numericValue - worstEntry.numericValue,
-          );
+          const span = Math.abs(maxEntry.numericValue - minEntry.numericValue);
           if (span > 0) {
             const rawRatio = lowerIsBetter
-              ? (worstEntry.numericValue - currentVal) /
-                (worstEntry.numericValue - bestEntry.numericValue)
-              : (currentVal - worstEntry.numericValue) /
-                (bestEntry.numericValue - worstEntry.numericValue);
+              ? (maxEntry.numericValue - currentVal) /
+                (maxEntry.numericValue - minEntry.numericValue)
+              : (currentVal - minEntry.numericValue) /
+                (maxEntry.numericValue - minEntry.numericValue);
             positionPct = Math.min(100, Math.max(0, rawRatio * 100));
           } else {
             positionPct = 100;
@@ -222,31 +222,32 @@ const selectedCountryBenchmarks = computed<Record<string, MetricBenchmark>>(
       }
 
       benchmarks[targetMetric.label] = {
-        best: {
-          countryId: bestEntry.country.id,
+        max: {
+          countryId: maxEntry.country.id,
           name: getShortLocalizedLabel(
-            bestEntry.country.id,
-            bestEntry.country.name,
+            maxEntry.country.id,
+            maxEntry.country.name,
             currentLocale,
           ),
-          flag: bestEntry.insight.flag,
-          flagUrl: bestEntry.insight.flagUrl ?? "",
-          formattedValue: bestEntry.formattedValue,
-          numericValue: bestEntry.numericValue,
+          flag: maxEntry.insight.flag,
+          flagUrl: maxEntry.insight.flagUrl,
+          formattedValue: maxEntry.formattedValue,
+          numericValue: maxEntry.numericValue,
         },
-        worst: {
-          countryId: worstEntry.country.id,
+        min: {
+          countryId: minEntry.country.id,
           name: getShortLocalizedLabel(
-            worstEntry.country.id,
-            worstEntry.country.name,
+            minEntry.country.id,
+            minEntry.country.name,
             currentLocale,
           ),
-          flag: worstEntry.insight.flag,
-          flagUrl: worstEntry.insight.flagUrl ?? "",
-          formattedValue: worstEntry.formattedValue,
-          numericValue: worstEntry.numericValue,
+          flag: minEntry.insight.flag,
+          flagUrl: minEntry.insight.flagUrl,
+          formattedValue: minEntry.formattedValue,
+          numericValue: minEntry.numericValue,
         },
         positionPct,
+        isShareMetric,
       };
     });
 
