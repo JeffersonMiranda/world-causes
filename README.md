@@ -1,5 +1,33 @@
-# Vue 3 + TypeScript + Vite
+# World Causes *(Work in Progress)*
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+An interactive, bilingual (EN/PT) global data visualization platform built to make fundamental information about the world accessible to everyone—helping people understand global challenges impartially through reliable, verified data sources.
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+**[Live Preview ↗](https://main.d2kshd6k543hal.amplifyapp.com/)**
+
+## Preview
+
+<!-- Drag and drop your demo .mp4 video here in GitHub's web editor -->
+
+## About the Project
+
+This project is actively evolving with a strong focus on **product direction, information clarity, and UI/UX design**. It was built using **AI-assisted development workflows** to accelerate engineering execution while maintaining clean architecture, responsive interactions, and accessible data exploration.
+
+## Tech Stack
+
+- **Core:** Vue 3, TypeScript, Vite
+- **Data Visualization & Maps:** D3 (`d3-geo`, `d3-zoom`, `d3-transition`, `d3-selection`, `d3-ease`), TopoJSON (`topojson-client`, `world-atlas`)
+- **Internationalization:** Vue I18n
+- **Data Pipelines:** TypeScript scripts (`tsx`) fetching and normalizing global indicators
+- **Code Quality & Tooling:** ESLint, Prettier, pnpm
+
+## Running Locally
+
+```bash
+# Install dependencies
+pnpm install
+
+# Start local development server
+pnpm dev
+
+# Build for production
+pnpm build
