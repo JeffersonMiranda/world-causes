@@ -6,7 +6,7 @@ An interactive, bilingual (EN/PT) global data visualization platform built to ma
 
 ## Preview
 
-<!-- Drag and drop your demo .mp4 video here in GitHub's web editor -->
+https://github.com/user-attachments/assets/de3ec4bf-d4cc-4466-b478-a865f41a8882
 
 ## About the Project
 
